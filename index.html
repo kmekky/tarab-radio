@@ -239,7 +239,7 @@
   .card .state.playing{color:#1f6b3a}
 
   /* ---------- buttons ---------- */
-  .buttons{display:flex;gap:8px;justify-content:center;margin-top:12px}
+  .buttons{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
   .btn{
     appearance:none; border:none; cursor:pointer;
     padding:9px 16px; border-radius:9px;
@@ -309,6 +309,7 @@
     <div class="buttons">
       <button class="btn" id="playBtn" type="button">تشغيل</button>
       <button class="btn" id="nextBtn" type="button">الأغنية التالية</button>
+      <button class="btn" id="prevBtn" type="button">الأغنية السابقة</button>
     </div>
 
     <div class="note">المصدر: أرشيف الإنترنت. يعتمد استمرار التشغيل عند قفل الشاشة على الهاتف والمتصفح.</div>
@@ -369,12 +370,29 @@ const el = (id) => document.getElementById(id);
 const dial = el('dial'), needle = el('needle'), scale = el('scale');
 const singerEl = el('singer'), songEl = el('song'), freqEl = el('freq'), stateEl = el('state');
 const stKnob = el('stKnob'), volKnob = el('volKnob');
-const playBtn = el('playBtn'), nextBtn = el('nextBtn');
+const playBtn = el('playBtn'), nextBtn = el('nextBtn'), prevBtn = el('prevBtn');
 const audio = el('player');
 const bar = el('bar');
 
 let station = 0, track = 0, volume = 70, started = false;
-let cycle = 0, tryTimer, playingSource; const startupLimit = 7000;
+let cycle = 0, tryTimer, playingSource;
+const startupLimit = 7000;
+const preloader = document.createElement('audio');
+preloader.preload = 'auto';
+function dropPreload(){
+  if (!preloader.hasAttribute('src')) return;
+  preloader.removeAttribute('src');
+  preloader.load();
+}
+function preloadNext(){
+  if (!started || !Number.isFinite(audio.duration) || audio.duration - audio.currentTime > 30) return;
+  const entries = STATIONS[station].tracks;
+  const next = entries[(track + 1) % entries.length];
+  if (next.url === preloader.src) return;
+  preloader.src = next.url;
+  preloader.load();
+}
+
 
 (function buildScale(){
   let html = '<div class="ticks"></div>';
@@ -418,7 +436,7 @@ function playCurrent(){
   let which = 0;
   started = true;
   clearTimeout(tryTimer);
-  updateMeta(t);
+  if (preloader.src !== t.url) dropPreload();
   if (bar) bar.style.width = '0%';
   function failed(index, reason){
     if (cycleId !== cycle || index !== which || !started) return;
@@ -427,8 +445,10 @@ function playCurrent(){
     if (which < sources.length && reason !== 'NotAllowedError') { start(); return; }
     ++cycle;
     playingSource = null;
+    dropPreload();
     audio.pause();
     started = false;
+    updateMeta(t);
     playBtn.textContent = 'إعادة التشغيل';
     dial.classList.remove('on');
     setState(reason === 'NotAllowedError' ? 'لم يسمح المتصفح بالتشغيل. اضغط لإعادة المحاولة.' : 'تعذّر تشغيل «' + t.title + '». أعد المحاولة أو اختر أغنية أخرى.');
@@ -448,10 +468,15 @@ function playCurrent(){
   start();
 }
 
-function nextTrack(){
-  track = (track + 1) % STATIONS[station].tracks.length;
+function stepTrack(delta){
+  const entries = STATIONS[station].tracks;
+  track = (track + delta + entries.length) % entries.length;
   if (started) playCurrent();
-  else updateMeta(STATIONS[station].tracks[track]);
+  else {
+    dropPreload();
+    renderStation();
+    if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+  }
 }
 
 function stopPlayback(){
@@ -459,6 +484,7 @@ function stopPlayback(){
   started = false;
   playingSource = null;
   clearTimeout(tryTimer);
+  dropPreload();
   audio.pause();
   setState('متوقف');
   playBtn.textContent = 'تشغيل';
@@ -469,22 +495,29 @@ function stopPlayback(){
 audio.addEventListener('playing', () => {
   if (!started) return;
   clearTimeout(tryTimer);
+  dropPreload();
+  updateMeta(STATIONS[station].tracks[track]);
+  preloadNext();
   setState('يعمل الآن', 'playing');
   playBtn.textContent = 'إيقاف';
   dial.classList.add('on');
   if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
 });
 audio.addEventListener('pause', () => {
-  if (!started || audio.ended || !playingSource || audio.currentTime === 0) return;
-  if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
-  setState('متوقف');
-  playBtn.textContent = 'تشغيل';
-  dial.classList.remove('on');
-  started = false;
+  const lastCycle = cycle;
+  if (!started || !playingSource || audio.currentTime === 0) return;
+  // Natural end can emit pause first. Leave playback intent intact for ended.
+  if (audio.ended || (Number.isFinite(audio.duration) && audio.duration - audio.currentTime <= 0.35)) return;
+  if (lastCycle === cycle && audio.paused) stopPlayback();
 });
-audio.addEventListener('ended', nextTrack);
+audio.addEventListener('ended', () => {
+  if (started && audio.ended) stepTrack(1);
+});
 audio.addEventListener('waiting', () => { if (started) setState('جارٍ التحميل…'); });
+audio.addEventListener('seeking', preloadNext);
 audio.addEventListener('timeupdate', () => {
+  if (audio.ended) return;
+  preloadNext();
   if (bar && audio.duration && isFinite(audio.duration)) bar.style.width = (audio.currentTime / audio.duration * 100) + '%';
 });
 
@@ -492,11 +525,8 @@ if ('mediaSession' in navigator) {
   try {
     navigator.mediaSession.setActionHandler('play', () => { started = true; playCurrent(); });
     navigator.mediaSession.setActionHandler('pause', stopPlayback);
-    navigator.mediaSession.setActionHandler('nexttrack', nextTrack);
-    navigator.mediaSession.setActionHandler('previoustrack', () => {
-      track = (track - 1 + STATIONS[station].tracks.length) % STATIONS[station].tracks.length;
-      playCurrent();
-    });
+    navigator.mediaSession.setActionHandler('nexttrack', () => stepTrack(1));
+    navigator.mediaSession.setActionHandler('previoustrack', () => stepTrack(-1));
   } catch (e) {}
 }
 
@@ -520,6 +550,7 @@ function renderVolume(){
 
 function setStation(i){
   if (i === station) return;
+  dropPreload();
   station = (i + STATIONS.length) % STATIONS.length;
   track = 0;
   tuningNoise();
@@ -605,7 +636,8 @@ playBtn.addEventListener('click', () => {
   if (started) stopPlayback();
   else playCurrent();
 });
-nextBtn.addEventListener('click', () => { started = true; nextTrack(); });
+nextBtn.addEventListener('click', () => stepTrack(1));
+prevBtn.addEventListener('click', () => stepTrack(-1));
 
 renderStation();
 renderVolume();
