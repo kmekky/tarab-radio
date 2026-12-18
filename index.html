@@ -85,7 +85,7 @@
   /* ---------- dial window ---------- */
   .dial{
     position:relative;
-    height:74px;
+    height:86px;
     border-radius:10px;
     background:
       linear-gradient(180deg,#1a0f06,#2b1a0c 18%,#3a2410 50%,#241407 100%);
@@ -104,23 +104,23 @@
     direction:ltr;
   }
   .ticks{
-    position:absolute; left:6px; right:6px; top:0; height:26px;
+    position:absolute; left:6px; right:6px; top:0; height:22px;
     background:repeating-linear-gradient(to right, rgba(243,227,195,.55) 0 1px, transparent 1px 8.333%);
     mask-image:linear-gradient(to bottom, #000 0 12px, rgba(0,0,0,.35) 12px 100%);
     -webkit-mask-image:linear-gradient(to bottom, #000 0 12px, rgba(0,0,0,.35) 12px 100%);
   }
   .tick-label{
-    position:absolute; top:26px; transform:translateX(-50%);
+    position:absolute; top:23px; transform:translateX(-50%);
     font-size:8.5px; color:rgba(243,227,195,.5); letter-spacing:.5px;
   }
   .station-tag{
-    position:absolute; top:7px; transform:translateX(-50%);
+    position:absolute; bottom:7px; transform:translateX(-50%);
     font-size:8.5px; color:rgba(243,227,195,.9); white-space:nowrap;
     font-family:'Cairo',sans-serif;
     text-shadow:0 0 6px rgba(0,0,0,.9);
   }
   .station-tag::after{
-    content:""; position:absolute; left:50%; top:13px; width:1px; height:7px;
+    content:""; position:absolute; left:50%; top:-9px; width:1px; height:7px;
     background:rgba(243,227,195,.35); transform:translateX(-50%);
   }
   .needle{
