@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>راديو الطرب</title>
-<meta name="radio-build" content="2026-12-19-11">
+<meta name="radio-build" content="2026-12-19-22">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,6 +91,9 @@
   /* ---------- dial window ---------- */
   .dial{
     position:relative;
+    perspective:560px;
+    touch-action:pan-y;
+    cursor:grab;
     height:108px;
     border-radius:10px;
     background:
@@ -111,36 +114,52 @@
   .dial::before{ /* glass sheen */
     content:""; position:absolute; inset:0;
     background:linear-gradient(115deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.10) 26%, rgba(255,255,255,0) 58%);
-    pointer-events:none;
+    pointer-events:none; z-index:4;
   }
+  .dial::after{ /* curved-glass shading at the edges */
+    content:""; position:absolute; inset:0; pointer-events:none; z-index:3;
+    background:
+      linear-gradient(90deg, rgba(46,28,10,.38), rgba(46,28,10,.08) 12%, rgba(46,28,10,0) 28%, rgba(46,28,10,0) 72%, rgba(46,28,10,.08) 88%, rgba(46,28,10,.38)),
+      linear-gradient(180deg, rgba(255,255,255,.20), rgba(0,0,0,.06) 55%, rgba(0,0,0,.18));
+  }
+  .dial.dragging{cursor:grabbing}
   .scale-empty{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:10px;color:rgba(74,49,21,.65);font-family:'Amiri',serif}
   .scale{
     position:absolute; inset:0;
     direction:ltr;
+    overflow:hidden;
   }
+  .scale-track{
+    position:absolute; top:0; bottom:0; left:0;
+    transform:translateX(var(--tx,0px)) rotateX(3.4deg);
+    transform-origin:50% 58%;
+    transition:transform .5s cubic-bezier(.22,.9,.25,1);
+    will-change:transform;
+    background:linear-gradient(180deg, rgba(255,255,255,.12), rgba(120,80,30,.10) 60%, rgba(90,60,25,.16));
+  }
+  .dial.dragging .scale-track{transition:none}
   .ticks{
     position:absolute; left:6px; right:6px; top:0; height:22px;
-    background:repeating-linear-gradient(to right, rgba(74,49,21,.55) 0 1px, transparent 1px 8.333%);
+    background:repeating-linear-gradient(to right, rgba(64,42,17,.70) 0 1px, transparent 1px 8.333%);
     mask-image:linear-gradient(to bottom, #000 0 12px, rgba(0,0,0,.35) 12px 100%);
     -webkit-mask-image:linear-gradient(to bottom, #000 0 12px, rgba(0,0,0,.35) 12px 100%);
   }
   .tick-label{
     position:absolute; top:23px; transform:translateX(-50%);
-    font-size:9px; color:rgba(74,49,21,.62); letter-spacing:.4px; font-family:'Amiri',serif;
+    font-size:9.5px; color:rgba(52,32,11,.80); letter-spacing:.3px; font-family:'Amiri',serif;
   }
   .station-tag{
     position:absolute; bottom:7px; transform:translateX(-50%);
-    font-size:8.5px; color:rgba(58,37,14,.92); white-space:nowrap;
+    font-size:8.5px; color:rgba(44,27,10,.95); white-space:nowrap;
     font-family:'Amiri',serif;
     text-shadow:0 1px 0 rgba(255,248,230,.45);
   }
-  .station-tag{font-size:7.5px;letter-spacing:-.2px}
-  .station-tag.edge-l{transform:none}
-  .station-tag.edge-r{transform:none}
-  .station-tag.row0{bottom:4px}
-  .station-tag.row1{bottom:15px}
-  .station-tag.row2{bottom:26px}
-  .station-tag.row3{bottom:37px}
+  .station-tag{font-size:8px;letter-spacing:-.1px;bottom:22px}
+  .station-tag.row1{bottom:38px}
+  .station-tag.row2{bottom:54px}
+  .station-tag.row3{bottom:70px}
+  .station-tag.on{color:#2b190a;font-weight:700;text-shadow:0 1px 0 rgba(255,250,235,.8)}
+  .station-tag.on::after{background:rgba(74,49,21,.85);width:2px;height:9px;top:-11px}
   .station-tag::after{
     content:""; position:absolute; left:50%; top:-9px; width:1px; height:7px;
     background:rgba(74,49,21,.42); transform:translateX(-50%);
@@ -166,8 +185,9 @@
   /* ---------- speaker ---------- */
   .speaker{
     position:relative;
-    width:60px;
-    height:104px;
+    width:clamp(52px,17vw,70px);
+    align-self:stretch;
+    min-height:96px;
     flex:0 0 auto;
     border-radius:10px;
     background:
@@ -176,7 +196,7 @@
     border:2px solid #1a0f07;
     box-shadow:inset 0 0 18px rgba(0,0,0,.85), 0 1px 0 rgba(255,214,160,.12), 0 0 0 1px rgba(216,178,106,.20);
     overflow:hidden;
-    margin-bottom:12px;
+    margin-bottom:0;
   }
   .speaker::before{ /* grille cloth */
     content:""; position:absolute; inset:7px;
@@ -189,11 +209,14 @@
     border:1px solid rgba(216,178,106,.34);
     box-shadow:inset 0 0 8px rgba(0,0,0,.75);
   }
-  .speaker::after{
-    content:""; position:absolute; left:50%; top:50%; width:38px; height:38px;
+  .speaker::after{ /* speaker basket / surround ring */
+    content:""; position:absolute; left:50%; top:50%; width:46px; height:46px;
     transform:translate(-50%,-50%); border-radius:50%;
-    background:radial-gradient(circle at 45% 40%, #4a3118, #180d05 72%);
-    box-shadow:0 0 0 2px rgba(196,152,90,.45), 0 0 0 4px rgba(0,0,0,.45), inset 0 0 12px rgba(0,0,0,.9);
+    background:radial-gradient(circle at 50% 50%,
+      rgba(0,0,0,0) 0 62%, rgba(0,0,0,.35) 66%, #241608 78%, #170d05 88%,
+      rgba(196,152,90,.55) 91%, rgba(0,0,0,.65) 95%);
+    box-shadow:0 0 0 1px rgba(196,152,90,.40), 0 0 0 3px rgba(0,0,0,.40), inset 0 0 10px rgba(0,0,0,.75);
+    z-index:1;
   }
 
   /* ---------- control panel ---------- */
@@ -201,25 +224,43 @@
     display:grid;
     grid-template-columns:auto minmax(0,1fr) auto;
     gap:10px;
-    align-items:center;
+    align-items:stretch;
   }
   .knob-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
   .knob{position:relative;width:80px;height:82px;display:grid;place-items:center;touch-action:none;user-select:none;cursor:grab;border-radius:50%;-webkit-tap-highlight-color:transparent}
   .knob:focus-visible{outline:2px solid #efc988;outline-offset:2px}
   .knob[data-turning]{cursor:grabbing}
   .knob[data-turning] .knob-face{transition:none}
+  .knob::before{ /* recessed socket the knob sits in */
+    content:""; position:absolute; left:50%; top:50%;
+    width:calc(100% - 1px); height:calc(100% - 1px);
+    transform:translate(-50%,-50%); border-radius:50%;
+    background:radial-gradient(circle at 50% 38%, #0b0603, #1a0f07 62%, #2b1b0d 100%);
+    box-shadow:
+      inset 0 3px 5px rgba(0,0,0,.95),
+      inset 0 -2px 3px rgba(255,214,160,.10),
+      0 1px 0 rgba(255,214,160,.16);
+  }
   .knob-face{
     pointer-events:none;
     position:relative;
     width:70px;height:70px;border-radius:50%;
     background:
-      radial-gradient(circle at 36% 28%, #573619, #33200e 52%, #180d04 100%);
-    border:3px solid #150b03;
+      conic-gradient(from 205deg at 50% 50%,
+        rgba(255,232,196,.30) 0deg, rgba(255,232,196,.06) 34deg,
+        rgba(0,0,0,.30) 108deg, rgba(0,0,0,.52) 158deg,
+        rgba(255,232,196,.10) 214deg, rgba(255,232,196,.26) 300deg, rgba(255,232,196,.30) 360deg),
+      radial-gradient(circle at 50% 50%, transparent 58%, rgba(255,226,180,.20) 63%, rgba(0,0,0,.42) 72%, transparent 76%),
+      radial-gradient(circle at 34% 26%, #6b4522 0%, #573619 22%, #33200e 56%, #150b03 100%);
+    border:2px solid #120902;
     box-shadow:
-      0 6px 14px rgba(0,0,0,.65),
-      inset 0 2px 3px rgba(255,214,160,.25),
-      inset 0 -4px 10px rgba(0,0,0,.75),
-      0 0 0 3px rgba(216,178,106,.38);
+      0 8px 16px rgba(0,0,0,.72),
+      0 2px 3px rgba(0,0,0,.6),
+      inset 0 3px 3px rgba(255,226,180,.34),
+      inset 0 -6px 12px rgba(0,0,0,.88),
+      inset 0 0 0 1px rgba(0,0,0,.55),
+      0 0 0 3px rgba(216,178,106,.34),
+      0 0 0 4px rgba(0,0,0,.42);
     cursor:grab;
     touch-action:none;
     transition:transform .16s cubic-bezier(.22,.9,.25,1);
@@ -234,8 +275,8 @@
   .knob-face::after{ /* pointer */
     content:""; position:absolute; left:50%; top:7px; width:3px; height:15px;
     transform:translateX(-50%); border-radius:2px;
-    background:linear-gradient(180deg,#ffe9bd,#c9a059);
-    box-shadow:0 0 5px rgba(255,220,160,.65);
+    background:linear-gradient(180deg,#fff1cd,#e2b972 55%,#a8833f);
+    box-shadow:0 0 6px rgba(255,220,160,.7), 0 1px 2px rgba(0,0,0,.75), 0 -1px 0 rgba(255,255,255,.35);
   }
   .knob-label{
     font-family:'Amiri',serif;
@@ -246,9 +287,9 @@
   /* ---------- station card ---------- */
   .card{
     background:
-      radial-gradient(70% 60% at 18% 12%, rgba(150,110,50,.16), rgba(150,110,50,0) 70%),
-      radial-gradient(50% 45% at 88% 84%, rgba(150,110,50,.13), rgba(150,110,50,0) 70%),
-      linear-gradient(180deg,#f2e4c2 0%,#e9d6ae 55%,#dfc79c 100%);
+      radial-gradient(120% 100% at 50% 0%, rgba(255,255,255,.34), rgba(255,255,255,0) 55%),
+      radial-gradient(90% 120% at 12% 88%, rgba(120,80,30,.20), rgba(120,80,30,0) 65%),
+      linear-gradient(180deg,#ecd9ad 0%,#e2caa0 42%,#d3b68a 78%,#c2a273 100%);
     border-radius:8px;
     border:1px solid #7d5c26;
     box-shadow:
@@ -312,8 +353,23 @@
   .pwr-rocker::after{content:"";position:absolute;left:2px;right:2px;top:2px;height:38%;border-radius:2px;background:linear-gradient(180deg,rgba(255,235,200,.16),rgba(255,235,200,0))}
   .pwr.on .pwr-rocker{transform:perspective(36px) rotateX(-15deg);background:linear-gradient(180deg,#7a5b34 0%,#4b3419 55%,#2c1d0d 100%)}
   .pwr.on .pwr-bezel{box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 3px rgba(0,0,0,.5),0 2px 4px rgba(0,0,0,.55),0 0 10px rgba(255,168,52,.3)}
-  .speaker .cone{position:absolute;left:50%;top:50%;width:56%;aspect-ratio:1;transform:translate(-50%,-50%) scale(calc(1 + var(--pulse,0) * .05));border-radius:50%;background:radial-gradient(circle at 42% 36%,rgba(255,226,180,.14),rgba(0,0,0,.5) 68%);box-shadow:inset 0 0 16px rgba(0,0,0,.75),0 0 0 1px rgba(255,220,170,.07);pointer-events:none;will-change:transform}
-  @media (prefers-reduced-motion: reduce){ .speaker .cone{transform:translate(-50%,-50%)} }
+  .speaker .cone{
+    position:absolute; left:50%; top:50%; width:68%; aspect-ratio:1; border-radius:50%; z-index:2;
+    transform:translate(-50%,-50%) scale(calc(.74 + var(--pulse,0) * .28));
+    background:
+      linear-gradient(142deg, rgba(255,232,196,.20), rgba(255,232,196,0) 48%),
+      radial-gradient(circle at 50% 50%, #c99f62 0 14%, #7d5730 15% 18.5%, rgba(0,0,0,0) 19%),
+      repeating-radial-gradient(circle at 50% 50%, rgba(255,222,170,.09) 0 3px, rgba(0,0,0,.14) 3px 6px),
+      radial-gradient(circle at 50% 50%, #6b4a24 0 22%, #4e3417 42%, #30200e 64%, #150d05 82%, rgba(0,0,0,0) 85%);
+    box-shadow:
+      inset 0 0 12px rgba(0,0,0,.85),
+      inset 0 calc(1px + var(--pulse,0) * 6px) calc(3px + var(--pulse,0) * 7px) rgba(0,0,0,.80),
+      0 0 0 1px rgba(255,220,170,.12),
+      0 calc(var(--pulse,0) * 6px) calc(7px + var(--pulse,0) * 9px) rgba(0,0,0,calc(.30 + var(--pulse,0) * .35));
+    filter:brightness(calc(1 + var(--pulse,0) * .16)) saturate(calc(1 + var(--pulse,0) * .14));
+    pointer-events:none; will-change:transform,filter;
+  }
+  @media (prefers-reduced-motion: reduce){ .speaker .cone{transform:translate(-50%,-50%); filter:none} }
   .knob-ref{position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:2px;height:5px;border-radius:1px;background:rgba(243,227,195,.55);pointer-events:none;box-shadow:0 0 4px rgba(0,0,0,.6)}
   .dial-cell .knob-label{font-size:clamp(6.2px,1.95vw,8.5px);line-height:13px;height:13px;white-space:nowrap;overflow:visible;text-align:center}
   .dial-cell .dial-read{font-size:clamp(6px,1.9vw,8px);line-height:14px;height:14px;margin:0;white-space:nowrap;overflow:hidden;text-align:center;color:#f0d19b;font-weight:700}
@@ -373,9 +429,9 @@
     .panel{grid-template-columns:auto minmax(0,1fr) auto;gap:7px}
     .knob{width:72px;height:74px}
     .knob-face{width:62px;height:62px}
-    .speaker{width:48px;height:88px}
-    .speaker::before{inset:5px}
-    .speaker::after{width:30px;height:30px}
+    .speaker{width:52px;min-height:88px}
+    .speaker::before{inset:6px}
+    .speaker::after{width:36px;height:36px}
     .card{min-height:104px;padding:9px 7px 10px}
     .card .singer{font-size:17px}
     .card .song{font-size:12px}
@@ -570,22 +626,53 @@ function preloadNext(){
 
 
 const SHORT = ['عبد الوهاب','نجاة','فريد','عبد الحليم','أم كلثوم','باسط','رفعت','النقشبندي','الشعراوي','السديس','الشريم','عمرو','إيهاب','أنغام','شيرين','مزيج'];
-function renderScale(){
-  let html = '<div class="ticks"></div>';
-  for (let f = MIN_F; f <= MAX_F; f += 2) {
-    const pct = Math.min(96, Math.max(4, ((f - MIN_F) / (MAX_F - MIN_F)) * 100));
-    html += '<div class="tick-label" style="left:' + pct + '%">' + f + '</div>';
+let scaleOrder=[], scaleTrackEl=null, scaleW=0, dialDrag=null;
+function freqX(f){ const p=(f-MIN_F)/(MAX_F-MIN_F); return scaleW*1.7 + (p-0.5)*scaleW*2.2; }
+function paintScalePos(f, animate){
+  if(!scaleTrackEl) return;
+  const x = scaleW/2 - freqX(f);
+  if(animate===false){
+    scaleTrackEl.style.transition='none';
+    scaleTrackEl.style.setProperty('--tx', x.toFixed(2)+'px');
+    requestAnimationFrame(()=>{ if(scaleTrackEl) scaleTrackEl.style.transition=''; });
+  } else {
+    scaleTrackEl.style.setProperty('--tx', x.toFixed(2)+'px');
   }
-  const v=view();
-  v.forEach((idx, slot) => {
-    const raw = ((STATIONS[idx].freq - MIN_F) / (MAX_F - MIN_F)) * 100;
-    const pct = Math.min(93, Math.max(7, raw));
-    const edge = raw < 9 ? ' edge-l' : raw > 91 ? ' edge-r' : '';
-    const pos = raw < 9 ? 'left:0' : raw > 91 ? 'right:0;left:auto' : 'left:' + pct + '%';
-    html += '<div class="station-tag row' + (slot % 4) + edge + '" style="' + pos + '">' + SHORT[idx] + '</div>';
-  });
+}
+function renderScale(){
+  scaleW = scale.clientWidth || 300;
+  const trackW = scaleW*3.4;
+  let html = '<div class="scale-track" style="width:'+trackW.toFixed(1)+'px">';
+  const x0=freqX(MIN_F), x1=freqX(MAX_F);
+  html += '<div class="ticks" style="left:'+x0.toFixed(1)+'px;width:'+(x1-x0).toFixed(1)+'px"></div>';
+  for (let f = MIN_F; f <= MAX_F; f += 2) html += '<div class="tick-label" style="left:'+freqX(f).toFixed(1)+'px">'+f+'</div>';
+  const v = view().slice().sort((a,b)=>STATIONS[a].freq-STATIONS[b].freq);
+  scaleOrder = v;
+  v.forEach((idx,i)=>{ html += '<div class="station-tag" data-i="'+i+'" data-x="'+freqX(STATIONS[idx].freq).toFixed(1)+'">'+SHORT[idx]+'</div>'; });
   if(!v.length) html += '<div class="scale-empty">لا محطات في هذا التصنيف</div>';
+  html += '</div>';
   scale.innerHTML = html;
+  scaleTrackEl = scale.querySelector('.scale-track');
+  layoutScale();
+  markScaleCurrent();
+  paintScalePos(STATIONS[station].freq, false);
+}
+function layoutScale(){
+  const tags=[...scale.querySelectorAll('.station-tag')];
+  if(!tags.length) return;
+  tags.forEach(t=>{ t.style.left=t.dataset.x+'px'; t.className='station-tag'; });
+  const items = tags.map(t=>({t, x:parseFloat(t.dataset.x), w:t.offsetWidth})).sort((a,b)=>a.x-b.x);
+  const rowEnd=[];
+  items.forEach(it=>{
+    let row=0;
+    while(row<3 && rowEnd[row]!==undefined && (it.x-it.w/2) < rowEnd[row]+4) row++;
+    rowEnd[row] = it.x + it.w/2;
+    it.t.className = 'station-tag'+(row?' row'+row:'');
+  });
+}
+function markScaleCurrent(){
+  const tags=[...scale.querySelectorAll('.station-tag')];
+  tags.forEach((t,i)=>t.classList.toggle('on', scaleOrder[i]===station));
 }
 renderScale();
 
@@ -662,8 +749,8 @@ function pulseTick(){
   let sum=0;
   for(let i=0;i<levelBuf.length;i++){ const x=(levelBuf[i]-128)/128; sum+=x*x; }
   const rms=Math.sqrt(sum/levelBuf.length);
-  const target=Math.min(1, rms*4.5);
-  pulseNow += (target-pulseNow) * (target>pulseNow ? 0.55 : 0.1);
+  const target=Math.min(1, Math.max(0, (rms-0.012)) * 6.2);
+  pulseNow += (target-pulseNow) * (target>pulseNow ? 0.62 : 0.14);
   setPulse(pulseNow);
   pulseRAF=requestAnimationFrame(pulseTick);
 }
@@ -842,9 +929,10 @@ function nearestInView(angle){
 const clamp = (x,min,max) => Math.max(min,Math.min(max,x));
 function paintAngle(node, angle){ node.firstElementChild.style.transform = `rotate(${angle}deg)`; }
 function paintStation(i, preview=false){
+  markScaleCurrent();
   const st = STATIONS[i];
   el('stKnobRead').textContent = st.freq.toFixed(1);
-  needle.style.left = (((st.freq - MIN_F) / (MAX_F - MIN_F)) * 100) + '%';
+  if(!dialDrag) paintScalePos(st.freq);
   stKnob.setAttribute('aria-valuenow',String(view().indexOf(i) + 1));
   stKnob.setAttribute('aria-valuemax',String(Math.max(1,view().length)));
   stKnob.setAttribute('aria-valuetext',st.name);
@@ -1109,6 +1197,49 @@ function applySub(next){
 const catSliderCtl=sliderInit(el('catSlider'), el('catSliderRead'), ()=>CATS.length, i=>CAT_SHORT[i]||'—', i=>{ if(i!==catIdx) applyCategory(i); });
 const subSliderCtl=sliderInit(el('subSlider'), el('subSliderRead'), ()=>subNames(catIdx).length, i=>subNames(catIdx)[i]||'—', i=>{ if(i!==subIdx) applySub(i); });
 catSliderCtl.set(catIdx); subSliderCtl.set(subIdx);
+window.addEventListener('resize',()=>{ try{ layoutScale(); }catch(e){} });
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ try{ layoutScale(); }catch(e){} });
+function nearestStation(f){
+  const v=view(); if(!v.length) return null;
+  let best=null, bd=1e9;
+  v.forEach(idx=>{ const d=Math.abs(STATIONS[idx].freq-f); if(d<bd){bd=d; best=idx;} });
+  return best;
+}
+function freqAtX(clientX){
+  const r=dial.getBoundingClientRect();
+  const centre=r.left+r.width/2;
+  const base=dialDrag?dialDrag.f:STATIONS[station].freq;
+  return Math.max(MIN_F, Math.min(MAX_F, base - (clientX-centre)/Math.max(1,r.width*2.2)*(MAX_F-MIN_F)));
+}
+dial.addEventListener('pointerdown', e=>{
+  if(e.target.closest('button')) return;
+  dialDrag={x:e.clientX, f:STATIONS[station].freq, moved:false};
+  dial.classList.add('dragging');
+  try{ dial.setPointerCapture(e.pointerId); }catch(_){}
+});
+dial.addEventListener('pointermove', e=>{
+  if(!dialDrag) return;
+  const dx=e.clientX-dialDrag.x;
+  if(Math.abs(dx)>4) dialDrag.moved=true;
+  const f=freqAtX(e.clientX);
+  paintScalePos(f, false);
+  const near=nearestStation(f);
+  if(near!==null && near!==station) setStation(near);
+  if(e.cancelable) e.preventDefault();
+});
+function endDialDrag(e){
+  if(!dialDrag) return;
+  const wasTap=!dialDrag.moved;
+  dialDrag=null;
+  dial.classList.remove('dragging');
+  if(wasTap && e && e.clientX!=null){
+    const near=nearestStation(freqAtX(e.clientX));
+    if(near!==null) setStation(near);
+  }
+  paintScalePos(STATIONS[station].freq, true);
+}
+dial.addEventListener('pointerup', endDialDrag);
+dial.addEventListener('pointercancel', ()=>{ if(dialDrag){ dialDrag=null; dial.classList.remove('dragging'); paintScalePos(STATIONS[station].freq, true);} });
 neutralTrack();showPower(false);
 
 renderStation();
