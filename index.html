@@ -278,10 +278,11 @@
   }
   .progress{height:3px; margin-top:6px; border-radius:2px; background:rgba(90,63,33,.25); overflow:hidden}
   .progress .bar{height:100%; width:0%; background:linear-gradient(90deg,#8a6224,#c0392b); transition:width .4s linear}
-  .dials-row{display:flex;align-items:flex-start;justify-content:space-between;gap:0;padding:9px 0 3px;margin-top:12px;border-top:1px solid #aa805a55;flex-wrap:nowrap}
+  .dials-row{touch-action:none;overscroll-behavior:contain;display:flex;align-items:flex-start;justify-content:space-between;gap:0;padding:9px 0 3px;margin-top:12px;border-top:1px solid #aa805a55;flex-wrap:nowrap}
   .dial-cell{display:grid;grid-template-rows:13px auto 14px;justify-items:center;align-items:center;min-width:0;flex:1 1 0;padding:0 1px}
-  .dial-cell .knob{width:clamp(30px,9.4vw,42px);height:clamp(30px,9.4vw,42px);margin:2px 0}
-  .dial-cell .knob-face{width:clamp(23px,7.3vw,33px);height:clamp(23px,7.3vw,33px)}
+  .dial-cell .knob{width:clamp(40px,11.4vw,48px);height:clamp(40px,11.4vw,48px);margin:1px 0}
+  .dial-cell .knob-face{width:clamp(30px,8.6vw,36px);height:clamp(30px,8.6vw,36px)}
+  .knob-ref{position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:2px;height:5px;border-radius:1px;background:rgba(243,227,195,.55);pointer-events:none;box-shadow:0 0 4px rgba(0,0,0,.6)}
   .dial-cell .knob-label{font-size:clamp(6.2px,1.95vw,8.5px);line-height:13px;height:13px;white-space:nowrap;overflow:visible;text-align:center}
   .dial-cell .dial-read{font-size:clamp(6px,1.9vw,8px);line-height:14px;height:14px;margin:0;white-space:nowrap;overflow:hidden;text-align:center;color:#f0d19b;font-weight:700}
   .dial-cell .cat-read{color:#bcd9f2}
@@ -360,13 +361,13 @@
     </div>
 
     <div class="dials-row" aria-label="مقابض الراديو">
-      <div class="dial-cell"><div class="knob-label">المحطات</div><div class="knob" id="stKnob" role="slider" tabindex="0" aria-label="مقبض المحطات" aria-valuemin="1" aria-valuemax="16" aria-valuenow="1"><span class="knob-face" aria-hidden="true"></span></div><output class="dial-read" id="stKnobRead">94.9</output></div>
-      <div class="dial-cell"><div class="knob-label">الصوت</div><div class="knob" id="volKnob" role="slider" tabindex="0" aria-label="مقبض مستوى الصوت" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><span class="knob-face" aria-hidden="true"></span></div><output class="dial-read" id="volKnobRead">70٪</output></div>
-      <div class="dial-cell knob-power"><div class="knob-label">التشغيل</div><div class="knob" id="powerKnob" role="slider" tabindex="0" aria-label="التشغيل" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span></div><output class="dial-read" id="powerKnobRead">متوقف</output></div>
-      <div class="dial-cell knob-cat"><div class="knob-label">التصنيف</div><div class="knob" id="catKnob" role="slider" tabindex="0" aria-label="تصنيف المحطات" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span></div><output class="dial-read cat-read" id="catKnobRead">الكل</output></div>
-      <div class="dial-cell knob-track"><div class="knob-label">الأغنية</div><div class="knob" id="trackKnob" role="slider" tabindex="0" aria-label="الأغنية" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span></div><output class="dial-read" id="trackKnobRead">وسط</output></div>
-      <div class="dial-cell knob-lyrics"><div class="knob-label">الكلمات</div><div class="knob" id="lyricsKnob" role="slider" tabindex="0" aria-label="الكلمات" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-controls="lyricsPanel"><span class="knob-face" aria-hidden="true"></span></div><output class="dial-read" id="lyricsKnobRead">مغلق</output></div>
-      <div class="dial-cell knob-facts"><div class="knob-label">التسجيل</div><div class="knob" id="factsKnob" role="slider" tabindex="0" aria-label="معلومات التسجيل" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-controls="factsPanel"><span class="knob-face" aria-hidden="true"></span></div><output class="dial-read" id="factsKnobRead">مغلق</output></div>
+      <div class="dial-cell"><div class="knob-label">المحطات</div><div class="knob" id="stKnob" role="slider" tabindex="0" aria-label="مقبض المحطات" aria-valuemin="1" aria-valuemax="16" aria-valuenow="1"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="stKnobRead">94.9</output></div>
+      <div class="dial-cell"><div class="knob-label">الصوت</div><div class="knob" id="volKnob" role="slider" tabindex="0" aria-label="مقبض مستوى الصوت" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="volKnobRead">70٪</output></div>
+      <div class="dial-cell knob-power"><div class="knob-label">التشغيل</div><div class="knob" id="powerKnob" role="slider" tabindex="0" aria-label="التشغيل" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="powerKnobRead">متوقف</output></div>
+      <div class="dial-cell knob-cat"><div class="knob-label">التصنيف</div><div class="knob" id="catKnob" role="slider" tabindex="0" aria-label="تصنيف المحطات" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read cat-read" id="catKnobRead">الكل</output></div>
+      <div class="dial-cell knob-track"><div class="knob-label">الأغنية</div><div class="knob" id="trackKnob" role="slider" tabindex="0" aria-label="الأغنية" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="trackKnobRead">وسط</output></div>
+      <div class="dial-cell knob-lyrics"><div class="knob-label">الكلمات</div><div class="knob" id="lyricsKnob" role="slider" tabindex="0" aria-label="الكلمات" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-controls="lyricsPanel"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="lyricsKnobRead">مغلق</output></div>
+      <div class="dial-cell knob-facts"><div class="knob-label">التسجيل</div><div class="knob" id="factsKnob" role="slider" tabindex="0" aria-label="معلومات التسجيل" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-controls="factsPanel"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="factsKnobRead">مغلق</output></div>
     </div>
     <div class="cat-band" id="catScale" dir="ltr" aria-hidden="true"><span>الكل</span><span>قديم</span><span>جديد</span><span>ديني</span><span>أجنبي</span></div>
     <section id="lyricsPanel" class="radio-details" hidden aria-labelledby="lyricsHeading"><h2 id="lyricsHeading">الكلمات</h2><p id="lyricsText"></p><a id="lyricsLink" target="_blank" rel="noopener" hidden></a></section>
@@ -787,27 +788,33 @@ function tuningNoise(){
 }
 
 function connectRotary(node, handlers){
-  let pointer=null, prev=null, angle=0, centre=null, moved=false;
-  function pointerAngle(e){
+  let pointer=null, angle=0, centre=null, moved=false, grab=null, base=0, last=null;
+  const DEAD=6;                       // degrees of slop before the value moves
+  function fingerAngle(e){
     const x=e.clientX-centre.x,y=e.clientY-centre.y;
-    return Math.hypot(x,y)<10 ? null : Math.atan2(y,x)*180/Math.PI;
+    return {a:Math.atan2(y,x)*180/Math.PI, d:Math.hypot(x,y)};
   }
+  const short=deg=>((deg+540)%360)-180;
   node.addEventListener('pointerdown',e=>{
     if(pointer!==null || (e.pointerType==='mouse' && e.button!==0))return;
     const r=node.getBoundingClientRect();centre={x:r.left+r.width/2,y:r.top+r.height/2};
-    pointer=e.pointerId;prev=pointerAngle(e);angle=handlers.start();moved=false;
+    const f=fingerAngle(e);
+    pointer=e.pointerId;grab=f.a;base=handlers.start();angle=base;last=null;moved=false;
     node.setPointerCapture(pointer);node.setAttribute('data-turning','');
     e.preventDefault();
   });
   node.addEventListener('pointermove',e=>{
     if(e.pointerId!==pointer)return;
-    const next=pointerAngle(e);
-    if(next===null || prev===null){prev=next;return;}
-    const delta=((next-prev+540)%360)-180;
-    if(!moved && Math.abs(delta)<1.8)return;
-    prev=next;
-    if(Math.abs(delta)<0.01)return;
-    moved=true;angle=clamp(angle+delta,handlers.min ?? ROT_MIN,handlers.max ?? ROT_MAX);handlers.turn(angle);
+    const f=fingerAngle(e);
+    if(f.d<4)return;                                  // finger on the hub: ignore
+    const travel=short(f.a-grab);                     // direct: finger angle drives the value
+    if(!moved){
+      if(Math.abs(travel)<DEAD)return;                // tolerance: small thumb jitter does nothing
+      moved=true;
+    }
+    const next=clamp(base+travel,handlers.min ?? ROT_MIN,handlers.max ?? ROT_MAX);
+    if(last!==null && Math.abs(next-last)<0.35)return;
+    last=next;angle=next;handlers.turn(angle);
     e.preventDefault();
   });
   function release(e,cancelled){
@@ -817,7 +824,7 @@ function connectRotary(node, handlers){
   }
   node.addEventListener('pointerup',e=>release(e,false));
   node.addEventListener('pointercancel',e=>release(e,true));
-  node.addEventListener('lostpointercapture',e=>release(e,true));
+  node.addEventListener('lostpointercapture',e=>release(e,false));
   node.addEventListener('keydown',e=>{
     if(!['ArrowLeft','ArrowDown','ArrowRight','ArrowUp','Home','End','Enter',' '].includes(e.key))return;
     e.preventDefault();handlers.key(e.key);
