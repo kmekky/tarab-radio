@@ -261,7 +261,9 @@
     margin-top:14px; text-align:center; font-size:11px;
     color:rgba(243,227,195,.5); font-family:'Amiri',serif;
   }
-  #yt{position:fixed; width:1px; height:1px; left:-9999px; top:0; opacity:.01; pointer-events:none}
+  .progress{height:3px; margin-top:6px; border-radius:2px; background:rgba(90,63,33,.25); overflow:hidden}
+  .progress .bar{height:100%; width:0%; background:linear-gradient(90deg,#8a6224,#c0392b); transition:width .4s linear}
+  #player{display:none}
   @media (max-width:380px){
     .panel{grid-template-columns:70px 1fr 70px}
     .knob{width:62px;height:62px}
@@ -295,6 +297,7 @@
         <div class="singer" id="singer">محمد عبد الوهاب</div>
         <div class="song" id="song">—</div>
         <div class="state" id="state">اضغط على مفتاح التشغيل</div>
+        <div class="progress"><div class="bar" id="bar"></div></div>
       </div>
 
       <div class="knob-wrap">
@@ -308,55 +311,57 @@
       <button class="btn" id="nextBtn" type="button">الأغنية التالية</button>
     </div>
 
-    <div class="note">الصوت من يوتيوب، وقد يظهر إعلان قبل الأغنية. المحطات: عبد الوهاب، نجاة، فريد الأطرش، عبد الحليم، أم كلثوم.</div>
+    <div class="note">الصوت من أرشيف الإنترنت، وتسجيلات المغنين هناك رفع علني. الأغنية تعمل والشاشة مقفولة، وأزرار التشغيل تظهر على شاشة القفل.</div>
     <div class="signature">مصنوع من أجل كريم مكي</div>
   </div>
 </div>
-<div id="yt"></div>
+<audio id="player" preload="none"></audio>
 
 <script>
 const STATIONS = [
   { name:'محمد عبد الوهاب', freq:89.5, tracks:[
-    ['GyPkTvlJbJQ','انت انت'],
-    ['l0Ap7UJgZVE','بيني وبين القمر'],
-    ['_7dusIDPooQ','يللي زرعتوا البرتقال'],
-    ['hOF8pk3YwXA','كتير يا قلبي'],
-    ['aVk7FBxyjg8','حسدوني'],
-    ['5Ix8W6cIC6s','شبكوني وفاتوني'],
-    ['K_jq4XD5XSU','يا حبيبي انت كل المراد']
+    { title:'يا دي النعيم', dur:375, url:'https://archive.org/download/yedinna3im-tessgilette-zemene/%D9%8A%D8%A7%20%D8%AF%D9%8A%20%D8%A7%D9%84%D9%86%D8%B9%D9%8A%D9%85.MP3' },
+    { title:'تراعيني قيراط', dur:210, url:'https://archive.org/download/tera3ini-9irat-tessgilette-zemene/%D8%AA%D8%B1%D8%A7%D8%B9%D9%8A%D9%86%D9%8A%20%D9%82%D9%8A%D8%B1%D8%A7%D8%B7.mp3' },
+    { title:'كل اللي حب اتنصف', dur:362, url:'https://archive.org/download/kolelli7ib-tessgilette-zemene/%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8%20%D9%80%20%D9%83%D9%84%20%D8%A7%D9%84%D9%84%D9%8A%20%D8%AD%D8%A8%20%D8%A7%D8%AA%D9%86%D8%B5%D9%81.mp3' },
+    { title:'الظلم ده كان ليه', dur:357, url:'https://archive.org/download/edholm-dekenlih-tessgilette-zemene/%D8%A7%D9%84%D8%B8%D9%84%D9%85%20%D8%AF%D9%87%20%D9%83%D8%A7%D9%86%20%D9%84%D9%8A%D9%87.mp3' },
+    { title:'أشكي لمين الهوى', dur:351, url:'https://archive.org/download/achki-limine-tessgilette-zemene/%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8%20%D9%80%20%D8%A3%D8%B4%D9%83%D9%8A%20%D9%84%D9%85%D9%8A%D9%86%20%D8%A7%D9%84%D9%87%D9%88%D9%89.mp3' },
+    { title:'بلبل حيران', dur:516, url:'https://archive.org/download/bobol7ayrane-tessgilette-zemene/%D8%A8%D9%84%D8%A8%D9%84%20%D8%AD%D9%8A%D8%B1%D8%A7%D9%86.mp3' },
+    { title:'طول عمري عايش لوحدي', dur:396, url:'https://archive.org/download/tool3omri-tessgilette-zemene/%D8%B7%D9%88%D9%84%20%D8%B9%D9%85%D8%B1%D9%8A%20%D8%B9%D8%A7%D9%8A%D8%B4%20%D9%84%D9%88%D8%AD%D8%AF%D9%8A.mp3' }
   ]},
   { name:'نجاة الصغيرة', freq:92.0, tracks:[
-    ['1xJvxoYwaJE','ساعة ما بشوفك جنبي'],
-    ['1fVCVla5Msw','متى ستعرف كم أهواك'],
-    ['hRcJAKpcgeM','فكر يا حبيبي'],
-    ['2t9__91BZlQ','حبك حياتي'],
-    ['ZqEhRjHsCCE','ياما في غيابكم دبنا'],
-    ['DAD8GGOE4YE','أنا بستناك']
+    { title:'فاكرة', dur:603, url:'https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20-%20Fakra%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D9%81%D8%A7%D9%83%D8%B1%D8%A9.mp3' },
+    { title:'إلا إنت', dur:583, url:'https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20-%20illa%20inta%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A5%D9%84%D8%A7%20%D8%A5%D9%86%D8%AA.mp3' },
+    { title:'آه لو تعرف', dur:513, url:'https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20-%20%D8%B1%D8%A7%D8%A6%D8%B9%D8%A9%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D9%87%20-%20%D8%A2%D9%87%20%D9%84%D9%88%20%D8%AA%D8%B9%D8%B1%D9%81.mp3' },
+    { title:'قريبة منسية', dur:440, url:'https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D9%82%D8%B1%D9%8A%D8%A8%D8%A9%20%D9%85%D9%86%D8%B3%D9%8A%D8%A9%20%281%29.mp3' },
+    { title:'أنا بعشق البحر', dur:338, url:'https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A7%D9%86%D8%A7%20%D8%A8%D8%B9%D8%B4%D9%82%20%D8%A7%D9%84%D8%A8%D8%AD%D8%B1.mp3' },
+    { title:'الطير المسافر', dur:587, url:'https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20songs%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A7%D9%84%D8%B7%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1.mp3' },
+    { title:'القريب منك بعيد', dur:701, url:'https://archive.org/download/najat-al-saghira/%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%B1%D9%8A%D8%A8%20%D9%85%D9%86%D9%83%20%D8%A8%D8%B9%D9%8A%D8%AF%20Najat%20Al%20Saghira.mp3' }
   ]},
   { name:'فريد الأطرش', freq:95.5, tracks:[
-    ['GG0J2_Js4YI','قلبي ومفتاحه'],
-    ['-ze04RMJ-rg','اضنيتني بالهجر'],
-    ['6LFNywqcC28','اسمع لما اقولك'],
-    ['7IcHD93hgDk','يا حبايبي يا غايبين'],
-    ['aMV_kC_2eNo','لكتب ع وراق الشجر'],
-    ['hF-dDruksLk','قلبي وعيني اختاروا']
+    { title:'الليلة النور هل علينا', dur:483, url:'https://archive.org/download/EllilaEnnourhall-TessgiletteZemene/%D8%A7%D9%84%D9%8A%D9%84%D9%87%20%D8%A7%D9%84%D9%86%D9%88%D8%B1%20%D9%87%D9%84%20%D8%B9%D9%84%D9%8A%D9%86%D8%A7.mp3' },
+    { title:'أشتقت لك (حفلة ١٩٦٤)', dur:651, url:'https://archive.org/download/Echta9tellek-tessgiletteZemene/%D8%A3%D8%B4%D8%AA%D9%82%D8%AA%20%D9%84%D9%83%20..%20%D8%AD%D9%81%D9%84%D8%A9%20%D9%8A%D9%88%D9%85%2014%20%D9%81%D8%A8%D8%B1%D8%A7%D9%8A%D8%B1%201964.mp3' },
+    { title:'ارحمني وطمني', dur:391, url:'https://archive.org/download/farid_alatrach_erhamni_w_tammenni_vinyl_lp_studio/%D8%A7%D8%B1%D8%AD%D9%85%D9%86%D9%89%20%D9%88%D8%B7%D9%85%D9%86%D9%89%20%D8%A3%D8%B3%D8%B7%D9%88%D8%A7%D9%86%D8%A9%20%D8%A3%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88.mp3' },
+    { title:'كفاية يا عين', dur:556, url:'https://archive.org/download/farid_alatrach_kefaya_ya_ein_vinyl_lp_studio/%D8%A3%D8%B3%D8%B7%D9%88%D8%A7%D9%86%D8%A9%20%D9%83%D9%81%D8%A7%D9%8A%D8%A9%20%D9%8A%D8%A7%D8%B9%D9%8A%D9%86%20%D8%A3%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88.mp3' },
+    { title:'الربيع (حفلة شم النسيم ١٩٧٠)', dur:1474, url:'https://archive.org/download/aderabe3-tessgilette-zemene/%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20%D9%80%20%D8%A7%D9%84%D8%B1%D8%A8%D9%8A%D8%B9%20%28%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D8%A5%D8%B0%D8%A7%D8%B9%D9%8A%20%D9%85%D8%B7%D9%88%D9%84%29.mp3' },
+    { title:'من يوم جفاكي', dur:390, url:'https://archive.org/download/farid_alatrach_min_youm_jafaki_vinyl_lp/%D9%85%D9%86%20%D9%8A%D9%88%D9%85%20%D8%AC%D9%81%D8%A7%D9%83%D9%89.mp3' },
+    { title:'أوبريت الشرق والغرب', dur:876, url:'https://archive.org/download/chark-gharb-tessgilette-zemene_202307/%D8%A7%D9%88%D8%A8%D8%B1%D9%8A%D8%AA%20-%20%D8%A7%D9%84%D8%B4%D8%B1%D9%82%20%D9%88%D8%A7%D9%84%D8%BA%D8%B1%D8%A8%20-%20%D9%83%D9%84%D9%85%D8%A7%D8%AA%20%D8%B5%D8%A7%D9%84%D8%AD%20%D8%AC%D9%88%D8%AF%D8%AA%20-%20%20%D9%81%D8%B1%D9%8A%D8%AF%D8%A7%D9%84%D8%A7%D8%B7%D8%B1%D8%B4%20%40%20%D8%B4%D8%A7%D9%81%D9%8A%D8%A9%20%D8%A7%D8%AD%D9%85%D8%AF%20%201949.mp3' }
   ]},
   { name:'عبد الحليم حافظ', freq:99.5, tracks:[
-    ['Od6LJhVvNOI','أهواك'],
-    ['p8geoEgdrr0','على حسب وداد قلبي'],
-    ['aQuX5vXYVBM','موعود'],
-    ['FPLXLn3uXLM','جانا الهوا'],
-    ['v17QWvHpF-o','دارت الأيام'],
-    ['gJWMMn747J8','الهوا هوايا']
+    { title:'أول مرة', dur:196, url:'https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A2%20Awel%20Marra%20%D8%A3%D9%88%D9%84%20%D9%85%D8%B1%D8%A9%20.mp3' },
+    { title:'وحياة قلبي', dur:270, url:'https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A3%20%20Wehyat%20qalby%20%D9%88%D8%AD%D9%8A%D8%A7%D8%A9%20%D9%82%D9%84%D8%A8%D9%8A.mp3' },
+    { title:'أسمر يا أسمراني', dur:268, url:'https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A4%20Asmar%20Ya%20Asmarani%20%20%D8%A3%D8%B3%D9%85%D8%B1%20%D9%8A%D8%A7%20%D8%A7%D8%B3%D9%85%D8%B1%D8%A7%D9%86%D9%8A%20.mp3' },
+    { title:'توبة', dur:315, url:'https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/B1%20Toba%20%D8%AA%D9%88%D8%A8%D8%A9.mp3' },
+    { title:'ضي القناديل', dur:445, url:'https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A1%20Day%20El%20Kanadil%20%20%D8%B6%D9%8A%20%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%AF%D9%8A%D9%84.mp3' },
+    { title:'يا قلبي يا خالي', dur:209, url:'https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/B2%20Ya%20qalby%20Ya%20Khaly%20%D9%8A%D8%A7%20%D9%82%D9%84%D8%A8%D9%8A%20%D9%8A%D8%A7%20%D8%AE%D8%A7%D9%84%D9%8A%20.mp3' }
   ]},
   { name:'أم كلثوم', freq:104.5, tracks:[
-    ['4hp_axW5E8o','الأطلال'],
-    ['HyFBXWljqGE','هو صحيح الهوى غلاب'],
-    ['Cghot7aq_FM','سهران لوحدي'],
-    ['pW_oyG2yfr0','هلت ليالي القمر'],
-    ['lYXpc-CLqQg','يا ليلة العيد'],
-    ['x90p0m6vg94','انت عمري']
-  ]}
+    { title:'الأطلال', dur:2401, url:'https://archive.org/download/oumkalthoum/Al_Atlal.mp3' },
+    { title:'إنت عمري', dur:3565, url:'https://archive.org/download/oumkalthoum/Enta_Omry.mp3' },
+    { title:'ألف ليلة وليلة', dur:2521, url:'https://archive.org/download/oumkalthoum/Alf_Lela_Wlela.mp3' },
+    { title:'الأمل حياتي', dur:2310, url:'https://archive.org/download/oumkalthoum/Amal_Hayaty.mp3' },
+    { title:'أنا في انتظارك', dur:2136, url:'https://archive.org/download/oumkalthoum/Ana_Fee_Entezarak.mp3' },
+    { title:'أقولك إيه', dur:3527, url:'https://archive.org/download/oumkalthoum/Akollak_Eah.mp3' }
+  ]},
 ];
 
 const MIN_F = 88, MAX_F = 108;
@@ -365,104 +370,128 @@ const dial = el('dial'), needle = el('needle'), scale = el('scale');
 const singerEl = el('singer'), songEl = el('song'), freqEl = el('freq'), stateEl = el('state');
 const stKnob = el('stKnob'), volKnob = el('volKnob');
 const playBtn = el('playBtn'), nextBtn = el('nextBtn');
+const audio = el('player');
+const bar = el('bar');
 
-let station = 0, track = 0, volume = 70, playing = false, started = false, player = null, apiReady = false;
-let skipGuard = 0;
-let watchdog = null;
+let station = 0, track = 0, volume = 70, started = false;
 
-/* ---------- dial scale ---------- */
 (function buildScale(){
-  const labels = [];
-  for (let f = MIN_F; f <= MAX_F; f += 2) labels.push(f);
   let html = '<div class="ticks"></div>';
-  labels.forEach(f => {
+  for (let f = MIN_F; f <= MAX_F; f += 2) {
     const pct = ((f - MIN_F) / (MAX_F - MIN_F)) * 100;
-    html += `<div class="tick-label" style="left:${pct}%">${f}</div>`;
-  });
+    html += '<div class="tick-label" style="left:' + pct + '%">' + f + '</div>';
+  }
   const SHORT = ['عبد الوهاب','نجاة','فريد','عبد الحليم','أم كلثوم'];
   STATIONS.forEach((s, i) => {
     const raw = ((s.freq - MIN_F) / (MAX_F - MIN_F)) * 100;
     const pct = Math.min(90, Math.max(10, raw));
-    html += `<div class="station-tag" style="left:${pct}%">${SHORT[i]}</div>`;
+    html += '<div class="station-tag" style="left:' + pct + '%">' + SHORT[i] + '</div>';
   });
   scale.innerHTML = html;
 })();
-
-/* ---------- audio (YouTube) ---------- */
-function loadApi(){
-  if (window.YT && window.YT.Player) { apiReady = true; createPlayer(); return; }
-  const tag = document.createElement('script');
-  tag.src = 'https://www.youtube.com/iframe_api';
-  document.head.appendChild(tag);
-  window.onYouTubeIframeAPIReady = () => { apiReady = true; createPlayer(); };
-}
-function createPlayer(){
-  if (player) return;
-  player = new YT.Player('yt', {
-    height:'1', width:'1',
-    videoId: STATIONS[0].tracks[0][0],
-    playerVars:{ autoplay:0, controls:0, disablekb:1, playsinline:1, rel:0, modestbranding:1 },
-    events:{
-      onReady: () => { player.setVolume(volume); },
-      onStateChange: (e) => {
-        if (e.data === YT.PlayerState.PLAYING) { playing = true; setState('يعمل الآن'); dial.classList.add('on'); playBtn.textContent = 'إيقاف'; }
-        if (e.data === YT.PlayerState.PAUSED) { playing = false; if (!watchdog || !started) { setState('متوقف'); playBtn.textContent = 'تشغيل'; } }
-        if (e.data === YT.PlayerState.ENDED) nextTrack();
-      },
-      onError: () => nextTrack()
-    }
-  });
-}
 
 function setState(text, cls){
   stateEl.textContent = text;
   stateEl.className = 'state' + (cls ? ' ' + cls : '');
 }
 
-function playCurrent(){
-  started = true;
-  if (!player || !apiReady) { loadApi(); setTimeout(playCurrent, 900); return; }
-  const [id, title] = STATIONS[station].tracks[track];
-  songEl.textContent = title;
-  try {
-    player.loadVideoById(id);
-    player.setVolume(volume);
-    player.playVideo();
-    setState('جارٍ التحميل');
-    startWatchdog();
-  } catch (err) {
-    setState('تعذر التشغيل');
+function updateMeta(t){
+  singerEl.textContent = STATIONS[station].name;
+  songEl.textContent = t.title;
+  freqEl.textContent = STATIONS[station].freq.toFixed(1);
+  if ('mediaSession' in navigator) {
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: t.title,
+        artist: STATIONS[station].name,
+        album: 'راديو الطرب'
+      });
+    } catch (e) {}
   }
 }
 
-function startWatchdog(){
-  clearInterval(watchdog);
-  let tries = 0;
-  watchdog = setInterval(() => {
-    if (!player || !player.getPlayerState) { clearInterval(watchdog); return; }
-    const st = player.getPlayerState();
-    if (st === 1) { clearInterval(watchdog); setState('يعمل الآن', 'playing'); return; }
-    if (st === 3) { return; }
-    if (tries++ > 10) { clearInterval(watchdog); return; }
-    try { player.playVideo(); } catch (err) {}
-  }, 1200);
+function playCurrent(){
+  const s = STATIONS[station], t = s.tracks[track];
+  started = true;
+  audio.src = t.url;
+  audio.volume = Math.max(0, Math.min(1, volume / 100));
+  setState('جارٍ التحميل');
+  updateMeta(t);
+  const p = audio.play();
+  if (p && p.catch) p.catch(() => setState('اضغط على «تشغيل»'));
 }
 
 function nextTrack(){
-  skipGuard++;
-  if (skipGuard > 25) { setState('لا يوجد تسجيل متاح'); skipGuard = 0; return; }
   track = (track + 1) % STATIONS[station].tracks.length;
-  if (playing || skipGuard < 3) playCurrent();
-  else { songEl.textContent = STATIONS[station].tracks[track][1]; }
+  if (started) playCurrent();
+  else updateMeta(STATIONS[station].tracks[track]);
 }
 
-/* ---------- tuning static ---------- */
+audio.addEventListener('playing', () => {
+  setState('يعمل الآن', 'playing');
+  playBtn.textContent = 'إيقاف';
+  dial.classList.add('on');
+  if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+});
+audio.addEventListener('pause', () => {
+  if (audio.ended) return;
+  setState('متوقف');
+  playBtn.textContent = 'تشغيل';
+  dial.classList.remove('on');
+  if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+});
+audio.addEventListener('ended', nextTrack);
+audio.addEventListener('error', () => { setState('تعذر التحميل — التالى'); setTimeout(nextTrack, 900); });
+audio.addEventListener('waiting', () => setState('جارٍ التحميل'));
+audio.addEventListener('timeupdate', () => {
+  if (bar && audio.duration && isFinite(audio.duration)) bar.style.width = (audio.currentTime / audio.duration * 100) + '%';
+});
+
+if ('mediaSession' in navigator) {
+  try {
+    navigator.mediaSession.setActionHandler('play', () => { started = true; playCurrent(); });
+    navigator.mediaSession.setActionHandler('pause', () => audio.pause());
+    navigator.mediaSession.setActionHandler('nexttrack', nextTrack);
+    navigator.mediaSession.setActionHandler('previoustrack', () => {
+      track = (track - 1 + STATIONS[station].tracks.length) % STATIONS[station].tracks.length;
+      playCurrent();
+    });
+  } catch (e) {}
+}
+
+function renderStation(){
+  const s = STATIONS[station];
+  singerEl.textContent = s.name;
+  songEl.textContent = s.tracks[track].title;
+  freqEl.textContent = s.freq.toFixed(1);
+  needle.style.left = (((s.freq - MIN_F) / (MAX_F - MIN_F)) * 100) + '%';
+  stKnob.setAttribute('aria-valuenow', String(station + 1));
+  stKnob.setAttribute('aria-valuetext', s.name);
+  stKnob.style.transform = 'rotate(' + (-135 + (station * 270 / (STATIONS.length - 1))) + 'deg)';
+  if (bar) bar.style.width = '0%';
+}
+
+function renderVolume(){
+  volKnob.style.transform = 'rotate(' + (-135 + (volume * 270 / 100)) + 'deg)';
+  volKnob.setAttribute('aria-valuenow', String(Math.round(volume)));
+  audio.volume = Math.max(0, Math.min(1, volume / 100));
+}
+
+function setStation(i){
+  if (i === station) return;
+  station = (i + STATIONS.length) % STATIONS.length;
+  track = 0;
+  tuningNoise();
+  renderStation();
+  if (started) playCurrent();
+}
+
 let audioCtx = null;
 function tuningNoise(){
   if (volume <= 0) return;
   try {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const dur = 0.32;
+    const dur = 0.3;
     const buf = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * dur), audioCtx.sampleRate);
     const data = buf.getChannelData(0);
     for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
@@ -471,40 +500,9 @@ function tuningNoise(){
     const gain = audioCtx.createGain(); gain.gain.value = Math.min(0.14, 0.14 * volume / 100);
     src.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
     src.start();
-  } catch (err) {}
+  } catch (e) {}
 }
 
-/* ---------- UI ---------- */
-function renderStation(animate){
-  const s = STATIONS[station];
-  singerEl.textContent = s.name;
-  songEl.textContent = s.tracks[track][1];
-  freqEl.textContent = s.freq.toFixed(1);
-  const pct = ((s.freq - MIN_F) / (MAX_F - MIN_F)) * 100;
-  needle.style.left = pct + '%';
-  stKnob.setAttribute('aria-valuenow', String(station + 1));
-  stKnob.setAttribute('aria-valuetext', s.name);
-  stKnob.style.transform = 'rotate(' + (-135 + (station * 270 / (STATIONS.length - 1))) + 'deg)';
-  dial.classList.toggle('on', playing);
-}
-
-function renderVolume(){
-  volKnob.style.transform = 'rotate(' + (-135 + (volume * 270 / 100)) + 'deg)';
-  volKnob.setAttribute('aria-valuenow', String(Math.round(volume)));
-  if (player && apiReady) player.setVolume(volume);
-}
-
-function setStation(i){
-  if (i === station) return;
-  station = (i + STATIONS.length) % STATIONS.length;
-  track = 0;
-  skipGuard = 0;
-  tuningNoise();
-  renderStation(true);
-  if (started) playCurrent();
-}
-
-/* ---------- knob dragging ---------- */
 function knobDrag(node, onDelta, onClick){
   let dragging = false, startAngle = 0, moved = 0;
   const angleAt = (ev) => {
@@ -514,7 +512,7 @@ function knobDrag(node, onDelta, onClick){
   };
   node.addEventListener('pointerdown', (ev) => {
     dragging = true; moved = 0; startAngle = angleAt(ev);
-    node.setPointerCapture(ev.pointerId);
+    try { node.setPointerCapture(ev.pointerId); } catch (e) {}
     ev.preventDefault();
   });
   node.addEventListener('pointermove', (ev) => {
@@ -530,18 +528,17 @@ function knobDrag(node, onDelta, onClick){
   node.addEventListener('pointerup', (ev) => {
     if (!dragging) return;
     dragging = false;
-    try { node.releasePointerCapture(ev.pointerId); } catch (err) {}
+    try { node.releasePointerCapture(ev.pointerId); } catch (e) {}
     if (!moved && onClick) onClick();
   });
   node.addEventListener('pointercancel', () => { dragging = false; });
-  node.addEventListener('wheel', (ev) => { ev.preventDefault(); onDelta(ev.deltaY > 0 ? 14 : -14); }, { passive:false });
+  node.addEventListener('wheel', (ev) => { ev.preventDefault(); onDelta(ev.deltaY > 0 ? 14 : -14); }, { passive: false });
   node.addEventListener('keydown', (ev) => {
     if (ev.key === 'ArrowLeft' || ev.key === 'ArrowDown') { ev.preventDefault(); onDelta(-14); }
     if (ev.key === 'ArrowRight' || ev.key === 'ArrowUp') { ev.preventDefault(); onDelta(14); }
   });
 }
 
-/* station knob: quantised to detents */
 let stationAccum = 0;
 knobDrag(stKnob, (d) => {
   stationAccum += d;
@@ -553,7 +550,6 @@ knobDrag(stKnob, (d) => {
   }
 }, () => setStation(station + 1));
 
-/* volume knob */
 let volAccum = 0;
 knobDrag(volKnob, (d) => {
   volAccum += d;
@@ -564,19 +560,16 @@ knobDrag(volKnob, (d) => {
   }
 }, () => { volume = volume > 0 ? 0 : 70; renderVolume(); });
 
-/* ---------- buttons ---------- */
 playBtn.addEventListener('click', () => {
-  if (!player || !apiReady) { loadApi(); setTimeout(() => playBtn.click(), 800); return; }
-  if (playing) { player.pauseVideo(); playing = false; playBtn.textContent = 'تشغيل'; setState('متوقف'); dial.classList.remove('on'); }
-  else { started = true; playCurrent(); }
+  if (audio.paused) { started = true; playCurrent(); }
+  else { audio.pause(); }
 });
-nextBtn.addEventListener('click', () => { started = true; track = (track + 1) % STATIONS[station].tracks.length; playCurrent(); });
+nextBtn.addEventListener('click', () => { started = true; nextTrack(); });
 
-/* ---------- boot ---------- */
-renderStation(false);
+renderStation();
 renderVolume();
-loadApi();
 setState('اضغط على «تشغيل»');
+
 </script>
 </body>
 </html>
