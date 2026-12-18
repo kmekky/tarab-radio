@@ -179,7 +179,12 @@
     align-items:center;
   }
   .knob-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
-  .knob{
+  .knob{position:relative;width:80px;height:82px;display:grid;place-items:center;touch-action:none;user-select:none;cursor:grab;border-radius:50%;-webkit-tap-highlight-color:transparent}
+  .knob:focus-visible{outline:2px solid #efc988;outline-offset:2px}
+  .knob[data-turning]{cursor:grabbing}
+  .knob[data-turning] .knob-face{transition:none}
+  .knob-face{
+    pointer-events:none;
     position:relative;
     width:70px;height:70px;border-radius:50%;
     background:
@@ -192,16 +197,16 @@
       0 0 0 3px rgba(216,178,106,.30);
     cursor:grab;
     touch-action:none;
-    transition:transform .35s cubic-bezier(.22,.9,.25,1);
+    transition:transform .16s cubic-bezier(.22,.9,.25,1);
   }
   .knob:active{cursor:grabbing}
-  .knob::before{ /* knurled ring */
+  .knob-face::before{ /* knurled ring */
     content:""; position:absolute; inset:5px; border-radius:50%;
     background:repeating-conic-gradient(from 0deg, rgba(255,255,255,.10) 0 3deg, rgba(0,0,0,.16) 3deg 6deg);
     mask-image:radial-gradient(circle, transparent 56%, #000 60%);
     -webkit-mask-image:radial-gradient(circle, transparent 56%, #000 60%);
   }
-  .knob::after{ /* pointer */
+  .knob-face::after{ /* pointer */
     content:""; position:absolute; left:50%; top:7px; width:3px; height:15px;
     transform:translateX(-50%); border-radius:2px;
     background:linear-gradient(180deg,#ffe9bd,#c9a059);
@@ -276,7 +281,8 @@
   #mixTag[hidden],.radio-details[hidden],.radio-details a[hidden]{display:none}
   @media (max-width:380px){
     .panel{grid-template-columns:70px 1fr 70px}
-    .knob{width:62px;height:62px}
+    .knob{width:72px;height:74px}
+    .knob-face{width:62px;height:62px}
     .card .singer{font-size:14px}
   }
 </style>
@@ -298,7 +304,7 @@
 
     <div class="panel">
       <div class="knob-wrap">
-        <div class="knob" id="volKnob" role="slider" tabindex="0" aria-label="الصوت" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"></div>
+        <div class="knob" id="volKnob" role="slider" tabindex="0" aria-label="مقبض مستوى الصوت" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><span class="knob-face" aria-hidden="true"></span></div>
         <div class="knob-label">الصوت</div>
       </div>
 
@@ -312,7 +318,7 @@
       </div>
 
       <div class="knob-wrap">
-        <div class="knob" id="stKnob" role="slider" tabindex="0" aria-label="المحطات" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"></div>
+        <div class="knob" id="stKnob" role="slider" tabindex="0" aria-label="مقبض المحطات" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1"><span class="knob-face" aria-hidden="true"></span></div>
         <div class="knob-label">المحطات</div>
       </div>
     </div>
@@ -329,6 +335,7 @@
     </div>
     <section id="lyricsPanel" class="radio-details" hidden aria-labelledby="lyricsHeading"><h2 id="lyricsHeading">الكلمات</h2><p id="lyricsText"></p><a id="lyricsLink" target="_blank" rel="noopener" hidden></a></section>
     <section id="factsPanel" class="radio-details" hidden aria-labelledby="factsHeading"><h2 id="factsHeading">معلومات التسجيل</h2><dl id="factsList"></dl><p id="factsCredits"></p></section>
+    <div class="note">حرّك إصبعك على محيط كل مقبض لتدويره.</div>
     <div class="note">المصدر: أرشيف الإنترنت. يعتمد استمرار التشغيل عند قفل الشاشة على الهاتف والمتصفح.</div>
     <div class="signature">مصنوع من أجل كريم مكي</div>
   </div>
@@ -621,20 +628,34 @@ if ('mediaSession' in navigator) {
   } catch (e) {}
 }
 
-function renderStation(){
-  const s = STATIONS[station];
-  updateMeta(s.tracks[track]);
-  needle.style.left = (((s.freq - MIN_F) / (MAX_F - MIN_F)) * 100) + '%';
-  stKnob.setAttribute('aria-valuenow', String(station + 1));
-  stKnob.setAttribute('aria-valuetext', s.name);
-  stKnob.style.transform = 'rotate(' + (-135 + (station * 270 / (STATIONS.length - 1))) + 'deg)';
-  if (bar) bar.style.width = '0%';
+const ROT_MIN = -135, ROT_MAX = 135, ROT_RANGE = ROT_MAX - ROT_MIN;
+const STEP_ANGLE = ROT_RANGE / (STATIONS.length - 1);
+const clamp = (x,min,max) => Math.max(min,Math.min(max,x));
+function paintAngle(node, angle){ node.firstElementChild.style.transform = `rotate(${angle}deg)`; }
+function paintStation(i, preview=false){
+  const st = STATIONS[i];
+  needle.style.left = (((st.freq - MIN_F) / (MAX_F - MIN_F)) * 100) + '%';
+  stKnob.setAttribute('aria-valuenow',String(i + 1));
+  stKnob.setAttribute('aria-valuetext',st.name);
+  if (preview){
+    el('mixTag').hidden = st !== mix;
+    singerEl.textContent=st.name;
+    songEl.textContent='حرّر المقبض للاختيار';
+    freqEl.textContent=st.freq.toFixed(1);
+  }
 }
-
+function renderStation(){
+  updateMeta(STATIONS[station].tracks[track]);
+  paintStation(station);
+  if(!stKnob.hasAttribute('data-turning'))paintAngle(stKnob,ROT_MIN+station*STEP_ANGLE);
+  if(bar)bar.style.width='0%';
+}
 function renderVolume(){
-  volKnob.style.transform = 'rotate(' + (-135 + (volume * 270 / 100)) + 'deg)';
-  volKnob.setAttribute('aria-valuenow', String(Math.round(volume)));
-  audio.volume = Math.max(0, Math.min(1, volume / 100));
+  paintAngle(volKnob,ROT_MIN+volume*ROT_RANGE/100);
+  volKnob.setAttribute('aria-valuenow',String(Math.round(volume)));
+  volKnob.setAttribute('aria-valuetext',Math.round(volume)+'٪');
+  audio.muted=volume<=0;
+  audio.volume=clamp(volume/100,0,1);
 }
 
 function setStation(i){
@@ -668,62 +689,68 @@ function tuningNoise(){
   } catch (e) {}
 }
 
-function knobDrag(node, onDelta, onClick){
-  let dragging = false, startAngle = 0, moved = 0;
-  const angleAt = (ev) => {
-    const r = node.getBoundingClientRect();
-    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    return Math.atan2(ev.clientY - cy, ev.clientX - cx) * 180 / Math.PI;
-  };
-  node.addEventListener('pointerdown', (ev) => {
-    dragging = true; moved = 0; startAngle = angleAt(ev);
-    try { node.setPointerCapture(ev.pointerId); } catch (e) {}
-    ev.preventDefault();
+function connectRotary(node, handlers){
+  let pointer=null, prev=null, angle=0, centre=null, moved=false;
+  function pointerAngle(e){
+    const x=e.clientX-centre.x,y=e.clientY-centre.y;
+    return Math.hypot(x,y)<10 ? null : Math.atan2(y,x)*180/Math.PI;
+  }
+  node.addEventListener('pointerdown',e=>{
+    if(pointer!==null || (e.pointerType==='mouse' && e.button!==0))return;
+    const r=node.getBoundingClientRect();centre={x:r.left+r.width/2,y:r.top+r.height/2};
+    pointer=e.pointerId;prev=pointerAngle(e);angle=handlers.start();moved=false;
+    node.setPointerCapture(pointer);node.setAttribute('data-turning','');
+    e.preventDefault();
   });
-  node.addEventListener('pointermove', (ev) => {
-    if (!dragging) return;
-    const a = angleAt(ev);
-    let d = a - startAngle;
-    if (d > 180) d -= 360;
-    if (d < -180) d += 360;
-    if (Math.abs(d) > 2) moved = 1;
-    onDelta(d);
-    startAngle = a;
+  node.addEventListener('pointermove',e=>{
+    if(e.pointerId!==pointer)return;
+    const next=pointerAngle(e);
+    if(next===null || prev===null){prev=next;return;}
+    const delta=((next-prev+540)%360)-180;
+    if(!moved && Math.abs(delta)<1.8)return;
+    prev=next;
+    if(Math.abs(delta)<0.01)return;
+    moved=true;angle=clamp(angle+delta,ROT_MIN,ROT_MAX);handlers.turn(angle);
+    e.preventDefault();
   });
-  node.addEventListener('pointerup', (ev) => {
-    if (!dragging) return;
-    dragging = false;
-    try { node.releasePointerCapture(ev.pointerId); } catch (e) {}
-    if (!moved && onClick) onClick();
-  });
-  node.addEventListener('pointercancel', () => { dragging = false; });
-  node.addEventListener('wheel', (ev) => { ev.preventDefault(); onDelta(ev.deltaY > 0 ? 14 : -14); }, { passive: false });
-  node.addEventListener('keydown', (ev) => {
-    if (ev.key === 'ArrowLeft' || ev.key === 'ArrowDown') { ev.preventDefault(); onDelta(-14); }
-    if (ev.key === 'ArrowRight' || ev.key === 'ArrowUp') { ev.preventDefault(); onDelta(14); }
+  function release(e,cancelled){
+    if(e.pointerId!==pointer)return;
+    pointer=null;node.removeAttribute('data-turning');
+    if(moved)handlers.finish(cancelled);
+  }
+  node.addEventListener('pointerup',e=>release(e,false));
+  node.addEventListener('pointercancel',e=>release(e,true));
+  node.addEventListener('lostpointercapture',e=>release(e,true));
+  node.addEventListener('keydown',e=>{
+    if(!['ArrowLeft','ArrowDown','ArrowRight','ArrowUp','Home','End'].includes(e.key))return;
+    e.preventDefault();handlers.key(e.key);
   });
 }
-
-let stationAccum = 0;
-knobDrag(stKnob, (d) => {
-  stationAccum += d;
-  const step = 270 / (STATIONS.length - 1);
-  if (Math.abs(stationAccum) >= step * 0.55) {
-    const dir = stationAccum > 0 ? 1 : -1;
-    stationAccum = 0;
-    setStation(station + dir);
-  }
-}, () => setStation(station + 1));
-
-let volAccum = 0;
-knobDrag(volKnob, (d) => {
-  volAccum += d;
-  if (Math.abs(volAccum) >= 6) {
-    const next = Math.max(0, Math.min(100, volume + volAccum * 0.45));
-    volAccum = 0;
-    if (Math.round(next) !== Math.round(volume)) { volume = next; renderVolume(); }
-  }
-}, () => { volume = volume > 0 ? 0 : 70; renderVolume(); });
+let detent=0;
+connectRotary(stKnob,{
+  start(){detent=station;return ROT_MIN+station*STEP_ANGLE;},
+  turn(angle){
+    const slot=(angle-ROT_MIN)/STEP_ANGLE;
+    let next=detent;
+    while(slot>=next+0.55 && next<STATIONS.length-1)next++;
+    while(slot<=next-0.55 && next>0)next--;
+    if(next!==detent){detent=next;paintStation(detent,true);if(navigator.vibrate)navigator.vibrate(7);}
+    const nearest=ROT_MIN+detent*STEP_ANGLE;
+    const distance=angle-nearest;
+    paintAngle(stKnob,Math.abs(distance)<12 ? nearest+distance*(.65+.35*Math.abs(distance)/12) : angle);
+  },
+  finish(cancelled){
+    if(!cancelled && detent!==station)setStation(detent);
+    else {updateMeta(STATIONS[station].tracks[track]);paintStation(station);paintAngle(stKnob,ROT_MIN+station*STEP_ANGLE);}
+  },
+  key(key){setStation(key==='Home'?0:key==='End'?STATIONS.length-1:clamp(station+(['ArrowRight','ArrowUp'].includes(key)?1:-1),0,STATIONS.length-1));}
+});
+connectRotary(volKnob,{
+  start(){return ROT_MIN+volume*ROT_RANGE/100;},
+  turn(angle){volume=(angle-ROT_MIN)/ROT_RANGE*100;renderVolume();},
+  finish(){renderVolume();},
+  key(key){volume=key==='Home'?0:key==='End'?100:clamp(volume+(['ArrowRight','ArrowUp'].includes(key)?5:-5),0,100);renderVolume();}
+});
 
 playBtn.addEventListener('click', () => {
   if (pendingStart || (!audio.paused && !audio.ended)) stopPlayback();
