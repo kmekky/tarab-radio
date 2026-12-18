@@ -269,6 +269,22 @@
   }
   .progress{height:3px; margin-top:6px; border-radius:2px; background:rgba(90,63,33,.25); overflow:hidden}
   .progress .bar{height:100%; width:0%; background:linear-gradient(90deg,#8a6224,#c0392b); transition:width .4s linear}
+  .small-dials{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:9px 2px 4px;margin-top:14px;border-top:1px solid #aa805a55}
+  .small-dial{display:grid;justify-items:center;grid-template-rows:minmax(23px,auto) auto auto auto;text-align:center;line-height:1.3}
+  .small-dial .knob-label{font-size:10px;line-height:1.2;letter-spacing:0;align-self:center}
+  .small-dial .knob{width:100%;max-width:76px;height:65px}
+  .small-dial .knob-face{width:49px;height:49px}
+  .small-dial .knob-face::after{height:10px;top:4px}
+  .knob-power .knob-face{background:radial-gradient(circle at 35% 30%,#713e28,#362011 67% ,#190d06)}
+  .knob-power .knob-face::after{background:#ffb178}
+  .knob-track .knob-face{background:radial-gradient(circle at 38% 30%,#9a7644,#42301b 65%,#1c1108)}
+  .knob-track .knob-face::before{background:repeating-conic-gradient(#ffdb8b28 0deg 8deg,#0004 8deg 16deg)}
+  .knob-lyrics .knob-face{background:radial-gradient(circle at 38% 30%,#51604d,#29352b 67%,#151b15)}
+  .knob-lyrics .knob-face::after{background:#c2deb0}
+  .knob-facts .knob-face{background:radial-gradient(circle at 38% 30%,#5d576c,#332c3d 67%,#16121d)}
+  .knob-facts .knob-face::after{background:#e2c8ee}
+  .dial-marks{width:100%;max-width:76px;display:flex;justify-content:space-between;gap:2px;color:#e0c6a5;font-size:8px}
+  .dial-read{font-size:9px;color:#f0d19b;font-weight:700;margin-top:3px;min-height:13px}
   #player{display:none}
   .details-tools{display:flex;justify-content:center;gap:8px;margin-top:12px}
   .details-tools button{padding-inline:10px}
@@ -313,7 +329,7 @@
         <div class="freq" id="freq">88.5</div>
         <div class="singer" id="singer">محمد عبد الوهاب</div>
         <div class="song" id="song">—</div>
-        <div class="state" id="state" role="status" aria-live="polite">اضغط على مفتاح التشغيل</div>
+        <div class="state" id="state" role="status" aria-live="polite">أدر مقبض التشغيل نحو اليمين</div>
         <div class="progress"><div class="bar" id="bar"></div></div>
       </div>
 
@@ -323,15 +339,11 @@
       </div>
     </div>
 
-    <div class="buttons">
-      <button class="btn" id="playBtn" type="button">تشغيل</button>
-      <button class="btn" id="nextBtn" type="button">الأغنية التالية</button>
-      <button class="btn" id="prevBtn" type="button">الأغنية السابقة</button>
-    </div>
-
-    <div class="details-tools" aria-label="عن التسجيل">
-      <button class="btn" id="lyricsToggle" type="button" aria-expanded="false" aria-controls="lyricsPanel">الكلمات</button>
-      <button class="btn" id="factsToggle" type="button" aria-expanded="false" aria-controls="factsPanel">معلومات التسجيل</button>
+    <div class="small-dials" aria-label="مقابض الراديو">
+      <div class="small-dial knob-power"><div class="knob-label">التشغيل</div><div class="knob" id="powerKnob" role="slider" tabindex="0" aria-label="التشغيل" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span></div><div class="dial-marks" aria-hidden="true" dir="ltr"><span>متوقف</span><span>تشغيل</span></div><output class="dial-read" id="powerKnobRead"></output></div>
+      <div class="small-dial knob-track"><div class="knob-label">الأغنية</div><div class="knob" id="trackKnob" role="slider" tabindex="0" aria-label="الأغنية" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span></div><div class="dial-marks" aria-hidden="true" dir="ltr"><span>السابق</span><span>التالي</span></div><output class="dial-read" id="trackKnobRead"></output></div>
+      <div class="small-dial knob-lyrics"><div class="knob-label">الكلمات</div><div class="knob" id="lyricsKnob" role="slider" tabindex="0" aria-label="الكلمات" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-controls="lyricsPanel"><span class="knob-face" aria-hidden="true"></span></div><div class="dial-marks" aria-hidden="true" dir="ltr"><span>مغلق</span><span>مفتوح</span></div><output class="dial-read" id="lyricsKnobRead"></output></div>
+      <div class="small-dial knob-facts"><div class="knob-label">معلومات التسجيل</div><div class="knob" id="factsKnob" role="slider" tabindex="0" aria-label="معلومات التسجيل" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-controls="factsPanel"><span class="knob-face" aria-hidden="true"></span></div><div class="dial-marks" aria-hidden="true" dir="ltr"><span>مغلق</span><span>مفتوح</span></div><output class="dial-read" id="factsKnobRead"></output></div>
     </div>
     <section id="lyricsPanel" class="radio-details" hidden aria-labelledby="lyricsHeading"><h2 id="lyricsHeading">الكلمات</h2><p id="lyricsText"></p><a id="lyricsLink" target="_blank" rel="noopener" hidden></a></section>
     <section id="factsPanel" class="radio-details" hidden aria-labelledby="factsHeading"><h2 id="factsHeading">معلومات التسجيل</h2><dl id="factsList"></dl><p id="factsCredits"></p></section>
@@ -407,7 +419,7 @@ const el = (id) => document.getElementById(id);
 const dial = el('dial'), needle = el('needle'), scale = el('scale');
 const singerEl = el('singer'), songEl = el('song'), freqEl = el('freq'), stateEl = el('state');
 const stKnob = el('stKnob'), volKnob = el('volKnob');
-const playBtn = el('playBtn'), nextBtn = el('nextBtn'), prevBtn = el('prevBtn');
+const powerKnob=el('powerKnob'), trackKnob=el('trackKnob'), lyricsKnob=el('lyricsKnob'), factsKnob=el('factsKnob');
 const audio = el('player');
 const bar = el('bar');
 
@@ -455,13 +467,6 @@ function setState(text, cls){
 }
 
 const recordFacts = {"يا دي النعيم": {"writer": "أحمد رامي", "composer": "محمد عبد الوهاب", "workYear": "١٩٣٨، فيلم يحيا الحب", "fact": "https://x.tarab.ai/s/L0017", "lyric": "https://x.tarab.ai/s/L0017"}, "تراعيني قيراط": {"writer": "حسين السيد", "composer": "محمد عبد الوهاب", "workYear": "١٩٥٣، أقدم سنة موثّقة في المرجع", "fact": "https://x.tarab.ai/s/W0300", "excerpt": "تراعينى قيراط أراعيك قيراطين", "lyric": "https://klmat.com/lyrics/%D8%AA%D8%B1%D8%A7%D8%B9%D9%8A%D9%86%D9%8A-%D9%82%D9%8A%D8%B1%D8%A7%D8%B7-%D9%85%D8%AD%D9%85%D8%AF-%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8", "lyricLabel": "كلمات"}, "إلا إنت": {"writer": "مأمون الشناوي", "composer": "محمد عبد الوهاب", "workYear": "١٩٦٩، ظهور العمل في فيلم", "fact": "https://x.tarab.ai/s/E0191", "excerpt": "إلا إنت", "lyric": "https://kalimat.anghami.com/lyrics/99165102", "lyricLabel": "أنغامي"}, "الليلة النور هل علينا": {"writer": "بيرم التونسي", "composer": "فريد الأطرش", "year": "١٩٥٨", "version": "حفل نادي الضباط بمناسبة عيد الجلاء، ١٧ أبريل", "fact": "https://x.tarab.ai/s/F0257", "excerpt": "الليلة النور هل علينا ونعيم الدنيا حوالينا", "lyric": "https://fnanen.com/klmat/alaghany/f/fryd-ala6rsh/allylh-alnor-hl.html?arabic=%D8%A7%D9%84%D9%84%D9%8A%D9%84%D9%87+%D8%A7%D9%84%D9%86%D9%88%D8%B1+%D9%87%D9%84", "lyricLabel": "فنانين"}, "أشتقت لك (حفلة ١٩٦٤)": {"writer": "عبد الجليل وهبي", "year": "١٩٦٤", "version": "حفل نقابة المهن الزراعية، ١٤ فبراير", "fact": "https://x.tarab.ai/s/F0296", "factLabel": "أعلام الطرب", "composer": "فريد الأطرش", "workYear": "١٩٦٢، العرض السينمائي"}, "الربيع (تسجيل إذاعي مطوّل)": {"version": "تسجيل إذاعي مطوّل؛ تاريخ التسجيل غير مؤكد", "fact": "https://x.tarab.ai/s/F0123", "factLabel": "أعلام الطرب", "writer": "مأمون الشناوي", "composer": "فريد الأطرش", "workYear": "١٩٤٧، تاريخ التلحين بحسب المرجع"}, "أول مرة": {"writer": "إسماعيل الحبروك", "composer": "منير مراد", "workYear": "١٩٥٧، فيلم الوسادة الخالية", "fact": "https://x.tarab.ai/s/H0110", "lyric": "https://x.tarab.ai/s/H0110", "excerpt": "اول مره تحب يا قلبى و أول يوم أتهنا"}, "الأطلال": {"writer": "إبراهيم ناجي", "composer": "رياض السنباطي", "workYear": "١٩٦٦، أول أداء موثّق في المرجع", "fact": "https://x.tarab.ai/s/U0300", "lyric": "https://x.tarab.ai/s/U0300", "excerpt": "يا فؤادى لا تسل أين الهوى"}, "كل اللي حب اتنصف": {"writer": "إبراهيم عبد الله", "composer": "محمد عبد الوهاب", "fact": "https://x.tarab.ai/s/W0074", "factLabel": "أعلام الطرب", "workYear": "١٩٣١"}, "الظلم ده كان ليه": {"writer": "أحمد رامي", "composer": "محمد عبد الوهاب", "fact": "https://x.tarab.ai/s/W0629", "factLabel": "أعلام الطرب"}, "أشكي لمين الهوى": {"writer": "حسين النحاس", "composer": "محمد عبد الوهاب", "fact": "https://x.tarab.ai/s/W0068", "factLabel": "أعلام الطرب", "workYear": "١٩٣١"}, "بلبل حيران": {"writer": "أحمد شوقي", "composer": "محمد عبد الوهاب", "fact": "https://x.tarab.ai/s/W0064", "factLabel": "أعلام الطرب", "workYear": "١٩٣٠", "excerpt": "بلبل حيران بلبل حيران على الغصون", "lyric": "https://song.nu/lyrics/%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D8%A7%D8%BA%D9%86%D9%8A%D8%A9-%D8%A8%D9%84%D8%A8%D9%84-%D8%AD%D9%8A%D8%B1%D8%A7%D9%86-%D9%85%D8%AD%D9%85%D8%AF-%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8", "lyricLabel": "كلمات أغاني"}, "طول عمري عايش لوحدي": {"writer": "أحمد رامي", "composer": "محمد عبد الوهاب", "fact": "https://x.tarab.ai/s/W0155", "factLabel": "أعلام الطرب", "workYear": "١٩٣٩", "excerpt": "طول عمري عايش لوحدي وحيد وراضي بحالي", "lyric": "https://xpredo.com/lyric/5454/%D8%B7%D9%88%D9%84-%D8%B9%D9%85%D8%B1%D9%8A-%D8%B9%D8%A7%D9%8A%D8%B4-%D9%84%D9%88%D8%AD%D8%AF%D9%8A", "lyricLabel": "إكس بريدو"}, "الطير المسافر": {"writer": "محمد حمزة", "composer": "بليغ حمدي", "fact": "https://x.tarab.ai/s/E0188", "factLabel": "أعلام الطرب", "workYear": "١٩٦٩، إصدار الأسطوانة", "excerpt": "الطير المسافر", "lyric": "https://x.tarab.ai/s/E0188", "lyricLabel": "أعلام الطرب"}, "القريب منك بعيد": {"writer": "حسين السيد", "composer": "محمد عبد الوهاب", "fact": "https://x.tarab.ai/s/E0184", "factLabel": "أعلام الطرب", "workYear": "١٩٦٧، العرض السينمائي"}, "ارحمني وطمني": {"writer": "حسين السيد", "composer": "فريد الأطرش", "fact": "https://x.tarab.ai/s/F0270", "factLabel": "أعلام الطرب", "workYear": "١٩٦١، العرض السينمائي", "excerpt": "ارحمنى وطمنى وافتح لى باب قلبك", "lyric": "https://kalimat.anghami.com/lyrics/101251", "lyricLabel": "أنغامي"}, "كفاية يا عين": {"writer": "يوسف بدروس", "composer": "فريد الأطرش", "fact": "https://x.tarab.ai/s/F0233", "factLabel": "أعلام الطرب", "workYear": "١٩٥٦، العرض السينمائي", "excerpt": "بتبكى يا عين على الغايبين", "lyric": "https://qasaied.net/song/14689", "lyricLabel": "قصايد"}, "من يوم جفاكي": {"writer": "يوسف بدروس", "composer": "فريد الأطرش", "fact": "https://x.tarab.ai/s/F0033", "factLabel": "أعلام الطرب", "workYear": "١٩٣٧، أقدم أداء موثَّق في المرجع", "excerpt": "من يوم جفاكِ حيران معاكِ", "lyric": "https://qasaied.net/song/14704", "lyricLabel": "قصايد"}, "وحياة قلبي": {"writer": "فتحي قورة", "composer": "منير مراد", "fact": "https://x.tarab.ai/s/H0158", "factLabel": "أعلام الطرب", "workYear": "١٩٦٢، العرض السينمائي", "excerpt": "وحياة قلبى وأفراحه", "lyric": "https://kalimat.anghami.com/lyrics/100328", "lyricLabel": "أنغامي"}, "أسمر يا أسمراني": {"writer": "إسماعيل الحبروك", "composer": "كمال الطويل", "fact": "https://x.tarab.ai/s/H0086", "factLabel": "أعلام الطرب", "workYear": "١٩٥٧", "excerpt": "اسمر يا اسمرانى مين قساك عليا", "lyric": "https://x.tarab.ai/s/H0086", "lyricLabel": "أعلام الطرب"}, "ضي القناديل": {"writer": "الأخوان رحباني", "composer": "محمد عبد الوهاب", "fact": "https://x.tarab.ai/s/H0167", "factLabel": "أعلام الطرب", "workYear": "١٩٦٤، إصدار الأسطوانة", "excerpt": "ضى القناديل", "lyric": "https://kalimat.anghami.com/lyrics/100023", "lyricLabel": "أنغامي"}, "يا قلبي يا خالي": {"writer": "حسين السيد", "composer": "محمد عبد الوهاب", "fact": "https://x.tarab.ai/s/H0105", "factLabel": "أعلام الطرب", "workYear": "١٩٥٦، العرض السينمائي", "excerpt": "يا قلبى ياخالى", "lyric": "https://kalimat.anghami.com/lyrics/100891", "lyricLabel": "أنغامي"}, "إنت عمري": {"writer": "أحمد شفيق كامل", "composer": "محمد عبد الوهاب", "fact": "https://x.tarab.ai/s/U0291", "factLabel": "أعلام الطرب", "workYear": "١٩٦٤، أقدم أداء موثَّق في المرجع", "excerpt": "رجعونى عنيك لايامى اللى راحو", "lyric": "https://x.tarab.ai/s/U0291", "lyricLabel": "أعلام الطرب"}, "ألف ليلة وليلة": {"writer": "مرسي جميل عزيز", "composer": "بليغ حمدي", "fact": "https://x.tarab.ai/s/U0312", "factLabel": "أعلام الطرب", "workYear": "١٩٦٩، أقدم أداء موثَّق في المرجع", "excerpt": "يا حبيبى .. يا حبيبى..يا حبيبى", "lyric": "https://x.tarab.ai/s/U0312", "lyricLabel": "أعلام الطرب"}, "الأمل حياتي": {"writer": "أحمد شفيق كامل", "composer": "محمد عبد الوهاب", "fact": "https://x.tarab.ai/s/U0298", "factLabel": "أعلام الطرب", "workYear": "١٩٦٥، أقدم أداء موثَّق في المرجع", "excerpt": "أمل حياتى ياحب غالى ما ينتهيش", "lyric": "https://kalimat.anghami.com/lyrics/13270745", "lyricLabel": "أنغامي"}, "أنا في انتظارك": {"writer": "بيرم التونسي", "composer": "زكريا أحمد", "fact": "https://x.tarab.ai/s/U0187", "factLabel": "أعلام الطرب", "workYear": "١٩٤٣", "excerpt": "أنا فى انتظارك", "lyric": "https://x.tarab.ai/s/U0187", "lyricLabel": "أعلام الطرب"}, "أقولك إيه": {"writer": "عبد الفتاح مصطفى", "composer": "رياض السنباطي", "fact": "https://x.tarab.ai/s/U0286", "factLabel": "أعلام الطرب", "workYear": "١٩٦٣، أقدم أداء موثَّق في المرجع", "excerpt": "أقولك ايه عن الشوق يا حبيبي", "lyric": "https://x.tarab.ai/s/U0286", "lyricLabel": "أعلام الطرب"}, "فاكرة": {"excerpt": "فاكرة؟ انا ناسية وفاكرة", "lyric": "https://kalimat.anghami.com/lyrics/1644956", "lyricLabel": "أنغامي"}, "آه لو تعرف": {"excerpt": "آه لو تعرف يا حبيب قلبي", "lyric": "https://kalimat.anghami.com/lyrics/102545", "lyricLabel": "أنغامي"}, "أنا بعشق البحر": {"excerpt": "انا بعشق البحر", "lyric": "https://kalimat.anghami.com/lyrics/102905", "lyricLabel": "أنغامي"}, "جلّ شأن الإله": {"excerpt": "جل شأن الاله رب البرايا خالق الخلق دائم", "lyric": "https://www.al-kalemaat.com/2020/05/lyrics-jalla-shaan-alelah.html", "lyricLabel": "الكلمات"}, "يا نور كل شيء": {"excerpt": "يا نور كل شيء وهداه يا رب كل", "lyric": "https://www.al-kalemaat.com/2018/08/lyrics-noor-kol-shay.html", "lyricLabel": "الكلمات"}};
-for (const key of ['lyrics','facts']){
-  const button=el(key+'Toggle'), panel=el(key+'Panel');
-  button.addEventListener('click', () => {
-    panel.hidden=!panel.hidden;
-    button.setAttribute('aria-expanded',String(!panel.hidden));
-  });
-}
 function showDetails(t){
   const f=recordFacts[t.title] || {};
   const artist=t.artist || STATIONS[station].name;
@@ -527,16 +532,16 @@ function playCurrent(){
     audio.pause();
     started = false;
     updateMeta(t);
-    playBtn.textContent = 'إعادة التشغيل';
+    showPower(false);
     dial.classList.remove('on');
-    setState(reason === 'NotAllowedError' ? 'لم يسمح المتصفح بالتشغيل. اضغط لإعادة المحاولة.' : 'تعذّر تشغيل «' + t.title + '». أعد المحاولة أو اختر أغنية أخرى.');
+    setState(reason === 'NotAllowedError' ? 'لم يسمح المتصفح بالتشغيل. أدر مقبض التشغيل لإعادة المحاولة.' : 'تعذّر تشغيل «' + t.title + '». أدر مقبض التشغيل للمحاولة مجددًا أو اختر أغنية أخرى.');
   }
   function start(){
     const index = which;
     const source = sources[index];
     playingSource = source;
     setState(index ? 'جارٍ التحميل من خادم آخر…' : 'جارٍ التحميل…');
-    playBtn.textContent = 'إيقاف';
+    showPower(true);
     audio.onerror = () => { if (audio.error && audio.currentSrc === source) failed(index, 'MediaError'); };
     audio.src = source;
     renderVolume();
@@ -568,7 +573,7 @@ function stopPlayback(){
   dropPreload();
   audio.pause();
   setState('متوقف');
-  playBtn.textContent = 'تشغيل';
+    showPower(false);
   dial.classList.remove('on');
   if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
 }
@@ -589,7 +594,8 @@ function syncTransport(){
     } else {
       setState('جارٍ التحميل…');
     }
-    if(playBtn.textContent!=='إيقاف')playBtn.textContent='إيقاف';
+    
+    showPower(true);
     if ('mediaSession' in navigator && navigator.mediaSession.playbackState !== 'playing') navigator.mediaSession.playbackState = 'playing';
     return;
   }
@@ -597,7 +603,8 @@ function syncTransport(){
   started = false;
   dial.classList.remove('on');
   if (hasStarted) setState('متوقف');
-  if(playBtn.textContent!=='تشغيل')playBtn.textContent='تشغيل';
+  
+    showPower(false);
   if ('mediaSession' in navigator && hasStarted) navigator.mediaSession.playbackState = 'paused';
 }
 for (const event of ['play','playing','canplay','waiting','seeked']) audio.addEventListener(event, syncTransport);
@@ -710,7 +717,7 @@ function connectRotary(node, handlers){
     if(!moved && Math.abs(delta)<1.8)return;
     prev=next;
     if(Math.abs(delta)<0.01)return;
-    moved=true;angle=clamp(angle+delta,ROT_MIN,ROT_MAX);handlers.turn(angle);
+    moved=true;angle=clamp(angle+delta,handlers.min ?? ROT_MIN,handlers.max ?? ROT_MAX);handlers.turn(angle);
     e.preventDefault();
   });
   function release(e,cancelled){
@@ -722,7 +729,7 @@ function connectRotary(node, handlers){
   node.addEventListener('pointercancel',e=>release(e,true));
   node.addEventListener('lostpointercapture',e=>release(e,true));
   node.addEventListener('keydown',e=>{
-    if(!['ArrowLeft','ArrowDown','ArrowRight','ArrowUp','Home','End'].includes(e.key))return;
+    if(!['ArrowLeft','ArrowDown','ArrowRight','ArrowUp','Home','End','Enter',' '].includes(e.key))return;
     e.preventDefault();handlers.key(e.key);
   });
 }
@@ -743,25 +750,63 @@ connectRotary(stKnob,{
     if(!cancelled && detent!==station)setStation(detent);
     else {updateMeta(STATIONS[station].tracks[track]);paintStation(station);paintAngle(stKnob,ROT_MIN+station*STEP_ANGLE);}
   },
-  key(key){setStation(key==='Home'?0:key==='End'?STATIONS.length-1:clamp(station+(['ArrowRight','ArrowUp'].includes(key)?1:-1),0,STATIONS.length-1));}
+  key(key){if(key==='Enter'||key===' ')return;setStation(key==='Home'?0:key==='End'?STATIONS.length-1:clamp(station+(['ArrowRight','ArrowUp'].includes(key)?1:-1),0,STATIONS.length-1));}
 });
 connectRotary(volKnob,{
   start(){return ROT_MIN+volume*ROT_RANGE/100;},
   turn(angle){volume=(angle-ROT_MIN)/ROT_RANGE*100;renderVolume();},
   finish(){renderVolume();},
-  key(key){volume=key==='Home'?0:key==='End'?100:clamp(volume+(['ArrowRight','ArrowUp'].includes(key)?5:-5),0,100);renderVolume();}
+  key(key){if(key==='Enter'||key===' ')return;volume=key==='Home'?0:key==='End'?100:clamp(volume+(['ArrowRight','ArrowUp'].includes(key)?5:-5),0,100);renderVolume();}
 });
 
-playBtn.addEventListener('click', () => {
-  if (pendingStart || (!audio.paused && !audio.ended)) stopPlayback();
-  else playCurrent();
+const SWITCH_ANGLE=58;
+function smallValue(node, value, label, angle){
+  node.setAttribute('aria-valuenow',String(value));node.setAttribute('aria-valuetext',label);
+  const text=el(node.id+'Read');if(text.textContent!==label)text.textContent=label;
+  if(!node.hasAttribute('data-turning'))paintAngle(node,angle);
+}
+function showPower(on){smallValue(powerKnob,+on,on?'يعمل':'متوقف',on?SWITCH_ANGLE:-SWITCH_ANGLE);}
+function togglePower(on){
+  const isOn=pendingStart || (!audio.paused && !audio.ended);
+  if(on && !isOn)playCurrent();
+  else if(!on && isOn)stopPlayback();
+  else showPower(isOn);
+}
+function panelDial(node,id,open){
+  const panel=el(id);panel.hidden=!open;
+  smallValue(node,+open,open?'مفتوح':'مغلق',open?SWITCH_ANGLE:-SWITCH_ANGLE);
+}
+function twoPosition(node,isOn,apply){
+  let preview=false;
+  connectRotary(node,{
+    min:-SWITCH_ANGLE,max:SWITCH_ANGLE,
+    start(){preview=isOn();return preview?SWITCH_ANGLE:-SWITCH_ANGLE;},
+    turn(angle){paintAngle(node,angle);if(angle>6)preview=true;if(angle< -6)preview=false;},
+    finish(cancelled){apply(cancelled?isOn():preview);},
+    key(key){apply(key==='Enter'||key===' '?!isOn():['End','ArrowUp','ArrowRight'].includes(key));}
+  });
+}
+twoPosition(powerKnob,()=>pendingStart || (!audio.paused && !audio.ended),togglePower);
+for(const [n,id] of [[lyricsKnob,'lyricsPanel'],[factsKnob,'factsPanel']]){
+  twoPosition(n,()=>!el(id).hidden,v=>panelDial(n,id,v));panelDial(n,id,false);
+}
+let trackTurn=0;
+function neutralTrack(){smallValue(trackKnob,0,'وسط',0);}
+connectRotary(trackKnob,{
+  min:-70,max:70,
+  start(){trackTurn=0;return 0;},
+  turn(angle){
+    paintAngle(trackKnob,angle);trackTurn=angle>=28?1:angle<=-28?-1:0;
+    smallValue(trackKnob,trackTurn,trackTurn>0?'التالي':trackTurn<0?'السابق':'وسط',0);
+  },
+  finish(cancelled){const which=trackTurn;neutralTrack();if(!cancelled && which)stepTrack(which);},
+  key(key){if(key==='Enter'||key===' ')return;stepTrack(['ArrowRight','ArrowUp','End'].includes(key)?1:-1);neutralTrack();}
 });
-nextBtn.addEventListener('click', () => stepTrack(1));
-prevBtn.addEventListener('click', () => stepTrack(-1));
+neutralTrack();showPower(false);
 
 renderStation();
 renderVolume();
-setState('اضغط على «تشغيل»');
+setState('أدر مقبض التشغيل نحو اليمين');
 
 </script>
 </body>
