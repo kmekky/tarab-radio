@@ -1,0 +1,40 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اختبار صوت الراديو</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4ead9;color:#251c13;font:16px/1.6 system-ui,sans-serif}main{max-width:36rem;margin:auto;padding:20px 14px 32px}h1{font-size:1.6rem;margin:0}p{margin:6px 0 16px}article{border:1px solid #ded0bb;background:#fffcf5;border-radius:12px;padding:12px;margin:10px 0}button{display:block;margin:0 0 6px;width:100%;border-radius:10px;min-height:46px;font:inherit;font-weight:700;background:#503723;color:#fff;border:0;padding:6px 10px}output,small{display:block;overflow-wrap:anywhere}small{color:#59442e}a{color:#503723}audio{width:100%;margin-top:6px}footer{font-size:.8rem;text-align:center;color:#59442e}
+</style><main><h1>اختبار صوت الراديو</h1><p>اضغط الأزرار بالترتيب. استمع لثوانٍ قبل الانتقال إلى الاختبار التالي.</p>
+<article><button type="button">١. نغمة اختبار من هذا الموقع</button><output role="status">في انتظار التشغيل</output><small></small></article>
+<article><button type="button">٢. أغنية من أرشيف الإنترنت</button><output role="status">في انتظار التشغيل</output><small></small></article>
+<article><button type="button">٣. الأغنية نفسها من خادم آخر للأرشيف</button><output role="status">في انتظار التشغيل</output><small></small></article>
+<audio controls preload="none" aria-label="مشغّل الاختبار"></audio><p>إذا ظهر «يعمل الآن» ولم تسمع شيئًا، فتحقّق من مستوى صوت الوسائط ومخرج الصوت.</p><footer>مصنوع من أجل كريم مكي</footer></main>
+<script>
+const urls=["./radio-tone.mp3", "https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A2%20Awel%20Marra%20%D8%A3%D9%88%D9%84%20%D9%85%D8%B1%D8%A9%20.mp3", "https://ia601509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A2%20Awel%20Marra%20%D8%A3%D9%88%D9%84%20%D9%85%D8%B1%D8%A9%20.mp3"];
+const player=document.querySelector('audio');
+const boxes=[...document.querySelectorAll('article')];
+let attempt=0, active=null, timer;
+const errors={1:'أُوقِف طلب تشغيل الملف',2:'انقطع الاتصال أثناء تنزيل الصوت',3:'تعذّر فك ترميز الملف',4:'تعذّر الوصول إلى الملف أو لم يتعرّف المتصفح على صيغته'};
+function status(a, message){a.output.textContent=message;}
+function fail(a, message){if(active!==a || a.playing) return;clearTimeout(timer);status(a,'تعذّر التشغيل: '+message);}
+async function check(a,url){
+ const begin=performance.now();
+ try{
+  const r=await fetch(url,{headers:{Range:'bytes=0-2047'},cache:'no-store',signal:AbortSignal.timeout(10000)});
+  const host=new URL(r.url).hostname, ms=Math.round(performance.now()-begin);
+  a.details.textContent=`استجابة اختبار الاتصال: HTTP ${r.status} · ${host} · ${ms} ms`;
+  if(r.body) r.body.cancel().catch(()=>{});
+ }catch(e){a.details.textContent=`تعذّر قراءة حالة HTTP (${e.name}). قد يكون الاتصال أو السماح بالقراءة عبر المواقع هو السبب.`;}
+}
+function start(i){
+ const box=boxes[i];clearTimeout(timer);
+ if(active && !active.playing) status(active,'أُوقِف الاختبار قبل بدء الصوت');
+ const a={attempt:++attempt,output:box.querySelector('output'),details:box.querySelector('small'),playing:false};active=a;
+ status(a,'جارٍ التحميل…');a.details.textContent='جارٍ فحص استجابة الخادم…';
+ player.src=urls[i];
+ player.play().catch(e=>{if(e.name!=='AbortError')fail(a,e.name+(e.name==='NotAllowedError'?'، لم يسمح المتصفح بالتشغيل':''));});
+ timer=setTimeout(()=>fail(a,'لم يبدأ الصوت خلال ٢٠ ثانية'),20000);
+ check(a,urls[i]);
+}
+player.addEventListener('timeupdate',()=>{if(!active||player.currentTime<=0||player.paused)return;active.playing=true;clearTimeout(timer);status(active,'يعمل الآن · '+Math.floor(player.currentTime)+' ث');});
+player.addEventListener('ended',()=>{if(active)status(active,'اكتمل التشغيل');});
+player.addEventListener('error',()=>{if(active&&player.error){active.playing=false;fail(active,`${errors[player.error.code] || 'خطأ في الوسائط'} (${player.error.code})`);}});
+boxes.forEach((box,i)=>box.querySelector('button').addEventListener('click',()=>start(i)));
+</script></html>
