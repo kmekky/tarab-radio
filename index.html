@@ -121,9 +121,10 @@
     font-family:'Cairo',sans-serif;
     text-shadow:0 0 6px rgba(0,0,0,.9);
   }
-  .station-tag{bottom:6px}
-  .station-tag:nth-of-type(3n+1){bottom:19px}
-  .station-tag:nth-of-type(3n+2){bottom:32px}
+  .station-tag{font-size:8px}
+  .station-tag.row0{bottom:5px}
+  .station-tag.row1{bottom:18px}
+  .station-tag.row2{bottom:31px}
   .station-tag::after{
     content:""; position:absolute; left:50%; top:-9px; width:1px; height:7px;
     background:rgba(243,227,195,.35); transform:translateX(-50%);
@@ -456,14 +457,14 @@ function preloadNext(){
 (function buildScale(){
   let html = '<div class="ticks"></div>';
   for (let f = MIN_F; f <= MAX_F; f += 2) {
-    const pct = ((f - MIN_F) / (MAX_F - MIN_F)) * 100;
+    const pct = Math.min(96, Math.max(4, ((f - MIN_F) / (MAX_F - MIN_F)) * 100));
     html += '<div class="tick-label" style="left:' + pct + '%">' + f + '</div>';
   }
   const SHORT = ['عبد الوهاب','نجاة','فريد','النقشبندي','عبد الحليم','أم كلثوم','عمرو','إيهاب','أنغام','شيرين','مزيج'];
   STATIONS.forEach((s, i) => {
     const raw = ((s.freq - MIN_F) / (MAX_F - MIN_F)) * 100;
-    const pct = Math.min(90, Math.max(10, raw));
-    html += '<div class="station-tag" style="left:' + pct + '%">' + SHORT[i] + '</div>';
+    const pct = Math.min(93, Math.max(7, raw));
+    html += '<div class="station-tag row' + (i % 3) + '" style="left:' + pct + '%">' + SHORT[i] + '</div>';
   });
   scale.innerHTML = html;
 })();
