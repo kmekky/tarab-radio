@@ -183,7 +183,7 @@
   /* ---------- control panel ---------- */
   .panel{
     display:grid;
-    grid-template-columns:78px 1fr 78px;
+    grid-template-columns:1fr;
     gap:10px;
     align-items:center;
   }
@@ -278,7 +278,18 @@
   }
   .progress{height:3px; margin-top:6px; border-radius:2px; background:rgba(90,63,33,.25); overflow:hidden}
   .progress .bar{height:100%; width:0%; background:linear-gradient(90deg,#8a6224,#c0392b); transition:width .4s linear}
-  .small-dials{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:9px 2px 4px;margin-top:14px;border-top:1px solid #aa805a55}
+  .dials-row{display:flex;align-items:flex-start;justify-content:space-between;gap:0;padding:9px 0 3px;margin-top:12px;border-top:1px solid #aa805a55;flex-wrap:nowrap}
+  .dial-cell{display:grid;grid-template-rows:13px auto 14px;justify-items:center;align-items:center;min-width:0;flex:1 1 0;padding:0 1px}
+  .dial-cell .knob{width:clamp(30px,9.4vw,42px);height:clamp(30px,9.4vw,42px);margin:2px 0}
+  .dial-cell .knob-face{width:clamp(23px,7.3vw,33px);height:clamp(23px,7.3vw,33px)}
+  .dial-cell .knob-label{font-size:clamp(6.2px,1.95vw,8.5px);line-height:13px;height:13px;white-space:nowrap;overflow:visible;text-align:center}
+  .dial-cell .dial-read{font-size:clamp(6px,1.9vw,8px);line-height:14px;height:14px;margin:0;white-space:nowrap;overflow:hidden;text-align:center;color:#f0d19b;font-weight:700}
+  .dial-cell .cat-read{color:#bcd9f2}
+  .cat-band{display:flex;justify-content:space-between;align-items:flex-start;width:min(168px,54%);margin:4px auto 0;font-size:clamp(6.5px,2vw,8px);line-height:1.1;color:rgba(243,227,195,.6);font-family:'Cairo',sans-serif}
+  .cat-band span{display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap}
+  .cat-band span::before{content:"";width:1px;height:4px;background:rgba(243,227,195,.45)}
+  .cat-band span.on{color:#d8ecff;font-weight:700;text-shadow:0 0 5px rgba(160,205,245,.9)}
+  .cat-band span.on::before{height:8px;width:2px;background:#d8ecff;box-shadow:0 0 4px rgba(188,217,242,.9)}
   .small-dial .knob{width:100%;max-width:66px;height:60px}
   .small-dial .knob-face{width:45px;height:45px}
   .small-dial .knob-label{font-size:9px}
@@ -314,7 +325,7 @@
   .radio-details dd{margin:0}
   #mixTag[hidden],.radio-details[hidden],.radio-details a[hidden]{display:none}
   @media (max-width:380px){
-    .panel{grid-template-columns:70px 1fr 70px}
+    .panel{grid-template-columns:1fr}
     .knob{width:72px;height:74px}
     .knob-face{width:62px;height:62px}
     .card .singer{font-size:14px}
@@ -338,11 +349,6 @@
     <div class="speaker"></div>
 
     <div class="panel">
-      <div class="knob-wrap">
-        <div class="knob" id="volKnob" role="slider" tabindex="0" aria-label="مقبض مستوى الصوت" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><span class="knob-face" aria-hidden="true"></span></div>
-        <div class="knob-label">الصوت</div>
-      </div>
-
       <div class="card">
         <div class="state" id="mixTag" hidden>مزيج من جميع المحطات</div>
         <div class="freq" id="freq">88.5</div>
@@ -351,20 +357,18 @@
         <div class="state" id="state" role="status" aria-live="polite">أدر مقبض التشغيل نحو اليمين</div>
         <div class="progress"><div class="bar" id="bar"></div></div>
       </div>
-
-      <div class="knob-wrap">
-        <div class="knob" id="stKnob" role="slider" tabindex="0" aria-label="مقبض المحطات" aria-valuemin="1" aria-valuemax="16" aria-valuenow="1"><span class="knob-face" aria-hidden="true"></span></div>
-        <div class="knob-label">المحطات</div>
-      </div>
     </div>
 
-    <div class="small-dials" aria-label="مقابض الراديو">
-      <div class="small-dial knob-power"><div class="knob-label">التشغيل</div><div class="knob" id="powerKnob" role="slider" tabindex="0" aria-label="التشغيل" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span></div><div class="dial-marks" aria-hidden="true" dir="ltr"><span>متوقف</span><span>تشغيل</span></div><output class="dial-read" id="powerKnobRead"></output></div>
-      <div class="small-dial knob-cat" style="grid-column:span 2"><div class="knob-label">التصنيف</div><output class="dial-read cat-read" id="catKnobRead">الكل</output><div class="knob" id="catKnob" role="slider" tabindex="0" aria-label="تصنيف المحطات" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span></div><div class="cat-scale" id="catScale" dir="ltr" aria-hidden="true"><span>الكل</span><span>قديم</span><span>جديد</span><span>ديني</span><span>أجنبي</span></div></div>
-      <div class="small-dial knob-track"><div class="knob-label">الأغنية</div><div class="knob" id="trackKnob" role="slider" tabindex="0" aria-label="الأغنية" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span></div><div class="dial-marks" aria-hidden="true" dir="ltr"><span>السابق</span><span>التالي</span></div><output class="dial-read" id="trackKnobRead"></output></div>
-      <div class="small-dial knob-lyrics"><div class="knob-label">الكلمات</div><div class="knob" id="lyricsKnob" role="slider" tabindex="0" aria-label="الكلمات" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-controls="lyricsPanel"><span class="knob-face" aria-hidden="true"></span></div><div class="dial-marks" aria-hidden="true" dir="ltr"><span>مغلق</span><span>مفتوح</span></div><output class="dial-read" id="lyricsKnobRead"></output></div>
-      <div class="small-dial knob-facts"><div class="knob-label">معلومات التسجيل</div><div class="knob" id="factsKnob" role="slider" tabindex="0" aria-label="معلومات التسجيل" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-controls="factsPanel"><span class="knob-face" aria-hidden="true"></span></div><div class="dial-marks" aria-hidden="true" dir="ltr"><span>مغلق</span><span>مفتوح</span></div><output class="dial-read" id="factsKnobRead"></output></div>
+    <div class="dials-row" aria-label="مقابض الراديو">
+      <div class="dial-cell"><div class="knob-label">المحطات</div><div class="knob" id="stKnob" role="slider" tabindex="0" aria-label="مقبض المحطات" aria-valuemin="1" aria-valuemax="16" aria-valuenow="1"><span class="knob-face" aria-hidden="true"></span></div><output class="dial-read" id="stKnobRead">94.9</output></div>
+      <div class="dial-cell"><div class="knob-label">الصوت</div><div class="knob" id="volKnob" role="slider" tabindex="0" aria-label="مقبض مستوى الصوت" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><span class="knob-face" aria-hidden="true"></span></div><output class="dial-read" id="volKnobRead">70٪</output></div>
+      <div class="dial-cell knob-power"><div class="knob-label">التشغيل</div><div class="knob" id="powerKnob" role="slider" tabindex="0" aria-label="التشغيل" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span></div><output class="dial-read" id="powerKnobRead">متوقف</output></div>
+      <div class="dial-cell knob-cat"><div class="knob-label">التصنيف</div><div class="knob" id="catKnob" role="slider" tabindex="0" aria-label="تصنيف المحطات" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span></div><output class="dial-read cat-read" id="catKnobRead">الكل</output></div>
+      <div class="dial-cell knob-track"><div class="knob-label">الأغنية</div><div class="knob" id="trackKnob" role="slider" tabindex="0" aria-label="الأغنية" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span></div><output class="dial-read" id="trackKnobRead">وسط</output></div>
+      <div class="dial-cell knob-lyrics"><div class="knob-label">الكلمات</div><div class="knob" id="lyricsKnob" role="slider" tabindex="0" aria-label="الكلمات" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-controls="lyricsPanel"><span class="knob-face" aria-hidden="true"></span></div><output class="dial-read" id="lyricsKnobRead">مغلق</output></div>
+      <div class="dial-cell knob-facts"><div class="knob-label">التسجيل</div><div class="knob" id="factsKnob" role="slider" tabindex="0" aria-label="معلومات التسجيل" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-controls="factsPanel"><span class="knob-face" aria-hidden="true"></span></div><output class="dial-read" id="factsKnobRead">مغلق</output></div>
     </div>
+    <div class="cat-band" id="catScale" dir="ltr" aria-hidden="true"><span>الكل</span><span>قديم</span><span>جديد</span><span>ديني</span><span>أجنبي</span></div>
     <section id="lyricsPanel" class="radio-details" hidden aria-labelledby="lyricsHeading"><h2 id="lyricsHeading">الكلمات</h2><p id="lyricsText"></p><a id="lyricsLink" target="_blank" rel="noopener" hidden></a></section>
     <section id="factsPanel" class="radio-details" hidden aria-labelledby="factsHeading"><h2 id="factsHeading">معلومات التسجيل</h2><dl id="factsList"></dl><p id="factsCredits"></p></section>
     <div class="note">حرّك إصبعك على محيط كل مقبض لتدويره.</div>
@@ -449,6 +453,7 @@ STATIONS.push(...arabicOld, basit, refaat, reciter, shaarawy, sudais, shuraim, .
 const stationFrequencies=[88.5,89.8,91.1,92.4,93.6,94.9,96.2,97.5,98.7,99.8,101.0,102.1,103.3,104.4,105.6,106.7];
 STATIONS.forEach((s,i)=>{s.freq=stationFrequencies[i];});
 const CATS=['الكل','عربي قديم','عربي جديد','ديني','أجنبي'];
+const CAT_SHORT=['الكل','قديم','جديد','ديني','أجنبي'];
 let catIdx=0;
 const OLD_ARABIC=new Set(['محمد عبد الوهاب','نجاة الصغيرة','فريد الأطرش','عبد الحليم حافظ','أم كلثوم']);
 const RELIGIOUS=new Set(['الشيخ سيد النقشبندي','عبد الباسط عبد الصمد','الشيخ محمد رفعت','الشيخ محمد متولي الشعراوي','الشيخ عبد الرحمن السديس','الشيخ سعود الشريم']);
@@ -723,6 +728,7 @@ const clamp = (x,min,max) => Math.max(min,Math.min(max,x));
 function paintAngle(node, angle){ node.firstElementChild.style.transform = `rotate(${angle}deg)`; }
 function paintStation(i, preview=false){
   const st = STATIONS[i];
+  el('stKnobRead').textContent = st.freq.toFixed(1);
   needle.style.left = (((st.freq - MIN_F) / (MAX_F - MIN_F)) * 100) + '%';
   stKnob.setAttribute('aria-valuenow',String(view().indexOf(i) + 1));
   stKnob.setAttribute('aria-valuetext',st.name);
@@ -743,6 +749,7 @@ function renderVolume(){
   paintAngle(volKnob,ROT_MIN+volume*ROT_RANGE/100);
   volKnob.setAttribute('aria-valuenow',String(Math.round(volume)));
   volKnob.setAttribute('aria-valuetext',Math.round(volume)+'٪');
+  el('volKnobRead').textContent = Math.round(volume)+'٪';
   audio.muted=volume<=0;
   audio.volume=clamp(volume/100,0,1);
 }
@@ -896,6 +903,7 @@ connectRotary(trackKnob,{
 });
 const CAT_ANGLE=42;
 function catAngle(i){return (i-2)*CAT_ANGLE;}
+function catLabel(){ el('catKnobRead').textContent=CAT_SHORT[catIdx]; }
 function paintCatTicks(){
   const ticks=document.querySelectorAll('#catScale span');
   for(let i=0;i<ticks.length;i++) ticks[i].classList.toggle('on', i===catIdx);
@@ -924,7 +932,7 @@ function applyCategory(next){
   shuffleMix();
   renderScale();
   smallValue(catKnob,catIdx,CATS[catIdx],catAngle(catIdx));
-  paintCatTicks();
+  catLabel();paintCatTicks();
   if(!view().length){ emptyCategory(); return; }
   const resume=resumeAfterEmpty; resumeAfterEmpty=false;
   needle.style.opacity='1';
@@ -938,15 +946,15 @@ connectRotary(catKnob,{
   start(){catDetent=catIdx;return catAngle(catIdx);},
   turn(angle){
     const next=clamp(Math.round(angle/CAT_ANGLE+2),0,4);
-    if(next!==catDetent){catDetent=next;smallValue(catKnob,next,CATS[next],catAngle(next));paintCatTicks();if(navigator.vibrate)navigator.vibrate(7);}
+    if(next!==catDetent){catDetent=next;smallValue(catKnob,next,CATS[next],catAngle(next));el('catKnobRead').textContent=CAT_SHORT[next];paintCatTicks();if(navigator.vibrate)navigator.vibrate(7);}
     const nearest=catAngle(catDetent);
     const distance=angle-nearest;
     paintAngle(catKnob,Math.abs(distance)<10 ? nearest+distance*(.65+.35*Math.abs(distance)/10) : angle);
   },
-  finish(cancelled){ if(!cancelled) applyCategory(catDetent); smallValue(catKnob,catIdx,CATS[catIdx],catAngle(catIdx)); paintCatTicks(); },
+  finish(cancelled){ if(!cancelled) applyCategory(catDetent); smallValue(catKnob,catIdx,CATS[catIdx],catAngle(catIdx)); catLabel(); paintCatTicks(); },
   key(key){ if(key==='Enter'||key===' ')return; applyCategory(clamp(catIdx+(['ArrowRight','ArrowUp','End'].includes(key)?1:-1),0,4)); }
 });
-smallValue(catKnob,0,CATS[0],catAngle(0));paintCatTicks();
+smallValue(catKnob,0,CATS[0],catAngle(0));catLabel();paintCatTicks();
 neutralTrack();showPower(false);
 
 renderStation();
