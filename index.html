@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>راديو الطرب</title>
-<meta name="radio-build" content="2026-12-19-6">
+<meta name="radio-build" content="2026-12-19-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +20,7 @@
     --ink:#2a1a0e;
     --needle:#c0392b;
     --lamp:#ffb347;
+    --ctlH:clamp(46px,12.6vw,58px);
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
@@ -299,10 +300,10 @@
   .progress{height:3px; margin-top:6px; border-radius:2px; background:rgba(90,63,33,.25); overflow:hidden}
   .progress .bar{height:100%; width:0%; background:linear-gradient(90deg,#8a6224,#c0392b); transition:width .4s linear}
   .dials-row{touch-action:none;overscroll-behavior:contain;display:flex;align-items:flex-start;justify-content:space-between;gap:0;padding:9px 0 3px;margin-top:12px;border-top:1px solid #aa805a55;flex-wrap:nowrap}
-  .dial-cell{display:grid;grid-template-rows:13px auto 14px;justify-items:center;align-items:center;min-width:0;flex:1 1 0;padding:0 1px}
-  .dial-cell .knob{width:clamp(40px,11.4vw,48px);height:clamp(40px,11.4vw,48px);margin:1px 0}
-  .dial-cell .knob-face{width:clamp(30px,8.6vw,36px);height:clamp(30px,8.6vw,36px)}
-  .switch-cell .pwr{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;width:clamp(34px,9.8vw,42px);height:clamp(40px,11.4vw,48px);margin:1px 0;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .dial-cell{display:grid;grid-template-rows:13px var(--ctlH) 14px;justify-items:center;align-items:center;min-width:0;flex:1 1 0;padding:0 1px}
+  .dial-cell .knob{width:clamp(34px,9.8vw,44px);height:clamp(34px,9.8vw,44px);margin:1px 0}
+  .dial-cell .knob-face{width:clamp(26px,7.4vw,33px);height:clamp(26px,7.4vw,33px)}
+  .switch-cell .pwr{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;width:clamp(30px,8.6vw,38px);height:clamp(36px,10.2vw,46px);margin:1px 0;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   .switch-cell .pwr:focus-visible{outline:2px solid #efc988;outline-offset:2px;border-radius:5px}
   .pwr-lamp{width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#5a4632,#241a10 70%);box-shadow:inset 0 0 2px rgba(0,0,0,.9),0 1px 1px rgba(255,255,255,.12);transition:background .18s,box-shadow .18s}
   .pwr.on .pwr-lamp{background:radial-gradient(circle at 40% 35%,#ffe4b0,#ffab3c 55%,#d9760f);box-shadow:0 0 9px rgba(255,168,52,.95),0 0 2px rgba(255,226,170,.95),inset 0 0 1px rgba(0,0,0,.4)}
@@ -316,19 +317,31 @@
   .knob-ref{position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:2px;height:5px;border-radius:1px;background:rgba(243,227,195,.55);pointer-events:none;box-shadow:0 0 4px rgba(0,0,0,.6)}
   .dial-cell .knob-label{font-size:clamp(6.2px,1.95vw,8.5px);line-height:13px;height:13px;white-space:nowrap;overflow:visible;text-align:center}
   .dial-cell .dial-read{font-size:clamp(6px,1.9vw,8px);line-height:14px;height:14px;margin:0;white-space:nowrap;overflow:hidden;text-align:center;color:#f0d19b;font-weight:700}
-  .dial-cell .cat-read{color:#bcd9f2}
-  .cat-band{display:flex;justify-content:space-between;align-items:flex-start;width:min(168px,54%);margin:5px auto 8px;font-size:clamp(6.5px,2vw,8px);line-height:1.1;color:rgba(243,227,195,.6);font-family:'Cairo',sans-serif}
-  .cat-band span{display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap}
-  .cat-band span::before{content:"";width:1px;height:4px;background:rgba(243,227,195,.45)}
-  .cat-band span.on{color:#d8ecff;font-weight:700;text-shadow:0 0 5px rgba(160,205,245,.9)}
-  .cat-band span.on::before{height:8px;width:2px;background:#d8ecff;box-shadow:0 0 4px rgba(188,217,242,.9)}
+  .dial-cell .cat-read{color:#f0d19b}
+  .vslider{position:relative;width:min(34px,100%);height:100%;margin:0 auto;touch-action:none;user-select:none;cursor:pointer;border-radius:6px;-webkit-tap-highlight-color:transparent}
+  .vslider:focus-visible{outline:2px solid #efc988;outline-offset:2px}
+  .vslider .vs-track{position:absolute;left:50%;top:7px;bottom:7px;width:11px;transform:translateX(-50%);border-radius:5px;
+    background:linear-gradient(180deg,#100903,#241408 50%,#0d0702);
+    box-shadow:inset 0 0 7px rgba(0,0,0,.95), inset 0 1px 3px rgba(0,0,0,.9), 0 0 0 1px rgba(196,152,90,.55), 0 0 0 2px rgba(0,0,0,.5)}
+  .vslider .vs-track::after{content:"";position:absolute;left:50%;top:5px;bottom:5px;width:2px;transform:translateX(-50%);border-radius:2px;
+    background:linear-gradient(180deg,rgba(240,220,186,.30),rgba(240,220,186,.10) 55%,rgba(240,220,186,.22))}
+  .vslider .vs-ticks{position:absolute;inset:0;pointer-events:none}
+  .vslider .vs-ticks i{position:absolute;width:4px;height:1px;border-radius:1px;background:rgba(240,220,186,.55);transform:translateY(-50%)}
+  .vslider .vs-ticks i:nth-child(odd){left:0}
+  .vslider .vs-ticks i:nth-child(even){right:0}
+  .vslider .vs-thumb{position:absolute;left:50%;top:0;width:min(26px,100%);height:14px;transform:translate(-50%,-50%);border-radius:4px;
+    background:linear-gradient(180deg,#fbf1d8,#e3cfa6 48%,#b98f4e);
+    box-shadow:0 2px 5px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.92), inset 0 -2px 3px rgba(120,90,45,.45), 0 0 0 1px #3a2410, 0 0 0 2px rgba(196,152,90,.45)}
+  .vslider .vs-thumb::after{content:"";position:absolute;left:3px;right:3px;top:50%;height:2px;transform:translateY(-50%);border-radius:1px;
+    background:linear-gradient(90deg,rgba(90,63,33,0),rgba(90,63,33,.55),rgba(90,63,33,0))}
+  .vslider.off{opacity:.55;cursor:default}
+  .vslider.off .vs-ticks i{background:rgba(240,220,186,.22)}
   .small-dial .knob{width:100%;max-width:66px;height:60px}
   .small-dial .knob-face{width:45px;height:45px}
   .small-dial .knob-label{font-size:9px}
   .small-dial .dial-marks{max-width:66px;font-size:7px}
   .small-dial .dial-read{font-size:8.5px}
-  .knob-cat .knob-face{background:radial-gradient(circle at 38% 30%,#4d5a6b,#2a3340 67%,#141a21)}
-  .knob-cat .knob-face::after{background:#a9cbe8}
+
   .cat-read{color:#bcd9f2;min-height:11px;margin:0 0 1px;font-size:8.5px}
   .cat-scale{display:flex;justify-content:space-between;align-items:flex-start;width:100%;font-size:6.4px;line-height:1.1;color:rgba(243,227,195,.6);margin-top:2px;font-family:'Cairo',sans-serif}
   .cat-scale span{display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap}
@@ -401,12 +414,11 @@
       <div class="dial-cell switch-cell"><div class="knob-label">التشغيل</div><button class="pwr" id="powerKnob" type="button" role="switch" aria-checked="false" aria-label="التشغيل"><span class="pwr-lamp" aria-hidden="true"></span><span class="pwr-bezel" aria-hidden="true"><span class="pwr-rocker"></span></span></button><output class="dial-read" id="powerKnobRead">متوقف</output></div>
       <div class="dial-cell"><div class="knob-label">المحطات</div><div class="knob" id="stKnob" role="slider" tabindex="0" aria-label="مقبض المحطات" aria-valuemin="1" aria-valuemax="16" aria-valuenow="1"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="stKnobRead">94.9</output></div>
       <div class="dial-cell"><div class="knob-label">الصوت</div><div class="knob" id="volKnob" role="slider" tabindex="0" aria-label="مقبض مستوى الصوت" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="volKnobRead">70٪</output></div>
-      <div class="dial-cell knob-cat"><div class="knob-label">التصنيف</div><div class="knob" id="catKnob" role="slider" tabindex="0" aria-label="تصنيف المحطات" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read cat-read" id="catKnobRead">الكل</output></div>
+      <div class="dial-cell slider-cell"><div class="knob-label">التصنيف</div><div class="vslider" id="catSlider" role="slider" aria-orientation="vertical" tabindex="0" aria-label="تصنيف المحطات" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-valuetext="الكل"><span class="vs-ticks" aria-hidden="true"></span><span class="vs-track" aria-hidden="true"></span><span class="vs-thumb" aria-hidden="true"></span></div><output class="dial-read cat-read" id="catSliderRead">الكل</output></div><div class="dial-cell slider-cell"><div class="knob-label">الأصوات</div><div class="vslider" id="subSlider" role="slider" aria-orientation="vertical" tabindex="0" aria-label="الأصوات داخل التصنيف" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1" aria-valuetext="الكل"><span class="vs-ticks" aria-hidden="true"></span><span class="vs-track" aria-hidden="true"></span><span class="vs-thumb" aria-hidden="true"></span></div><output class="dial-read cat-read" id="subSliderRead">الكل</output></div>
       <div class="dial-cell knob-track"><div class="knob-label">الأغنية</div><div class="knob" id="trackKnob" role="slider" tabindex="0" aria-label="الأغنية" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="trackKnobRead">وسط</output></div>
       <div class="dial-cell knob-lyrics"><div class="knob-label">الكلمات</div><div class="knob" id="lyricsKnob" role="slider" tabindex="0" aria-label="الكلمات" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-controls="lyricsPanel"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="lyricsKnobRead">مغلق</output></div>
       <div class="dial-cell knob-facts"><div class="knob-label">التسجيل</div><div class="knob" id="factsKnob" role="slider" tabindex="0" aria-label="معلومات التسجيل" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-controls="factsPanel"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="factsKnobRead">مغلق</output></div>
     </div>
-    <div class="cat-band" id="catScale" dir="ltr" aria-hidden="true"><span>الكل</span><span>قديم</span><span>جديد</span><span>ديني</span><span>أجنبي</span></div>
     <section id="lyricsPanel" class="radio-details" hidden aria-labelledby="lyricsHeading"><h2 id="lyricsHeading">الكلمات</h2><p id="lyricsText"></p><a id="lyricsLink" target="_blank" rel="noopener" hidden></a></section>
     <section id="factsPanel" class="radio-details" hidden aria-labelledby="factsHeading"><h2 id="factsHeading">معلومات التسجيل</h2><dl id="factsList"></dl><p id="factsCredits"></p></section>
     <div class="signature">مصنوع من أجل كريم مكي</div>
@@ -494,13 +506,23 @@ let catIdx=0;
 const OLD_ARABIC=new Set(['محمد عبد الوهاب','نجاة الصغيرة','فريد الأطرش','عبد الحليم حافظ','أم كلثوم']);
 const RELIGIOUS=new Set(['الشيخ سيد النقشبندي','عبد الباسط عبد الصمد','الشيخ محمد رفعت','الشيخ محمد متولي الشعراوي','الشيخ عبد الرحمن السديس','الشيخ سعود الشريم']);
 STATIONS.forEach(s=>{ s.cat = RELIGIOUS.has(s.name) ? 'ديني' : OLD_ARABIC.has(s.name) ? 'عربي قديم' : 'عربي جديد'; });
+let subIdx=0;
+function subNames(ci){
+  const base=CATS[ci];
+  if(base==='الكل') return ['الكل'];
+  const names=[];
+  STATIONS.forEach(s=>{ if(s!==mix && s.cat===base && !names.includes(s.name)) names.push(s.name); });
+  return ['الكل',...names];
+}
 function view(){
-  const real=STATIONS.map((s,i)=>i).filter(i=>STATIONS[i]!==mix && (CATS[catIdx]==='الكل' || STATIONS[i].cat===CATS[catIdx]));
+  const sub=subNames(catIdx)[subIdx];
+  const real=STATIONS.map((s,i)=>i).filter(i=>STATIONS[i]!==mix && (CATS[catIdx]==='الكل' || STATIONS[i].cat===CATS[catIdx]) && (sub==='الكل' || STATIONS[i].name===sub));
   return real.length ? [...real, STATIONS.indexOf(mix)] : [];
 }
 let mixPool=[];
 function buildMixPool(){
-  mixPool=STATIONS.filter(s=>s!==mix && (CATS[catIdx]==='الكل' || s.cat===CATS[catIdx])).flatMap(s=>s.tracks.map(t=>({...t, artist:s.name})));
+  const sub=subNames(catIdx)[subIdx];
+  mixPool=STATIONS.filter(s=>s!==mix && (CATS[catIdx]==='الكل' || s.cat===CATS[catIdx]) && (sub==='الكل' || s.name===sub)).flatMap(s=>s.tracks.map(t=>({...t, artist:s.name})));
 }
 function shuffleMix(){
   const fresh = mixPool.slice();
@@ -517,7 +539,7 @@ const el = (id) => document.getElementById(id);
 const dial = el('dial'), needle = el('needle'), scale = el('scale');
 const singerEl = el('singer'), songEl = el('song'), freqEl = el('freq'), stateEl = el('state');
 const stKnob = el('stKnob'), volKnob = el('volKnob');
-const powerKnob=el('powerKnob'), catKnob=el('catKnob'), trackKnob=el('trackKnob'), lyricsKnob=el('lyricsKnob'), factsKnob=el('factsKnob');
+const powerKnob=el('powerKnob'), trackKnob=el('trackKnob'), lyricsKnob=el('lyricsKnob'), factsKnob=el('factsKnob');
 const audio = el('player');
 audio.crossOrigin='anonymous';
 const bar = el('bar');
@@ -807,6 +829,7 @@ function paintStation(i, preview=false){
   el('stKnobRead').textContent = st.freq.toFixed(1);
   needle.style.left = (((st.freq - MIN_F) / (MAX_F - MIN_F)) * 100) + '%';
   stKnob.setAttribute('aria-valuenow',String(view().indexOf(i) + 1));
+  stKnob.setAttribute('aria-valuemax',String(Math.max(1,view().length)));
   stKnob.setAttribute('aria-valuetext',st.name);
   if (preview){
     el('mixTag').hidden = st !== mix;
@@ -989,12 +1012,37 @@ connectRotary(trackKnob,{
   finish(cancelled){const which=trackTurn;neutralTrack();if(!cancelled && which)stepTrack(which);},
   key(key){if(key==='Enter'||key===' ')return;stepTrack(['ArrowRight','ArrowUp','End'].includes(key)?1:-1);neutralTrack();}
 });
-const CAT_ANGLE=42;
-function catAngle(i){return (i-2)*CAT_ANGLE;}
-function catLabel(){ el('catKnobRead').textContent=CAT_SHORT[catIdx]; }
-function paintCatTicks(){
-  const ticks=document.querySelectorAll('#catScale span');
-  for(let i=0;i<ticks.length;i++) ticks[i].classList.toggle('on', i===catIdx);
+function sliderInit(node, readEl, countFn, readFn, commitFn){
+  const thumb=node.querySelector('.vs-thumb'), ticksEl=node.querySelector('.vs-ticks');
+  let cur=0, built=-1;
+  function layout(){
+    const n=Math.max(1,countFn()), h=node.clientHeight, pad=7, span=Math.max(1,h-pad*2);
+    if(built!==n){ ticksEl.innerHTML=''; for(let i=0;i<n;i++) ticksEl.appendChild(document.createElement('i')); built=n; }
+    for(let i=0;i<n;i++){ const p=n>1?i/(n-1):.5; ticksEl.children[i].style.top=(pad+(1-p)*span)+'px'; }
+    const p=n>1?cur/(n-1):.5;
+    thumb.style.top=(pad+(1-p)*span)+'px';
+    node.setAttribute('aria-valuemax',n); node.setAttribute('aria-valuenow',cur+1); node.setAttribute('aria-valuetext',readFn(cur));
+    node.classList.toggle('off', n<2);
+    readEl.textContent=readFn(cur);
+  }
+  function fromY(y){ const r=node.getBoundingClientRect(), n=Math.max(1,countFn()); if(n<2) return 0;
+    const t=Math.min(1,Math.max(0,(y-r.top-7)/Math.max(1,r.height-14))); return Math.round((1-t)*(n-1)); }
+  let drag=false;
+  node.addEventListener('pointerdown',e=>{ if(countFn()<2) return; e.preventDefault(); drag=true;
+    try{node.setPointerCapture(e.pointerId)}catch(_){}
+    const v=fromY(e.clientY); if(v!==cur){cur=v;layout();} });
+  node.addEventListener('pointermove',e=>{ if(!drag) return; const v=fromY(e.clientY); if(v!==cur){cur=v;layout();} });
+  function end(){ if(!drag) return; drag=false; if(navigator.vibrate) navigator.vibrate(7); commitFn(cur); layout(); }
+  node.addEventListener('pointerup',end); node.addEventListener('pointercancel',end);
+  node.addEventListener('keydown',e=>{ const n=Math.max(1,countFn()); if(n<2) return; let i=cur;
+    if(e.key==='ArrowUp'||e.key==='ArrowLeft') i=cur-1;
+    else if(e.key==='ArrowDown'||e.key==='ArrowRight') i=cur+1;
+    else if(e.key==='Home') i=0;
+    else if(e.key==='End') i=n-1;
+    else return;
+    e.preventDefault(); cur=clamp(i,0,n-1); layout(); commitFn(cur); });
+  window.addEventListener('resize',()=>layout());
+  return {layout, set(i){cur=i;layout();}, get cur(){return cur;}};
 }
 let resumeAfterEmpty=false;
 function emptyCategory(){
@@ -1003,7 +1051,7 @@ function emptyCategory(){
   needle.style.opacity='.12';
   el('mixTag').hidden=true;
   singerEl.textContent='لا توجد محطات';
-  songEl.textContent='لا توجد محطات في تصنيف «'+CATS[catIdx]+'» بعد. أدر مقبض التصنيف إلى تصنيف آخر.';
+  songEl.textContent='لا توجد محطات في تصنيف «'+CATS[catIdx]+'» بعد. حرّك شريط التصنيف إلى تصنيف آخر.';
   freqEl.textContent='—';
   panelDial(lyricsKnob,'lyricsPanel',false);
   panelDial(factsKnob,'factsPanel',false);
@@ -1012,15 +1060,13 @@ function emptyCategory(){
   paintAngle(stKnob,0);
   if(bar)bar.style.width='0%';
 }
-function applyCategory(next){
-  if(next===catIdx) return;
-  catIdx=next;
+function rebuildPool(){
   buildMixPool();
   mix.tracks.length=0;
   shuffleMix();
   renderScale();
-  smallValue(catKnob,catIdx,CATS[catIdx],catAngle(catIdx));
-  catLabel();paintCatTicks();
+  catSliderCtl.set(catIdx);
+  subSliderCtl.set(subIdx);
   if(!view().length){ emptyCategory(); return; }
   const resume=resumeAfterEmpty; resumeAfterEmpty=false;
   needle.style.opacity='1';
@@ -1028,21 +1074,22 @@ function applyCategory(next){
   renderStation();
   if(resume){ started=true; playCurrent(); }
 }
-let catDetent=0;
-connectRotary(catKnob,{
-  min:-CAT_ANGLE*2.2, max:CAT_ANGLE*2.2,
-  start(){catDetent=catIdx;return catAngle(catIdx);},
-  turn(angle){
-    const next=clamp(Math.round(angle/CAT_ANGLE+2),0,4);
-    if(next!==catDetent){catDetent=next;smallValue(catKnob,next,CATS[next],catAngle(next));el('catKnobRead').textContent=CAT_SHORT[next];paintCatTicks();if(navigator.vibrate)navigator.vibrate(7);}
-    const nearest=catAngle(catDetent);
-    const distance=angle-nearest;
-    paintAngle(catKnob,Math.abs(distance)<10 ? nearest+distance*(.65+.35*Math.abs(distance)/10) : angle);
-  },
-  finish(cancelled){ if(!cancelled) applyCategory(catDetent); smallValue(catKnob,catIdx,CATS[catIdx],catAngle(catIdx)); catLabel(); paintCatTicks(); },
-  key(key){ if(key==='Enter'||key===' ')return; applyCategory(clamp(catIdx+(['ArrowRight','ArrowUp','End'].includes(key)?1:-1),0,4)); }
-});
-smallValue(catKnob,0,CATS[0],catAngle(0));catLabel();paintCatTicks();
+function applyCategory(next){
+  next=clamp(next,0,CATS.length-1);
+  if(next===catIdx) return;
+  catIdx=next; subIdx=0;
+  rebuildPool();
+}
+function applySub(next){
+  const n=subNames(catIdx).length;
+  next=clamp(next,0,n-1);
+  if(next===subIdx) return;
+  subIdx=next;
+  rebuildPool();
+}
+const catSliderCtl=sliderInit(el('catSlider'), el('catSliderRead'), ()=>CATS.length, i=>CAT_SHORT[i]||'—', i=>{ if(i!==catIdx) applyCategory(i); });
+const subSliderCtl=sliderInit(el('subSlider'), el('subSliderRead'), ()=>subNames(catIdx).length, i=>subNames(catIdx)[i]||'—', i=>{ if(i!==subIdx) applySub(i); });
+catSliderCtl.set(catIdx); subSliderCtl.set(subIdx);
 neutralTrack();showPower(false);
 
 renderStation();
