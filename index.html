@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>راديو الطرب</title>
-<meta name="radio-build" content="2026-12-19-4">
+<meta name="radio-build" content="2026-12-19-6">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +26,8 @@
   body{
     min-height:100vh;
     background:
-      radial-gradient(120% 90% at 50% 0%, #3b2a20 0%, #1c1410 55%, #100b08 100%);
+      radial-gradient(90% 70% at 50% 8%, rgba(255,176,96,.10), rgba(255,176,96,0) 60%),
+      radial-gradient(120% 90% at 50% 0%, #3a2a1f 0%, #1a1310 55%, #0d0907 100%);
     font-family:'Cairo','Segoe UI',Tahoma,sans-serif;
     color:var(--cream);
     display:flex;
@@ -42,12 +43,15 @@
     border-radius:26px 26px 20px 20px;
     padding:14px 14px 16px;
     background:
-      repeating-linear-gradient(88deg, rgba(0,0,0,.10) 0 3px, rgba(255,255,255,.022) 3px 7px, rgba(0,0,0,.055) 7px 14px),
-      radial-gradient(130% 90% at 28% 0%, rgba(255,196,130,.18), rgba(0,0,0,.30) 62%),
-      linear-gradient(160deg, #7d4c2c 0%, #55311c 34%, #3d2212 66%, #6b4126 100%);
+      radial-gradient(60% 40% at 20% 12%, rgba(0,0,0,.28), rgba(0,0,0,0) 70%),
+      radial-gradient(45% 35% at 78% 62%, rgba(255,190,120,.07), rgba(0,0,0,0) 70%),
+      repeating-linear-gradient(91deg, rgba(0,0,0,.16) 0 2px, rgba(255,235,200,.028) 2px 5px, rgba(0,0,0,.09) 5px 13px, rgba(255,235,200,.016) 13px 19px),
+      radial-gradient(130% 90% at 28% 0%, rgba(255,186,112,.13), rgba(0,0,0,.40) 62%),
+      linear-gradient(160deg, #6a3f24 0%, #462815 34%, #2d1a0e 66%, #55311b 100%);
     box-shadow:
-      0 18px 40px rgba(0,0,0,.65),
-      inset 0 2px 0 rgba(255,214,160,.28),
+      0 18px 40px rgba(0,0,0,.7),
+      0 0 0 1px rgba(216,178,106,.10),
+      inset 0 2px 0 rgba(255,214,160,.22),
       inset 0 -4px 12px rgba(0,0,0,.55),
       inset 6px 0 14px rgba(0,0,0,.35),
       inset -6px 0 14px rgba(0,0,0,.35);
@@ -57,7 +61,8 @@
     content:"";
     position:absolute; inset:6px;
     border-radius:20px;
-    border:1px solid rgba(216,178,106,.22);
+    border:1px solid rgba(216,178,106,.30);
+    box-shadow:inset 0 0 22px rgba(0,0,0,.35);
     pointer-events:none;
   }
 
@@ -69,12 +74,14 @@
   .brand-plate{
     padding:5px 16px 6px;
     border-radius:8px;
-    background:linear-gradient(170deg,#efd9a8,#c39a55 45%,#8d6a2c);
+    background:
+      radial-gradient(60% 90% at 30% 20%, rgba(255,246,214,.55), rgba(255,246,214,0) 70%),
+      linear-gradient(170deg,#e3c995,#bb9150 45%,#7f5f27);
     color:#3a2510;
     font-family:'Amiri',serif;
     font-weight:700;
-    font-size:19px;
-    letter-spacing:.5px;
+    font-size:20px;
+    letter-spacing:.2px;
     box-shadow:0 2px 0 rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.65);
     border:1px solid #6d4d1c;
     text-shadow:0 1px 0 rgba(255,255,255,.35);
@@ -86,37 +93,45 @@
     height:108px;
     border-radius:10px;
     background:
-      linear-gradient(180deg,#1a0f06,#2b1a0c 18%,#3a2410 50%,#241407 100%);
-    border:2px solid #241408;
-    box-shadow:inset 0 0 22px rgba(255,170,60,.14), inset 0 3px 10px rgba(0,0,0,.85), 0 1px 0 rgba(255,214,160,.18);
+      radial-gradient(120% 100% at 50% 0%, rgba(255,255,255,.35), rgba(255,255,255,0) 55%),
+      radial-gradient(90% 120% at 12% 88%, rgba(120,80,30,.22), rgba(120,80,30,0) 65%),
+      linear-gradient(180deg,#ecd9ad 0%,#e2caa0 42%,#d3b68a 78%,#c2a273 100%);
+    border:2px solid #4a3218;
+    box-shadow:
+      inset 0 0 18px rgba(90,60,25,.35),
+      inset 0 3px 8px rgba(255,255,255,.30),
+      inset 0 -3px 10px rgba(90,60,25,.30),
+      0 0 0 2px #a9814a,
+      0 0 0 3px rgba(20,12,6,.75),
+      0 1px 0 rgba(255,214,160,.22);
     overflow:hidden;
     margin-bottom:0;
   }
   .dial::before{ /* glass sheen */
     content:""; position:absolute; inset:0;
-    background:linear-gradient(115deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,.02) 32%, rgba(255,255,255,0) 60%);
+    background:linear-gradient(115deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.10) 26%, rgba(255,255,255,0) 58%);
     pointer-events:none;
   }
-  .scale-empty{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:10px;color:rgba(243,227,195,.55);font-family:'Cairo',sans-serif}
+  .scale-empty{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:10px;color:rgba(74,49,21,.65);font-family:'Amiri',serif}
   .scale{
     position:absolute; inset:0;
     direction:ltr;
   }
   .ticks{
     position:absolute; left:6px; right:6px; top:0; height:22px;
-    background:repeating-linear-gradient(to right, rgba(243,227,195,.55) 0 1px, transparent 1px 8.333%);
+    background:repeating-linear-gradient(to right, rgba(74,49,21,.55) 0 1px, transparent 1px 8.333%);
     mask-image:linear-gradient(to bottom, #000 0 12px, rgba(0,0,0,.35) 12px 100%);
     -webkit-mask-image:linear-gradient(to bottom, #000 0 12px, rgba(0,0,0,.35) 12px 100%);
   }
   .tick-label{
     position:absolute; top:23px; transform:translateX(-50%);
-    font-size:8.5px; color:rgba(243,227,195,.5); letter-spacing:.5px;
+    font-size:9px; color:rgba(74,49,21,.62); letter-spacing:.4px; font-family:'Amiri',serif;
   }
   .station-tag{
     position:absolute; bottom:7px; transform:translateX(-50%);
-    font-size:8.5px; color:rgba(243,227,195,.9); white-space:nowrap;
-    font-family:'Cairo',sans-serif;
-    text-shadow:0 0 6px rgba(0,0,0,.9);
+    font-size:8.5px; color:rgba(58,37,14,.92); white-space:nowrap;
+    font-family:'Amiri',serif;
+    text-shadow:0 1px 0 rgba(255,248,230,.45);
   }
   .station-tag{font-size:7.5px;letter-spacing:-.2px}
   .station-tag.edge-l{transform:none}
@@ -127,7 +142,7 @@
   .station-tag.row3{bottom:37px}
   .station-tag::after{
     content:""; position:absolute; left:50%; top:-9px; width:1px; height:7px;
-    background:rgba(243,227,195,.35); transform:translateX(-50%);
+    background:rgba(74,49,21,.42); transform:translateX(-50%);
   }
   .needle{
     position:absolute; top:4px; bottom:4px; width:2px;
@@ -142,46 +157,49 @@
   }
   .dial-lamp{
     position:absolute; inset:0; pointer-events:none;
-    background:radial-gradient(60% 120% at 50% 120%, rgba(255,170,60,.35), rgba(255,170,60,0) 70%);
-    opacity:.25; transition:opacity .5s;
+    background:radial-gradient(70% 130% at 50% 118%, rgba(255,168,60,.42), rgba(255,168,60,0) 72%);
+    mix-blend-mode:multiply; opacity:.18; transition:opacity .5s;
   }
-  .dial.on .dial-lamp{opacity:.9}
+  .dial.on .dial-lamp{opacity:.55}
 
   /* ---------- speaker ---------- */
   .speaker{
     position:relative;
-    height:118px;
-    min-width:0;
-    border-radius:12px;
+    width:60px;
+    height:104px;
+    flex:0 0 auto;
+    border-radius:10px;
     background:
       radial-gradient(circle at 50% 42%, rgba(255,210,150,.10), rgba(0,0,0,.55) 72%),
       repeating-linear-gradient(45deg, #241608 0 4px, #2e1c0d 4px 8px);
-    border:2px solid #1d1108;
-    box-shadow:inset 0 0 24px rgba(0,0,0,.8), 0 1px 0 rgba(255,214,160,.14);
+    border:2px solid #1a0f07;
+    box-shadow:inset 0 0 18px rgba(0,0,0,.85), 0 1px 0 rgba(255,214,160,.12), 0 0 0 1px rgba(216,178,106,.20);
     overflow:hidden;
     margin-bottom:12px;
   }
   .speaker::before{ /* grille cloth */
-    content:""; position:absolute; inset:10px;
-    border-radius:8px;
+    content:""; position:absolute; inset:7px;
+    border-radius:6px;
     background:
-      radial-gradient(circle at 50% 50%, rgba(216,178,106,.14), rgba(0,0,0,.5) 72%),
-      repeating-linear-gradient(0deg, rgba(216,178,106,.20) 0 1px, transparent 1px 5px),
-      repeating-linear-gradient(90deg, rgba(216,178,106,.14) 0 1px, transparent 1px 5px);
-    border:1px solid rgba(216,178,106,.28);
+      radial-gradient(circle at 50% 50%, rgba(196,150,86,.16), rgba(0,0,0,.55) 74%),
+      repeating-linear-gradient(0deg, rgba(186,146,92,.24) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(90deg, rgba(150,116,68,.22) 0 1px, transparent 1px 4px),
+      linear-gradient(180deg,#2a1a0c,#1b1006);
+    border:1px solid rgba(216,178,106,.34);
+    box-shadow:inset 0 0 8px rgba(0,0,0,.75);
   }
   .speaker::after{
-    content:""; position:absolute; left:50%; top:50%; width:74px; height:74px;
+    content:""; position:absolute; left:50%; top:50%; width:38px; height:38px;
     transform:translate(-50%,-50%); border-radius:50%;
     background:radial-gradient(circle at 45% 40%, #4a3118, #180d05 72%);
-    box-shadow:0 0 0 2px rgba(216,178,106,.18), inset 0 0 12px rgba(0,0,0,.9);
+    box-shadow:0 0 0 2px rgba(196,152,90,.45), 0 0 0 4px rgba(0,0,0,.45), inset 0 0 12px rgba(0,0,0,.9);
   }
 
   /* ---------- control panel ---------- */
   .panel{
     display:grid;
-    grid-template-columns:1fr auto 1fr;
-    gap:8px;
+    grid-template-columns:auto minmax(0,1fr) auto;
+    gap:10px;
     align-items:center;
   }
   .knob-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -194,13 +212,13 @@
     position:relative;
     width:70px;height:70px;border-radius:50%;
     background:
-      radial-gradient(circle at 38% 32%, #6b4726, #3a2411 55%, #221306 100%);
-    border:3px solid #1b0f05;
+      radial-gradient(circle at 36% 28%, #573619, #33200e 52%, #180d04 100%);
+    border:3px solid #150b03;
     box-shadow:
       0 6px 14px rgba(0,0,0,.65),
       inset 0 2px 3px rgba(255,214,160,.25),
       inset 0 -4px 10px rgba(0,0,0,.75),
-      0 0 0 3px rgba(216,178,106,.30);
+      0 0 0 3px rgba(216,178,106,.38);
     cursor:grab;
     touch-action:none;
     transition:transform .16s cubic-bezier(.22,.9,.25,1);
@@ -219,36 +237,45 @@
     box-shadow:0 0 5px rgba(255,220,160,.65);
   }
   .knob-label{
-    font-size:10.5px; letter-spacing:.6px; color:rgba(243,227,195,.72);
+    font-family:'Amiri',serif;
+    font-size:11px; letter-spacing:0; color:rgba(240,220,186,.70);
+    text-shadow:0 1px 0 rgba(0,0,0,.55);
   }
 
   /* ---------- station card ---------- */
   .card{
-    background:linear-gradient(180deg,#f6e8c9,#e7d3ab);
-    border-radius:9px;
-    border:2px solid #6d4d1c;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 2px 6px rgba(0,0,0,.5);
-    padding:7px 8px 8px;
+    background:
+      radial-gradient(70% 60% at 18% 12%, rgba(150,110,50,.16), rgba(150,110,50,0) 70%),
+      radial-gradient(50% 45% at 88% 84%, rgba(150,110,50,.13), rgba(150,110,50,0) 70%),
+      linear-gradient(180deg,#f2e4c2 0%,#e9d6ae 55%,#dfc79c 100%);
+    border-radius:8px;
+    border:1px solid #7d5c26;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.75),
+      inset 0 0 14px rgba(120,84,34,.20),
+      0 0 0 2px rgba(216,178,106,.22),
+      0 3px 8px rgba(0,0,0,.5);
+    padding:11px 10px 12px;
     color:var(--ink);
     text-align:center;
-    min-height:96px;
-    display:flex; flex-direction:column; justify-content:center; gap:2px;
+    min-height:112px;
+    display:flex; flex-direction:column; justify-content:center; gap:3px;
   }
   .card .singer{
-    font-family:'Amiri',serif; font-weight:700; font-size:15px; line-height:1.25;
-    color:#2f1c0b;
+    font-family:'Amiri',serif; font-weight:700; font-size:19px; line-height:1.22;
+    color:#2b190a; text-shadow:0 1px 0 rgba(255,250,235,.5);
   }
   .card .song{
-    font-size:11.5px; color:#5a3f21; line-height:1.35;
-    min-height:16px;
+    font-family:'Amiri',serif; font-size:13px; color:#57401f; line-height:1.3;
+    min-height:18px;
   }
   .card .freq{
-    font-size:9.5px; color:#8a6224; letter-spacing:1px; direction:ltr;
+    font-size:11px; color:#8a6224; letter-spacing:1.5px; direction:ltr;
   }
   .card .state{
-    font-size:9px; color:#8a6224; letter-spacing:.4px;
+    font-size:10px; color:#8a6224; letter-spacing:.3px;
   }
-  .card .state.playing{color:#1f6b3a}
+  .card .state.playing{color:#41602a}
 
   /* ---------- buttons ---------- */
   .buttons{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
@@ -330,10 +357,15 @@
   .radio-details dd{margin:0}
   #mixTag[hidden],.radio-details[hidden],.radio-details a[hidden]{display:none}
   @media (max-width:380px){
-    .panel{grid-template-columns:1fr auto 1fr;gap:5px}
+    .panel{grid-template-columns:auto minmax(0,1fr) auto;gap:7px}
     .knob{width:72px;height:74px}
     .knob-face{width:62px;height:62px}
-    .card .singer{font-size:14px}
+    .speaker{width:48px;height:88px}
+    .speaker::before{inset:5px}
+    .speaker::after{width:30px;height:30px}
+    .card{min-height:104px;padding:9px 7px 10px}
+    .card .singer{font-size:17px}
+    .card .song{font-size:12px}
   }
 </style>
 </head>
