@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>راديو الطرب</title>
-<meta name="radio-build" content="2026-12-19-31">
+<meta name="radio-build" content="2026-12-19-32">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -611,6 +611,27 @@ function shuffleMix(){
   if(last && fresh[0].url===last.url) [fresh[0],fresh[1]]=[fresh[1],fresh[0]];
   mix.tracks.push(...fresh);
 }
+function shuffledCopy(a){
+  const b=a.slice();
+  for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}
+  return b;
+}
+/* every category plays its songs in a fresh order each time it is entered,
+   without interrupting whatever is on air */
+function shuffleCategorySongs(){
+  const keep = started ? STATIONS[station].tracks[track] : null;
+  view().forEach(idx=>{
+    const st = STATIONS[idx];
+    if (st === mix || st.tracks.length < 2) return;
+    const first = st.tracks[0];
+    const sh = shuffledCopy(st.tracks);
+    if (sh[0] === first){ const k = 1 + Math.floor(Math.random()*(sh.length-1)); [sh[0],sh[k]]=[sh[k],sh[0]]; }
+    st.tracks.length = 0; st.tracks.push(...sh);
+  });
+  const list = STATIONS[station].tracks;
+  const at = keep ? list.indexOf(keep) : -1;
+  track = at >= 0 ? at : 0;
+}
 buildMixPool();
 shuffleMix();
 const MIN_F = 88, MAX_F = 108;
@@ -919,7 +940,15 @@ function playCurrent(){
 function stepTrack(delta){
   const entries = STATIONS[station].tracks;
   if (STATIONS[station] === mix && delta > 0 && track === entries.length - 1) shuffleMix();
-  track = (track + delta + entries.length) % entries.length;
+  if (STATIONS[station] !== mix && delta > 0 && track === entries.length - 1 && entries.length > 1) {
+    const last = entries[track];
+    const sh = shuffledCopy(entries);
+    if (sh[0] === last){ const k = 1 + Math.floor(Math.random()*(sh.length-1)); [sh[0],sh[k]]=[sh[k],sh[0]]; }
+    entries.length = 0; entries.push(...sh);
+    track = 0;
+  } else {
+    track = (track + delta + entries.length) % entries.length;
+  }
   if (started) playCurrent();
   else {
     dropPreload();
@@ -1254,16 +1283,18 @@ function rebuildPool(){
   buildMixPool();
   mix.tracks.length=0;
   shuffleMix();
+  const prevSong = STATIONS[station].tracks[track];
+  shuffleCategorySongs();
   renderScale();
   catSliderCtl.set(catIdx);
   subSliderCtl.set(subIdx);
   if(!view().length){ emptyCategory(); return; }
   const resume=resumeAfterEmpty; resumeAfterEmpty=false;
   needle.style.opacity='1';
-  const prevStation=station, prevTrack=track;
+  const prevStation=station;
   if(view().indexOf(station)<0){ station=view()[0]; track=0; }
   renderStation();
-  if(started && (station!==prevStation || track!==prevTrack)) playCurrent();
+  if(started && (station!==prevStation || STATIONS[station].tracks[track]!==prevSong)) playCurrent();
   else if(resume){ started=true; playCurrent(); }
 }
 function applyCategory(next){
@@ -1327,6 +1358,7 @@ dial.addEventListener('pointerup', endDialDrag);
 dial.addEventListener('pointercancel', ()=>{ if(dialDrag){ dialDrag=null; dial.classList.remove('dragging'); paintScalePos(STATIONS[station].freq, true);} });
 neutralTrack();showPower(false);
 
+shuffleCategorySongs();
 renderStation();
 renderVolume();
 setState('أدر مقبض التشغيل نحو اليمين');
