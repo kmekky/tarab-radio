@@ -278,9 +278,7 @@
   }
   .progress{height:3px; margin-top:6px; border-radius:2px; background:rgba(90,63,33,.25); overflow:hidden}
   .progress .bar{height:100%; width:0%; background:linear-gradient(90deg,#8a6224,#c0392b); transition:width .4s linear}
-  .small-dials{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:9px 2px 4px;margin-top:14px;border-top:1px solid #aa805a55}
-  .small-dial{display:grid;justify-items:center;grid-template-rows:minmax(23px,auto) auto auto auto;text-align:center;line-height:1.3}
-  .small-dial .knob-label{font-size:10px;line-height:1.2;letter-spacing:0;align-self:center}
+  .small-dials{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:9px 2px 4px;margin-top:14px;border-top:1px solid #aa805a55}
   .small-dial .knob{width:100%;max-width:66px;height:60px}
   .small-dial .knob-face{width:45px;height:45px}
   .small-dial .knob-label{font-size:9px}
@@ -289,6 +287,11 @@
   .knob-cat .knob-face{background:radial-gradient(circle at 38% 30%,#4d5a6b,#2a3340 67%,#141a21)}
   .knob-cat .knob-face::after{background:#a9cbe8}
   .cat-read{color:#bcd9f2;min-height:11px;margin:0 0 1px;font-size:8.5px}
+  .cat-scale{display:flex;justify-content:space-between;align-items:flex-start;width:100%;font-size:6.4px;line-height:1.1;color:rgba(243,227,195,.6);margin-top:2px;font-family:'Cairo',sans-serif}
+  .cat-scale span{display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap}
+  .cat-scale span::before{content:"";width:1px;height:4px;background:rgba(243,227,195,.4)}
+  .cat-scale span.on{color:#d8ecff;font-weight:700;text-shadow:0 0 5px rgba(160,205,245,.9)}
+  .cat-scale span.on::before{height:8px;width:2px;background:#d8ecff;box-shadow:0 0 4px rgba(188,217,242,.95)}
   .small-dial .knob-face::after{height:10px;top:4px}
   .knob-power .knob-face{background:radial-gradient(circle at 35% 30%,#713e28,#362011 67% ,#190d06)}
   .knob-power .knob-face::after{background:#ffb178}
@@ -350,14 +353,14 @@
       </div>
 
       <div class="knob-wrap">
-        <div class="knob" id="stKnob" role="slider" tabindex="0" aria-label="مقبض المحطات" aria-valuemin="1" aria-valuemax="11" aria-valuenow="1"><span class="knob-face" aria-hidden="true"></span></div>
+        <div class="knob" id="stKnob" role="slider" tabindex="0" aria-label="مقبض المحطات" aria-valuemin="1" aria-valuemax="16" aria-valuenow="1"><span class="knob-face" aria-hidden="true"></span></div>
         <div class="knob-label">المحطات</div>
       </div>
     </div>
 
     <div class="small-dials" aria-label="مقابض الراديو">
       <div class="small-dial knob-power"><div class="knob-label">التشغيل</div><div class="knob" id="powerKnob" role="slider" tabindex="0" aria-label="التشغيل" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span></div><div class="dial-marks" aria-hidden="true" dir="ltr"><span>متوقف</span><span>تشغيل</span></div><output class="dial-read" id="powerKnobRead"></output></div>
-      <div class="small-dial knob-cat"><div class="knob-label">التصنيف</div><output class="dial-read cat-read" id="catKnobRead">الكل</output><div class="knob" id="catKnob" role="slider" tabindex="0" aria-label="تصنيف المحطات" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span></div><div class="dial-marks" aria-hidden="true" dir="ltr"><span>الكل</span><span>أجنبي</span></div></div>
+      <div class="small-dial knob-cat" style="grid-column:span 2"><div class="knob-label">التصنيف</div><output class="dial-read cat-read" id="catKnobRead">الكل</output><div class="knob" id="catKnob" role="slider" tabindex="0" aria-label="تصنيف المحطات" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span></div><div class="cat-scale" id="catScale" dir="ltr" aria-hidden="true"><span>الكل</span><span>قديم</span><span>جديد</span><span>ديني</span><span>أجنبي</span></div></div>
       <div class="small-dial knob-track"><div class="knob-label">الأغنية</div><div class="knob" id="trackKnob" role="slider" tabindex="0" aria-label="الأغنية" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span></div><div class="dial-marks" aria-hidden="true" dir="ltr"><span>السابق</span><span>التالي</span></div><output class="dial-read" id="trackKnobRead"></output></div>
       <div class="small-dial knob-lyrics"><div class="knob-label">الكلمات</div><div class="knob" id="lyricsKnob" role="slider" tabindex="0" aria-label="الكلمات" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-controls="lyricsPanel"><span class="knob-face" aria-hidden="true"></span></div><div class="dial-marks" aria-hidden="true" dir="ltr"><span>مغلق</span><span>مفتوح</span></div><output class="dial-read" id="lyricsKnobRead"></output></div>
       <div class="small-dial knob-facts"><div class="knob-label">معلومات التسجيل</div><div class="knob" id="factsKnob" role="slider" tabindex="0" aria-label="معلومات التسجيل" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-controls="factsPanel"><span class="knob-face" aria-hidden="true"></span></div><div class="dial-marks" aria-hidden="true" dir="ltr"><span>مغلق</span><span>مفتوح</span></div><output class="dial-read" id="factsKnobRead"></output></div>
@@ -848,7 +851,12 @@ function smallValue(node, value, label, angle){
   const text=el(node.id+'Read');if(text.textContent!==label)text.textContent=label;
   if(!node.hasAttribute('data-turning'))paintAngle(node,angle);
 }
-function showPower(on){smallValue(powerKnob,+on,on?'يعمل':'متوقف',on?SWITCH_ANGLE:-SWITCH_ANGLE);}
+function markSides(node,on){
+  const marks=node.parentElement.querySelector('.dial-marks');
+  if(!marks) return;
+  [...marks.children].forEach((sp,i)=>sp.classList.toggle('on', i===(on?1:0)));
+}
+function showPower(on){smallValue(powerKnob,+on,on?'يعمل':'متوقف',on?SWITCH_ANGLE:-SWITCH_ANGLE);markSides(powerKnob,on);}
 function togglePower(on){
   if(!view().length){ if(on) emptyCategory(); else showPower(false); return; }
   const isOn=pendingStart || (!audio.paused && !audio.ended);
@@ -858,7 +866,7 @@ function togglePower(on){
 }
 function panelDial(node,id,open){
   const panel=el(id);panel.hidden=!open;
-  smallValue(node,+open,open?'مفتوح':'مغلق',open?SWITCH_ANGLE:-SWITCH_ANGLE);
+  smallValue(node,+open,open?'مفتوح':'مغلق',open?SWITCH_ANGLE:-SWITCH_ANGLE);markSides(node,open);
 }
 function twoPosition(node,isOn,apply){
   let preview=false;
@@ -888,6 +896,10 @@ connectRotary(trackKnob,{
 });
 const CAT_ANGLE=42;
 function catAngle(i){return (i-2)*CAT_ANGLE;}
+function paintCatTicks(){
+  const ticks=document.querySelectorAll('#catScale span');
+  for(let i=0;i<ticks.length;i++) ticks[i].classList.toggle('on', i===catIdx);
+}
 let resumeAfterEmpty=false;
 function emptyCategory(){
   resumeAfterEmpty = resumeAfterEmpty || started || pendingStart;
@@ -912,6 +924,7 @@ function applyCategory(next){
   shuffleMix();
   renderScale();
   smallValue(catKnob,catIdx,CATS[catIdx],catAngle(catIdx));
+  paintCatTicks();
   if(!view().length){ emptyCategory(); return; }
   const resume=resumeAfterEmpty; resumeAfterEmpty=false;
   needle.style.opacity='1';
@@ -925,15 +938,15 @@ connectRotary(catKnob,{
   start(){catDetent=catIdx;return catAngle(catIdx);},
   turn(angle){
     const next=clamp(Math.round(angle/CAT_ANGLE+2),0,4);
-    if(next!==catDetent){catDetent=next;smallValue(catKnob,next,CATS[next],catAngle(next));if(navigator.vibrate)navigator.vibrate(7);}
+    if(next!==catDetent){catDetent=next;smallValue(catKnob,next,CATS[next],catAngle(next));paintCatTicks();if(navigator.vibrate)navigator.vibrate(7);}
     const nearest=catAngle(catDetent);
     const distance=angle-nearest;
     paintAngle(catKnob,Math.abs(distance)<10 ? nearest+distance*(.65+.35*Math.abs(distance)/10) : angle);
   },
-  finish(cancelled){ if(!cancelled) applyCategory(catDetent); smallValue(catKnob,catIdx,CATS[catIdx],catAngle(catIdx)); },
+  finish(cancelled){ if(!cancelled) applyCategory(catDetent); smallValue(catKnob,catIdx,CATS[catIdx],catAngle(catIdx)); paintCatTicks(); },
   key(key){ if(key==='Enter'||key===' ')return; applyCategory(clamp(catIdx+(['ArrowRight','ArrowUp','End'].includes(key)?1:-1),0,4)); }
 });
-smallValue(catKnob,0,CATS[0],catAngle(0));
+smallValue(catKnob,0,CATS[0],catAngle(0));paintCatTicks();
 neutralTrack();showPower(false);
 
 renderStation();
