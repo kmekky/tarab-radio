@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>راديو الطرب</title>
-<meta name="radio-build" content="2026-12-19-8">
+<meta name="radio-build" content="2026-12-19-11">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -500,12 +500,15 @@ STATIONS.length=0;
 STATIONS.push(...arabicOld, basit, refaat, reciter, shaarawy, sudais, shuraim, ...arabicNew, mix);
 const stationFrequencies=[88.5,89.8,91.1,92.4,93.6,94.9,96.2,97.5,98.7,99.8,101.0,102.1,103.3,104.4,105.6,106.7];
 STATIONS.forEach((s,i)=>{s.freq=stationFrequencies[i];});
-const CATS=['الكل','عربي قديم','عربي جديد','ديني','أجنبي'];
-const CAT_SHORT=['الكل','قديم','جديد','ديني','أجنبي'];
+const CAT_ORDER=['الكل','عربي قديم','عربي جديد','ديني','أجنبي'];
+const CAT_SHORT_OF={'الكل':'الكل','عربي قديم':'قديم','عربي جديد':'جديد','ديني':'ديني','أجنبي':'أجنبي'};
+let CATS=[], CAT_SHORT=[];
 let catIdx=0;
 const OLD_ARABIC=new Set(['محمد عبد الوهاب','نجاة الصغيرة','فريد الأطرش','عبد الحليم حافظ','أم كلثوم']);
 const RELIGIOUS=new Set(['الشيخ سيد النقشبندي','عبد الباسط عبد الصمد','الشيخ محمد رفعت','الشيخ محمد متولي الشعراوي','الشيخ عبد الرحمن السديس','الشيخ سعود الشريم']);
 STATIONS.forEach(s=>{ s.cat = RELIGIOUS.has(s.name) ? 'ديني' : OLD_ARABIC.has(s.name) ? 'عربي قديم' : 'عربي جديد'; });
+CATS=CAT_ORDER.filter(c=>c==='الكل'||STATIONS.some(s=>s!==mix&&s.cat===c));
+CAT_SHORT=CATS.map(c=>CAT_SHORT_OF[c]);
 let subIdx=0;
 function subNames(ci){
   const base=CATS[ci];
@@ -665,9 +668,16 @@ function pulseTick(){
   pulseRAF=requestAnimationFrame(pulseTick);
 }
 function startPulse(){ if(REDUCED || !analyser || pulseRAF) return; pulseRAF=requestAnimationFrame(pulseTick); }
+function nudgeAudio(){
+  try{ if(navigator.audioSession && navigator.audioSession.type!=='playback') navigator.audioSession.type='playback'; }catch(e){}
+  try{ if(levelCtx && levelCtx.state!=='running') levelCtx.resume().catch(()=>{}); }catch(e){}
+}
+['pointerdown','touchstart','click','keydown'].forEach(t=>document.addEventListener(t,nudgeAudio,{passive:true}));
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) nudgeAudio(); });
 async function wireAnalyser(){
   if(analyser || REDUCED) return;
   try{
+    nudgeAudio();
     const AC=window.AudioContext||window.webkitAudioContext;
     if(!AC) return;
     if(!levelCtx) levelCtx=new AC();
@@ -687,7 +697,14 @@ function playCurrent(){
   wireAnalyser();
   const t = STATIONS[station].tracks[track];
   const cycleId = ++cycle;
-  const sources = [t.url, ...(t.mirrors || [])];
+  let sources = [t.url, ...(t.mirrors || [])];
+  try{
+    const canOgg = audio.canPlayType && audio.canPlayType('audio/ogg; codecs="vorbis"') !== '';
+    if(!canOgg){
+      const mp3 = sources.filter(u=>/\.mp3(\?|$)/i.test(u));
+      if(mp3.length) sources = [...mp3, ...sources.filter(u=>!/\.mp3(\?|$)/i.test(u))];
+    }
+  }catch(e){}
   let which = 0;
   started = true;
   pendingStart = true;
@@ -1070,9 +1087,11 @@ function rebuildPool(){
   if(!view().length){ emptyCategory(); return; }
   const resume=resumeAfterEmpty; resumeAfterEmpty=false;
   needle.style.opacity='1';
+  const prevStation=station, prevTrack=track;
   if(view().indexOf(station)<0){ station=view()[0]; track=0; }
   renderStation();
-  if(resume){ started=true; playCurrent(); }
+  if(started && (station!==prevStation || track!==prevTrack)) playCurrent();
+  else if(resume){ started=true; playCurrent(); }
 }
 function applyCategory(next){
   next=clamp(next,0,CATS.length-1);
