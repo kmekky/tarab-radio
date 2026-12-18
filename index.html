@@ -296,7 +296,7 @@
         <div class="freq" id="freq">88.5</div>
         <div class="singer" id="singer">محمد عبد الوهاب</div>
         <div class="song" id="song">—</div>
-        <div class="state" id="state">اضغط على مفتاح التشغيل</div>
+        <div class="state" id="state" role="status" aria-live="polite">اضغط على مفتاح التشغيل</div>
         <div class="progress"><div class="bar" id="bar"></div></div>
       </div>
 
@@ -311,7 +311,7 @@
       <button class="btn" id="nextBtn" type="button">الأغنية التالية</button>
     </div>
 
-    <div class="note">الصوت من أرشيف الإنترنت، وتسجيلات المغنين هناك رفع علني. الأغنية تعمل والشاشة مقفولة، وأزرار التشغيل تظهر على شاشة القفل.</div>
+    <div class="note">المصدر: أرشيف الإنترنت. يعتمد استمرار التشغيل عند قفل الشاشة على الهاتف والمتصفح.</div>
     <div class="signature">مصنوع من أجل كريم مكي</div>
   </div>
 </div>
@@ -320,47 +320,47 @@
 <script>
 const STATIONS = [
   { name:'محمد عبد الوهاب', freq:89.5, tracks:[
-    { title:'يا دي النعيم', dur:375, url:'https://archive.org/download/yedinna3im-tessgilette-zemene/%D9%8A%D8%A7%20%D8%AF%D9%8A%20%D8%A7%D9%84%D9%86%D8%B9%D9%8A%D9%85.MP3' },
-    { title:'تراعيني قيراط', dur:210, url:'https://archive.org/download/tera3ini-9irat-tessgilette-zemene/%D8%AA%D8%B1%D8%A7%D8%B9%D9%8A%D9%86%D9%8A%20%D9%82%D9%8A%D8%B1%D8%A7%D8%B7.mp3' },
-    { title:'كل اللي حب اتنصف', dur:362, url:'https://archive.org/download/kolelli7ib-tessgilette-zemene/%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8%20%D9%80%20%D9%83%D9%84%20%D8%A7%D9%84%D9%84%D9%8A%20%D8%AD%D8%A8%20%D8%A7%D8%AA%D9%86%D8%B5%D9%81.mp3' },
-    { title:'الظلم ده كان ليه', dur:357, url:'https://archive.org/download/edholm-dekenlih-tessgilette-zemene/%D8%A7%D9%84%D8%B8%D9%84%D9%85%20%D8%AF%D9%87%20%D9%83%D8%A7%D9%86%20%D9%84%D9%8A%D9%87.mp3' },
-    { title:'أشكي لمين الهوى', dur:351, url:'https://archive.org/download/achki-limine-tessgilette-zemene/%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8%20%D9%80%20%D8%A3%D8%B4%D9%83%D9%8A%20%D9%84%D9%85%D9%8A%D9%86%20%D8%A7%D9%84%D9%87%D9%88%D9%89.mp3' },
-    { title:'بلبل حيران', dur:516, url:'https://archive.org/download/bobol7ayrane-tessgilette-zemene/%D8%A8%D9%84%D8%A8%D9%84%20%D8%AD%D9%8A%D8%B1%D8%A7%D9%86.mp3' },
-    { title:'طول عمري عايش لوحدي', dur:396, url:'https://archive.org/download/tool3omri-tessgilette-zemene/%D8%B7%D9%88%D9%84%20%D8%B9%D9%85%D8%B1%D9%8A%20%D8%B9%D8%A7%D9%8A%D8%B4%20%D9%84%D9%88%D8%AD%D8%AF%D9%8A.mp3' }
+    { title:'يا دي النعيم', dur:375, url:'https://archive.org/download/yedinna3im-tessgilette-zemene/%D9%8A%D8%A7%20%D8%AF%D9%8A%20%D8%A7%D9%84%D9%86%D8%B9%D9%8A%D9%85.MP3', mirrors:["https://dn801700.us.archive.org/0/items/yedinna3im-tessgilette-zemene/%D9%8A%D8%A7%20%D8%AF%D9%8A%20%D8%A7%D9%84%D9%86%D8%B9%D9%8A%D9%85.MP3"] },
+    { title:'تراعيني قيراط', dur:210, url:'https://archive.org/download/tera3ini-9irat-tessgilette-zemene/%D8%AA%D8%B1%D8%A7%D8%B9%D9%8A%D9%86%D9%8A%20%D9%82%D9%8A%D8%B1%D8%A7%D8%B7.mp3', mirrors:["https://dn601707.us.archive.org/0/items/tera3ini-9irat-tessgilette-zemene/%D8%AA%D8%B1%D8%A7%D8%B9%D9%8A%D9%86%D9%8A%20%D9%82%D9%8A%D8%B1%D8%A7%D8%B7.mp3"] },
+    { title:'كل اللي حب اتنصف', dur:362, url:'https://archive.org/download/kolelli7ib-tessgilette-zemene/%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8%20%D9%80%20%D9%83%D9%84%20%D8%A7%D9%84%D9%84%D9%8A%20%D8%AD%D8%A8%20%D8%A7%D8%AA%D9%86%D8%B5%D9%81.mp3', mirrors:["https://dn801304.us.archive.org/0/items/kolelli7ib-tessgilette-zemene/%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8%20%D9%80%20%D9%83%D9%84%20%D8%A7%D9%84%D9%84%D9%8A%20%D8%AD%D8%A8%20%D8%A7%D8%AA%D9%86%D8%B5%D9%81.mp3"] },
+    { title:'الظلم ده كان ليه', dur:357, url:'https://archive.org/download/edholm-dekenlih-tessgilette-zemene/%D8%A7%D9%84%D8%B8%D9%84%D9%85%20%D8%AF%D9%87%20%D9%83%D8%A7%D9%86%20%D9%84%D9%8A%D9%87.mp3', mirrors:["https://dn801305.us.archive.org/0/items/edholm-dekenlih-tessgilette-zemene/%D8%A7%D9%84%D8%B8%D9%84%D9%85%20%D8%AF%D9%87%20%D9%83%D8%A7%D9%86%20%D9%84%D9%8A%D9%87.mp3"] },
+    { title:'أشكي لمين الهوى', dur:351, url:'https://archive.org/download/achki-limine-tessgilette-zemene/%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8%20%D9%80%20%D8%A3%D8%B4%D9%83%D9%8A%20%D9%84%D9%85%D9%8A%D9%86%20%D8%A7%D9%84%D9%87%D9%88%D9%89.mp3', mirrors:["https://dn601707.us.archive.org/0/items/achki-limine-tessgilette-zemene/%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8%20%D9%80%20%D8%A3%D8%B4%D9%83%D9%8A%20%D9%84%D9%85%D9%8A%D9%86%20%D8%A7%D9%84%D9%87%D9%88%D9%89.mp3"] },
+    { title:'بلبل حيران', dur:516, url:'https://archive.org/download/bobol7ayrane-tessgilette-zemene/%D8%A8%D9%84%D8%A8%D9%84%20%D8%AD%D9%8A%D8%B1%D8%A7%D9%86.mp3', mirrors:["https://dn601703.us.archive.org/0/items/bobol7ayrane-tessgilette-zemene/%D8%A8%D9%84%D8%A8%D9%84%20%D8%AD%D9%8A%D8%B1%D8%A7%D9%86.mp3"] },
+    { title:'طول عمري عايش لوحدي', dur:396, url:'https://archive.org/download/tool3omri-tessgilette-zemene/%D8%B7%D9%88%D9%84%20%D8%B9%D9%85%D8%B1%D9%8A%20%D8%B9%D8%A7%D9%8A%D8%B4%20%D9%84%D9%88%D8%AD%D8%AF%D9%8A.mp3', mirrors:["https://dn601306.us.archive.org/0/items/tool3omri-tessgilette-zemene/%D8%B7%D9%88%D9%84%20%D8%B9%D9%85%D8%B1%D9%8A%20%D8%B9%D8%A7%D9%8A%D8%B4%20%D9%84%D9%88%D8%AD%D8%AF%D9%8A.mp3"] }
   ]},
   { name:'نجاة الصغيرة', freq:92.0, tracks:[
-    { title:'فاكرة', dur:603, url:'https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20-%20Fakra%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D9%81%D8%A7%D9%83%D8%B1%D8%A9.mp3' },
-    { title:'إلا إنت', dur:583, url:'https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20-%20illa%20inta%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A5%D9%84%D8%A7%20%D8%A5%D9%86%D8%AA.mp3' },
-    { title:'آه لو تعرف', dur:513, url:'https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20-%20%D8%B1%D8%A7%D8%A6%D8%B9%D8%A9%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D9%87%20-%20%D8%A2%D9%87%20%D9%84%D9%88%20%D8%AA%D8%B9%D8%B1%D9%81.mp3' },
-    { title:'قريبة منسية', dur:440, url:'https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D9%82%D8%B1%D9%8A%D8%A8%D8%A9%20%D9%85%D9%86%D8%B3%D9%8A%D8%A9%20%281%29.mp3' },
-    { title:'أنا بعشق البحر', dur:338, url:'https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A7%D9%86%D8%A7%20%D8%A8%D8%B9%D8%B4%D9%82%20%D8%A7%D9%84%D8%A8%D8%AD%D8%B1.mp3' },
-    { title:'الطير المسافر', dur:587, url:'https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20songs%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A7%D9%84%D8%B7%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1.mp3' },
-    { title:'القريب منك بعيد', dur:701, url:'https://archive.org/download/najat-al-saghira/%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%B1%D9%8A%D8%A8%20%D9%85%D9%86%D9%83%20%D8%A8%D8%B9%D9%8A%D8%AF%20Najat%20Al%20Saghira.mp3' }
+    { title:'فاكرة', dur:603, url:'https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20-%20Fakra%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D9%81%D8%A7%D9%83%D8%B1%D8%A9.mp3', mirrors:["https://ia801803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20-%20Fakra%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D9%81%D8%A7%D9%83%D8%B1%D8%A9.mp3", "https://ia601803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20-%20Fakra%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D9%81%D8%A7%D9%83%D8%B1%D8%A9.mp3"] },
+    { title:'إلا إنت', dur:583, url:'https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20-%20illa%20inta%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A5%D9%84%D8%A7%20%D8%A5%D9%86%D8%AA.mp3', mirrors:["https://ia801803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20-%20illa%20inta%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A5%D9%84%D8%A7%20%D8%A5%D9%86%D8%AA.mp3", "https://ia601803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20-%20illa%20inta%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A5%D9%84%D8%A7%20%D8%A5%D9%86%D8%AA.mp3"] },
+    { title:'آه لو تعرف', dur:513, url:'https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20-%20%D8%B1%D8%A7%D8%A6%D8%B9%D8%A9%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D9%87%20-%20%D8%A2%D9%87%20%D9%84%D9%88%20%D8%AA%D8%B9%D8%B1%D9%81.mp3', mirrors:["https://ia801803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20-%20%D8%B1%D8%A7%D8%A6%D8%B9%D8%A9%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D9%87%20-%20%D8%A2%D9%87%20%D9%84%D9%88%20%D8%AA%D8%B9%D8%B1%D9%81.mp3", "https://ia601803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20-%20%D8%B1%D8%A7%D8%A6%D8%B9%D8%A9%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D9%87%20-%20%D8%A2%D9%87%20%D9%84%D9%88%20%D8%AA%D8%B9%D8%B1%D9%81.mp3"] },
+    { title:'قريبة منسية', dur:440, url:'https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D9%82%D8%B1%D9%8A%D8%A8%D8%A9%20%D9%85%D9%86%D8%B3%D9%8A%D8%A9%20%281%29.mp3', mirrors:["https://ia801803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D9%82%D8%B1%D9%8A%D8%A8%D8%A9%20%D9%85%D9%86%D8%B3%D9%8A%D8%A9%20%281%29.mp3", "https://ia601803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D9%82%D8%B1%D9%8A%D8%A8%D8%A9%20%D9%85%D9%86%D8%B3%D9%8A%D8%A9%20%281%29.mp3"] },
+    { title:'أنا بعشق البحر', dur:338, url:'https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A7%D9%86%D8%A7%20%D8%A8%D8%B9%D8%B4%D9%82%20%D8%A7%D9%84%D8%A8%D8%AD%D8%B1.mp3', mirrors:["https://ia801803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A7%D9%86%D8%A7%20%D8%A8%D8%B9%D8%B4%D9%82%20%D8%A7%D9%84%D8%A8%D8%AD%D8%B1.mp3", "https://ia601803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A7%D9%86%D8%A7%20%D8%A8%D8%B9%D8%B4%D9%82%20%D8%A7%D9%84%D8%A8%D8%AD%D8%B1.mp3"] },
+    { title:'الطير المسافر', dur:587, url:'https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20songs%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A7%D9%84%D8%B7%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1.mp3', mirrors:["https://ia801803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20songs%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A7%D9%84%D8%B7%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1.mp3", "https://ia601803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20songs%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A7%D9%84%D8%B7%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1.mp3"] },
+    { title:'القريب منك بعيد', dur:701, url:'https://archive.org/download/najat-al-saghira/%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%B1%D9%8A%D8%A8%20%D9%85%D9%86%D9%83%20%D8%A8%D8%B9%D9%8A%D8%AF%20Najat%20Al%20Saghira.mp3', mirrors:["https://ia801803.us.archive.org/18/items/najat-al-saghira/%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%B1%D9%8A%D8%A8%20%D9%85%D9%86%D9%83%20%D8%A8%D8%B9%D9%8A%D8%AF%20Najat%20Al%20Saghira.mp3", "https://ia601803.us.archive.org/18/items/najat-al-saghira/%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%B1%D9%8A%D8%A8%20%D9%85%D9%86%D9%83%20%D8%A8%D8%B9%D9%8A%D8%AF%20Najat%20Al%20Saghira.mp3"] }
   ]},
   { name:'فريد الأطرش', freq:95.5, tracks:[
-    { title:'الليلة النور هل علينا', dur:483, url:'https://archive.org/download/EllilaEnnourhall-TessgiletteZemene/%D8%A7%D9%84%D9%8A%D9%84%D9%87%20%D8%A7%D9%84%D9%86%D9%88%D8%B1%20%D9%87%D9%84%20%D8%B9%D9%84%D9%8A%D9%86%D8%A7.mp3' },
-    { title:'أشتقت لك (حفلة ١٩٦٤)', dur:651, url:'https://archive.org/download/Echta9tellek-tessgiletteZemene/%D8%A3%D8%B4%D8%AA%D9%82%D8%AA%20%D9%84%D9%83%20..%20%D8%AD%D9%81%D9%84%D8%A9%20%D9%8A%D9%88%D9%85%2014%20%D9%81%D8%A8%D8%B1%D8%A7%D9%8A%D8%B1%201964.mp3' },
-    { title:'ارحمني وطمني', dur:391, url:'https://archive.org/download/farid_alatrach_erhamni_w_tammenni_vinyl_lp_studio/%D8%A7%D8%B1%D8%AD%D9%85%D9%86%D9%89%20%D9%88%D8%B7%D9%85%D9%86%D9%89%20%D8%A3%D8%B3%D8%B7%D9%88%D8%A7%D9%86%D8%A9%20%D8%A3%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88.mp3' },
-    { title:'كفاية يا عين', dur:556, url:'https://archive.org/download/farid_alatrach_kefaya_ya_ein_vinyl_lp_studio/%D8%A3%D8%B3%D8%B7%D9%88%D8%A7%D9%86%D8%A9%20%D9%83%D9%81%D8%A7%D9%8A%D8%A9%20%D9%8A%D8%A7%D8%B9%D9%8A%D9%86%20%D8%A3%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88.mp3' },
-    { title:'الربيع (حفلة شم النسيم ١٩٧٠)', dur:1474, url:'https://archive.org/download/aderabe3-tessgilette-zemene/%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20%D9%80%20%D8%A7%D9%84%D8%B1%D8%A8%D9%8A%D8%B9%20%28%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D8%A5%D8%B0%D8%A7%D8%B9%D9%8A%20%D9%85%D8%B7%D9%88%D9%84%29.mp3' },
-    { title:'من يوم جفاكي', dur:390, url:'https://archive.org/download/farid_alatrach_min_youm_jafaki_vinyl_lp/%D9%85%D9%86%20%D9%8A%D9%88%D9%85%20%D8%AC%D9%81%D8%A7%D9%83%D9%89.mp3' },
-    { title:'أوبريت الشرق والغرب', dur:876, url:'https://archive.org/download/chark-gharb-tessgilette-zemene_202307/%D8%A7%D9%88%D8%A8%D8%B1%D9%8A%D8%AA%20-%20%D8%A7%D9%84%D8%B4%D8%B1%D9%82%20%D9%88%D8%A7%D9%84%D8%BA%D8%B1%D8%A8%20-%20%D9%83%D9%84%D9%85%D8%A7%D8%AA%20%D8%B5%D8%A7%D9%84%D8%AD%20%D8%AC%D9%88%D8%AF%D8%AA%20-%20%20%D9%81%D8%B1%D9%8A%D8%AF%D8%A7%D9%84%D8%A7%D8%B7%D8%B1%D8%B4%20%40%20%D8%B4%D8%A7%D9%81%D9%8A%D8%A9%20%D8%A7%D8%AD%D9%85%D8%AF%20%201949.mp3' }
+    { title:'الليلة النور هل علينا', dur:483, url:'https://archive.org/download/EllilaEnnourhall-TessgiletteZemene/%D8%A7%D9%84%D9%8A%D9%84%D9%87%20%D8%A7%D9%84%D9%86%D9%88%D8%B1%20%D9%87%D9%84%20%D8%B9%D9%84%D9%8A%D9%86%D8%A7.mp3', mirrors:["https://dn801205.us.archive.org/0/items/EllilaEnnourhall-TessgiletteZemene/%D8%A7%D9%84%D9%8A%D9%84%D9%87%20%D8%A7%D9%84%D9%86%D9%88%D8%B1%20%D9%87%D9%84%20%D8%B9%D9%84%D9%8A%D9%86%D8%A7.mp3"] },
+    { title:'أشتقت لك (حفلة ١٩٦٤)', dur:651, url:'https://archive.org/download/Echta9tellek-tessgiletteZemene/%D8%A3%D8%B4%D8%AA%D9%82%D8%AA%20%D9%84%D9%83%20..%20%D8%AD%D9%81%D9%84%D8%A9%20%D9%8A%D9%88%D9%85%2014%20%D9%81%D8%A8%D8%B1%D8%A7%D9%8A%D8%B1%201964.mp3', mirrors:["https://dn601300.us.archive.org/0/items/Echta9tellek-tessgiletteZemene/%D8%A3%D8%B4%D8%AA%D9%82%D8%AA%20%D9%84%D9%83%20..%20%D8%AD%D9%81%D9%84%D8%A9%20%D9%8A%D9%88%D9%85%2014%20%D9%81%D8%A8%D8%B1%D8%A7%D9%8A%D8%B1%201964.mp3"] },
+    { title:'ارحمني وطمني', dur:391, url:'https://archive.org/download/farid_alatrach_erhamni_w_tammenni_vinyl_lp_studio/%D8%A7%D8%B1%D8%AD%D9%85%D9%86%D9%89%20%D9%88%D8%B7%D9%85%D9%86%D9%89%20%D8%A3%D8%B3%D8%B7%D9%88%D8%A7%D9%86%D8%A9%20%D8%A3%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88.mp3', mirrors:["https://ia801403.us.archive.org/33/items/farid_alatrach_erhamni_w_tammenni_vinyl_lp_studio/%D8%A7%D8%B1%D8%AD%D9%85%D9%86%D9%89%20%D9%88%D8%B7%D9%85%D9%86%D9%89%20%D8%A3%D8%B3%D8%B7%D9%88%D8%A7%D9%86%D8%A9%20%D8%A3%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88.mp3", "https://ia601403.us.archive.org/33/items/farid_alatrach_erhamni_w_tammenni_vinyl_lp_studio/%D8%A7%D8%B1%D8%AD%D9%85%D9%86%D9%89%20%D9%88%D8%B7%D9%85%D9%86%D9%89%20%D8%A3%D8%B3%D8%B7%D9%88%D8%A7%D9%86%D8%A9%20%D8%A3%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88.mp3"] },
+    { title:'كفاية يا عين', dur:556, url:'https://archive.org/download/farid_alatrach_kefaya_ya_ein_vinyl_lp_studio/%D8%A3%D8%B3%D8%B7%D9%88%D8%A7%D9%86%D8%A9%20%D9%83%D9%81%D8%A7%D9%8A%D8%A9%20%D9%8A%D8%A7%D8%B9%D9%8A%D9%86%20%D8%A3%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88.mp3', mirrors:["https://ia801507.us.archive.org/13/items/farid_alatrach_kefaya_ya_ein_vinyl_lp_studio/%D8%A3%D8%B3%D8%B7%D9%88%D8%A7%D9%86%D8%A9%20%D9%83%D9%81%D8%A7%D9%8A%D8%A9%20%D9%8A%D8%A7%D8%B9%D9%8A%D9%86%20%D8%A3%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88.mp3", "https://ia601507.us.archive.org/13/items/farid_alatrach_kefaya_ya_ein_vinyl_lp_studio/%D8%A3%D8%B3%D8%B7%D9%88%D8%A7%D9%86%D8%A9%20%D9%83%D9%81%D8%A7%D9%8A%D8%A9%20%D9%8A%D8%A7%D8%B9%D9%8A%D9%86%20%D8%A3%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88.mp3"] },
+    { title:'الربيع (حفلة شم النسيم ١٩٧٠)', dur:1474, url:'https://archive.org/download/aderabe3-tessgilette-zemene/%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20%D9%80%20%D8%A7%D9%84%D8%B1%D8%A8%D9%8A%D8%B9%20%28%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D8%A5%D8%B0%D8%A7%D8%B9%D9%8A%20%D9%85%D8%B7%D9%88%D9%84%29.mp3', mirrors:["https://dn801301.us.archive.org/0/items/aderabe3-tessgilette-zemene/%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20%D9%80%20%D8%A7%D9%84%D8%B1%D8%A8%D9%8A%D8%B9%20%28%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D8%A5%D8%B0%D8%A7%D8%B9%D9%8A%20%D9%85%D8%B7%D9%88%D9%84%29.mp3"] },
+    { title:'من يوم جفاكي', dur:390, url:'https://archive.org/download/farid_alatrach_min_youm_jafaki_vinyl_lp/%D9%85%D9%86%20%D9%8A%D9%88%D9%85%20%D8%AC%D9%81%D8%A7%D9%83%D9%89.mp3', mirrors:["https://ia801502.us.archive.org/28/items/farid_alatrach_min_youm_jafaki_vinyl_lp/%D9%85%D9%86%20%D9%8A%D9%88%D9%85%20%D8%AC%D9%81%D8%A7%D9%83%D9%89.mp3", "https://ia601502.us.archive.org/28/items/farid_alatrach_min_youm_jafaki_vinyl_lp/%D9%85%D9%86%20%D9%8A%D9%88%D9%85%20%D8%AC%D9%81%D8%A7%D9%83%D9%89.mp3"] },
+    { title:'أوبريت الشرق والغرب', dur:876, url:'https://archive.org/download/chark-gharb-tessgilette-zemene_202307/%D8%A7%D9%88%D8%A8%D8%B1%D9%8A%D8%AA%20-%20%D8%A7%D9%84%D8%B4%D8%B1%D9%82%20%D9%88%D8%A7%D9%84%D8%BA%D8%B1%D8%A8%20-%20%D9%83%D9%84%D9%85%D8%A7%D8%AA%20%D8%B5%D8%A7%D9%84%D8%AD%20%D8%AC%D9%88%D8%AF%D8%AA%20-%20%20%D9%81%D8%B1%D9%8A%D8%AF%D8%A7%D9%84%D8%A7%D8%B7%D8%B1%D8%B4%20%40%20%D8%B4%D8%A7%D9%81%D9%8A%D8%A9%20%D8%A7%D8%AD%D9%85%D8%AF%20%201949.mp3', mirrors:["https://dn801307.us.archive.org/0/items/chark-gharb-tessgilette-zemene_202307/%D8%A7%D9%88%D8%A8%D8%B1%D9%8A%D8%AA%20-%20%D8%A7%D9%84%D8%B4%D8%B1%D9%82%20%D9%88%D8%A7%D9%84%D8%BA%D8%B1%D8%A8%20-%20%D9%83%D9%84%D9%85%D8%A7%D8%AA%20%D8%B5%D8%A7%D9%84%D8%AD%20%D8%AC%D9%88%D8%AF%D8%AA%20-%20%20%D9%81%D8%B1%D9%8A%D8%AF%D8%A7%D9%84%D8%A7%D8%B7%D8%B1%D8%B4%20%40%20%D8%B4%D8%A7%D9%81%D9%8A%D8%A9%20%D8%A7%D8%AD%D9%85%D8%AF%20%201949.mp3"] }
   ]},
   { name:'عبد الحليم حافظ', freq:99.5, tracks:[
-    { title:'أول مرة', dur:196, url:'https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A2%20Awel%20Marra%20%D8%A3%D9%88%D9%84%20%D9%85%D8%B1%D8%A9%20.mp3' },
-    { title:'وحياة قلبي', dur:270, url:'https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A3%20%20Wehyat%20qalby%20%D9%88%D8%AD%D9%8A%D8%A7%D8%A9%20%D9%82%D9%84%D8%A8%D9%8A.mp3' },
-    { title:'أسمر يا أسمراني', dur:268, url:'https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A4%20Asmar%20Ya%20Asmarani%20%20%D8%A3%D8%B3%D9%85%D8%B1%20%D9%8A%D8%A7%20%D8%A7%D8%B3%D9%85%D8%B1%D8%A7%D9%86%D9%8A%20.mp3' },
-    { title:'توبة', dur:315, url:'https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/B1%20Toba%20%D8%AA%D9%88%D8%A8%D8%A9.mp3' },
-    { title:'ضي القناديل', dur:445, url:'https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A1%20Day%20El%20Kanadil%20%20%D8%B6%D9%8A%20%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%AF%D9%8A%D9%84.mp3' },
-    { title:'يا قلبي يا خالي', dur:209, url:'https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/B2%20Ya%20qalby%20Ya%20Khaly%20%D9%8A%D8%A7%20%D9%82%D9%84%D8%A8%D9%8A%20%D9%8A%D8%A7%20%D8%AE%D8%A7%D9%84%D9%8A%20.mp3' }
+    { title:'أول مرة', dur:196, url:'https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A2%20Awel%20Marra%20%D8%A3%D9%88%D9%84%20%D9%85%D8%B1%D8%A9%20.mp3', mirrors:["https://ia601509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A2%20Awel%20Marra%20%D8%A3%D9%88%D9%84%20%D9%85%D8%B1%D8%A9%20.mp3", "https://ia801509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A2%20Awel%20Marra%20%D8%A3%D9%88%D9%84%20%D9%85%D8%B1%D8%A9%20.mp3"] },
+    { title:'وحياة قلبي', dur:270, url:'https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A3%20%20Wehyat%20qalby%20%D9%88%D8%AD%D9%8A%D8%A7%D8%A9%20%D9%82%D9%84%D8%A8%D9%8A.mp3', mirrors:["https://ia601509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A3%20%20Wehyat%20qalby%20%D9%88%D8%AD%D9%8A%D8%A7%D8%A9%20%D9%82%D9%84%D8%A8%D9%8A.mp3", "https://ia801509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A3%20%20Wehyat%20qalby%20%D9%88%D8%AD%D9%8A%D8%A7%D8%A9%20%D9%82%D9%84%D8%A8%D9%8A.mp3"] },
+    { title:'أسمر يا أسمراني', dur:268, url:'https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A4%20Asmar%20Ya%20Asmarani%20%20%D8%A3%D8%B3%D9%85%D8%B1%20%D9%8A%D8%A7%20%D8%A7%D8%B3%D9%85%D8%B1%D8%A7%D9%86%D9%8A%20.mp3', mirrors:["https://ia601509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A4%20Asmar%20Ya%20Asmarani%20%20%D8%A3%D8%B3%D9%85%D8%B1%20%D9%8A%D8%A7%20%D8%A7%D8%B3%D9%85%D8%B1%D8%A7%D9%86%D9%8A%20.mp3", "https://ia801509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A4%20Asmar%20Ya%20Asmarani%20%20%D8%A3%D8%B3%D9%85%D8%B1%20%D9%8A%D8%A7%20%D8%A7%D8%B3%D9%85%D8%B1%D8%A7%D9%86%D9%8A%20.mp3"] },
+    { title:'توبة', dur:315, url:'https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/B1%20Toba%20%D8%AA%D9%88%D8%A8%D8%A9.mp3', mirrors:["https://ia601509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/B1%20Toba%20%D8%AA%D9%88%D8%A8%D8%A9.mp3", "https://ia801509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/B1%20Toba%20%D8%AA%D9%88%D8%A8%D8%A9.mp3"] },
+    { title:'ضي القناديل', dur:445, url:'https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A1%20Day%20El%20Kanadil%20%20%D8%B6%D9%8A%20%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%AF%D9%8A%D9%84.mp3', mirrors:["https://ia601509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A1%20Day%20El%20Kanadil%20%20%D8%B6%D9%8A%20%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%AF%D9%8A%D9%84.mp3", "https://ia801509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A1%20Day%20El%20Kanadil%20%20%D8%B6%D9%8A%20%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%AF%D9%8A%D9%84.mp3"] },
+    { title:'يا قلبي يا خالي', dur:209, url:'https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/B2%20Ya%20qalby%20Ya%20Khaly%20%D9%8A%D8%A7%20%D9%82%D9%84%D8%A8%D9%8A%20%D9%8A%D8%A7%20%D8%AE%D8%A7%D9%84%D9%8A%20.mp3', mirrors:["https://ia601509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/B2%20Ya%20qalby%20Ya%20Khaly%20%D9%8A%D8%A7%20%D9%82%D9%84%D8%A8%D9%8A%20%D9%8A%D8%A7%20%D8%AE%D8%A7%D9%84%D9%8A%20.mp3", "https://ia801509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/B2%20Ya%20qalby%20Ya%20Khaly%20%D9%8A%D8%A7%20%D9%82%D9%84%D8%A8%D9%8A%20%D9%8A%D8%A7%20%D8%AE%D8%A7%D9%84%D9%8A%20.mp3"] }
   ]},
   { name:'أم كلثوم', freq:104.5, tracks:[
-    { title:'الأطلال', dur:2401, url:'https://archive.org/download/oumkalthoum/Al_Atlal.mp3' },
-    { title:'إنت عمري', dur:3565, url:'https://archive.org/download/oumkalthoum/Enta_Omry.mp3' },
-    { title:'ألف ليلة وليلة', dur:2521, url:'https://archive.org/download/oumkalthoum/Alf_Lela_Wlela.mp3' },
-    { title:'الأمل حياتي', dur:2310, url:'https://archive.org/download/oumkalthoum/Amal_Hayaty.mp3' },
-    { title:'أنا في انتظارك', dur:2136, url:'https://archive.org/download/oumkalthoum/Ana_Fee_Entezarak.mp3' },
-    { title:'أقولك إيه', dur:3527, url:'https://archive.org/download/oumkalthoum/Akollak_Eah.mp3' }
+    { title:'الأطلال', dur:2401, url:'https://archive.org/download/oumkalthoum/Al_Atlal.mp3', mirrors:["https://ia903105.us.archive.org/9/items/oumkalthoum/Al_Atlal.mp3", "https://ia803105.us.archive.org/9/items/oumkalthoum/Al_Atlal.mp3"] },
+    { title:'إنت عمري', dur:3565, url:'https://archive.org/download/oumkalthoum/Enta_Omry.mp3', mirrors:["https://ia903105.us.archive.org/9/items/oumkalthoum/Enta_Omry.mp3", "https://ia803105.us.archive.org/9/items/oumkalthoum/Enta_Omry.mp3"] },
+    { title:'ألف ليلة وليلة', dur:2521, url:'https://archive.org/download/oumkalthoum/Alf_Lela_Wlela.mp3', mirrors:["https://ia903105.us.archive.org/9/items/oumkalthoum/Alf_Lela_Wlela.mp3", "https://ia803105.us.archive.org/9/items/oumkalthoum/Alf_Lela_Wlela.mp3"] },
+    { title:'الأمل حياتي', dur:2310, url:'https://archive.org/download/oumkalthoum/Amal_Hayaty.mp3', mirrors:["https://ia903105.us.archive.org/9/items/oumkalthoum/Amal_Hayaty.mp3", "https://ia803105.us.archive.org/9/items/oumkalthoum/Amal_Hayaty.mp3"] },
+    { title:'أنا في انتظارك', dur:2136, url:'https://archive.org/download/oumkalthoum/Ana_Fee_Entezarak.mp3', mirrors:["https://ia903105.us.archive.org/9/items/oumkalthoum/Ana_Fee_Entezarak.mp3", "https://ia803105.us.archive.org/9/items/oumkalthoum/Ana_Fee_Entezarak.mp3"] },
+    { title:'أقولك إيه', dur:3527, url:'https://archive.org/download/oumkalthoum/Akollak_Eah.mp3', mirrors:["https://ia903105.us.archive.org/9/items/oumkalthoum/Akollak_Eah.mp3", "https://ia803105.us.archive.org/9/items/oumkalthoum/Akollak_Eah.mp3"] }
   ]},
 ];
 
@@ -374,6 +374,7 @@ const audio = el('player');
 const bar = el('bar');
 
 let station = 0, track = 0, volume = 70, started = false;
+let cycle = 0, tryTimer, playingSource; const startupLimit = 7000;
 
 (function buildScale(){
   let html = '<div class="ticks"></div>';
@@ -411,14 +412,40 @@ function updateMeta(t){
 }
 
 function playCurrent(){
-  const s = STATIONS[station], t = s.tracks[track];
+  const t = STATIONS[station].tracks[track];
+  const cycleId = ++cycle;
+  const sources = [t.url, ...(t.mirrors || [])];
+  let which = 0;
   started = true;
-  audio.src = t.url;
-  audio.volume = Math.max(0, Math.min(1, volume / 100));
-  setState('جارٍ التحميل');
+  clearTimeout(tryTimer);
   updateMeta(t);
-  const p = audio.play();
-  if (p && p.catch) p.catch(() => setState('اضغط على «تشغيل»'));
+  if (bar) bar.style.width = '0%';
+  function failed(index, reason){
+    if (cycleId !== cycle || index !== which || !started) return;
+    clearTimeout(tryTimer);
+    ++which;
+    if (which < sources.length && reason !== 'NotAllowedError') { start(); return; }
+    ++cycle;
+    playingSource = null;
+    audio.pause();
+    started = false;
+    playBtn.textContent = 'إعادة التشغيل';
+    dial.classList.remove('on');
+    setState(reason === 'NotAllowedError' ? 'لم يسمح المتصفح بالتشغيل. اضغط لإعادة المحاولة.' : 'تعذّر تشغيل «' + t.title + '». أعد المحاولة أو اختر أغنية أخرى.');
+  }
+  function start(){
+    const index = which;
+    const source = sources[index];
+    playingSource = source;
+    setState(index ? 'جارٍ التحميل من خادم آخر…' : 'جارٍ التحميل…');
+    playBtn.textContent = 'إيقاف';
+    audio.onerror = () => { if (audio.error && audio.currentSrc === source) failed(index, 'MediaError'); };
+    audio.src = source;
+    renderVolume();
+    tryTimer = setTimeout(() => { if (audio.currentTime === 0 || audio.paused) failed(index, 'Timeout'); }, startupLimit);
+    audio.play().catch(e => { if (e.name !== 'AbortError') failed(index, e.name); });
+  }
+  start();
 }
 
 function nextTrack(){
@@ -427,22 +454,36 @@ function nextTrack(){
   else updateMeta(STATIONS[station].tracks[track]);
 }
 
+function stopPlayback(){
+  ++cycle;
+  started = false;
+  playingSource = null;
+  clearTimeout(tryTimer);
+  audio.pause();
+  setState('متوقف');
+  playBtn.textContent = 'تشغيل';
+  dial.classList.remove('on');
+  if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+}
+
 audio.addEventListener('playing', () => {
+  if (!started) return;
+  clearTimeout(tryTimer);
   setState('يعمل الآن', 'playing');
   playBtn.textContent = 'إيقاف';
   dial.classList.add('on');
   if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
 });
 audio.addEventListener('pause', () => {
-  if (audio.ended) return;
+  if (!started || audio.ended || !playingSource || audio.currentTime === 0) return;
+  if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
   setState('متوقف');
   playBtn.textContent = 'تشغيل';
   dial.classList.remove('on');
-  if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+  started = false;
 });
 audio.addEventListener('ended', nextTrack);
-audio.addEventListener('error', () => { setState('تعذر التحميل — التالى'); setTimeout(nextTrack, 900); });
-audio.addEventListener('waiting', () => setState('جارٍ التحميل'));
+audio.addEventListener('waiting', () => { if (started) setState('جارٍ التحميل…'); });
 audio.addEventListener('timeupdate', () => {
   if (bar && audio.duration && isFinite(audio.duration)) bar.style.width = (audio.currentTime / audio.duration * 100) + '%';
 });
@@ -450,7 +491,7 @@ audio.addEventListener('timeupdate', () => {
 if ('mediaSession' in navigator) {
   try {
     navigator.mediaSession.setActionHandler('play', () => { started = true; playCurrent(); });
-    navigator.mediaSession.setActionHandler('pause', () => audio.pause());
+    navigator.mediaSession.setActionHandler('pause', stopPlayback);
     navigator.mediaSession.setActionHandler('nexttrack', nextTrack);
     navigator.mediaSession.setActionHandler('previoustrack', () => {
       track = (track - 1 + STATIONS[station].tracks.length) % STATIONS[station].tracks.length;
@@ -561,8 +602,8 @@ knobDrag(volKnob, (d) => {
 }, () => { volume = volume > 0 ? 0 : 70; renderVolume(); });
 
 playBtn.addEventListener('click', () => {
-  if (audio.paused) { started = true; playCurrent(); }
-  else { audio.pause(); }
+  if (started) stopPlayback();
+  else playCurrent();
 });
 nextBtn.addEventListener('click', () => { started = true; nextTrack(); });
 
