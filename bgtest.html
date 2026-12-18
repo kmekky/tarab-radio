@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار التشغيل في الخلفية</title>
+<style>
+body{font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;background:#14100c;color:#f3e3c3;margin:0;padding:18px;line-height:1.7}
+h1{font-size:18px;margin:0 0 12px}
+button{font-size:16px;padding:12px 20px;border-radius:10px;border:0;background:#d8b26a;color:#2a1a0e;font-weight:700;margin:0 0 14px}
+#log{background:#0c0906;border:1px solid #3a2a18;border-radius:10px;padding:12px;font-family:ui-monospace,monospace;font-size:12px;direction:ltr;text-align:left;white-space:pre-wrap}
+audio{width:100%;margin:6px 0 14px}
+</style>
+</head>
+<body>
+<h1>اختبار: هل يستمر الصوت والشاشة مقفولة؟</h1>
+<audio id="a" preload="none" controls
+  src="https://archive.org/download/wahab_gandoul_vinyl_lp_studio/%D8%A7%D9%84%D8%AC%D9%86%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%20%D8%A3%D8%B3%D8%B7%D9%88%D8%A7%D9%86%D8%A9%20.mp3"></audio>
+<button id="play" type="button">تشغيل</button>
+<div id="log">جاهز</div>
+<script>
+const a = document.getElementById('a');
+const logEl = document.getElementById('log');
+const state = {};
+function tick(){
+  state.visibility = document.visibilityState;
+  state.paused = a.paused;
+  state.time = +a.currentTime.toFixed(2);
+  state.mediaSession = (navigator.mediaSession && navigator.mediaSession.playbackState) || 'none';
+  state.meta = navigator.mediaSession && navigator.mediaSession.metadata ? navigator.mediaSession.metadata.title : null;
+  state.wakeLock = state.wakeLock || 'none';
+  logEl.textContent = JSON.stringify(state, null, 1);
+  window.__state = state;
+}
+setInterval(tick, 1000);
+
+document.getElementById('play').addEventListener('click', async () => {
+  try { await a.play(); state.playStarted = true; } catch (e) { state.error = String(e); }
+  if ('mediaSession' in navigator) {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: 'الجندول — التسجيل الأول',
+      artist: 'محمد عبد الوهاب',
+      album: 'راديو الطرب'
+    });
+    navigator.mediaSession.setActionHandler('play', () => a.play());
+    navigator.mediaSession.setActionHandler('pause', () => a.pause());
+    navigator.mediaSession.setActionHandler('nexttrack', () => { a.currentTime = 0; a.play(); });
+    navigator.mediaSession.playbackState = 'playing';
+  }
+  if ('wakeLock' in navigator) {
+    try { const s = await navigator.wakeLock.request('screen'); state.wakeLock = 'granted'; s.addEventListener('release', () => { state.wakeLock = 'released'; }); }
+    catch (e) { state.wakeLock = 'error: ' + e.name; }
+  } else { state.wakeLock = 'unsupported'; }
+  tick();
+});
+document.addEventListener('visibilitychange', tick);
+a.addEventListener('play', () => { if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing'; tick(); });
+a.addEventListener('pause', () => { if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; tick(); });
+tick();
+</script>
+</body>
+</html>
