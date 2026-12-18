@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>راديو الطرب</title>
-<meta name="radio-build" content="2026-12-19-28">
+<meta name="radio-build" content="2026-12-19-31">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -668,12 +668,31 @@ function bowScale(){
     const el = kids[i], x = el.__x;
     if (x === undefined) continue;
     const a = x + tx - cx;                 // distance along the strip from centre
-    const th = a / SC_R;                   // arc angle
+    const th = Math.max(-1.45, Math.min(1.45, a / SC_R)); // arc angle, never past the side of the disc
     const cos = Math.cos(th), sin = Math.sin(th);
     const s = SC_P / (SC_P + SC_R*(1-cos)); // perspective shrink
     const dx = SC_R*sin*s - a;              // pull the edges inward
     const t = 'translateX(-50%) translateX('+dx.toFixed(2)+'px) scale('+(s*cos).toFixed(4)+','+s.toFixed(4)+')';
     if (el.__t !== t){ el.style.transform = t; el.__t = t; }
+    if (el.classList.contains('tick')) continue;
+    /* a name never gets sliced by the frame: it dissolves into the glass instead */
+    if (el.__w === undefined) el.__w = el.offsetWidth || 1;
+    const half = Math.max(.5, el.__w * s * Math.max(0, cos) / 2);
+    const mid = cx + a + dx;
+    const fL = Math.max(0, (0 - (mid - half)) / (2*half));      // fraction outside on the left
+    const fR = Math.max(0, ((mid + half) - scaleW) / (2*half)); // fraction outside on the right
+    const cut = Math.min(1, fL) + Math.min(1, fR);
+    if (cut < 0.004){
+      if (el.__m){ el.style.maskImage = ''; el.style.webkitMaskImage = ''; el.__m = 0; }
+      if (el.__o !== 1){ el.style.opacity = '1'; el.__o = 1; }
+    } else {
+      const a2 = Math.min(1, fL + 0.26), b2 = Math.max(0, 1 - fR - 0.26);
+      const m = 'linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,1) '+(a2*100).toFixed(1)+'%, rgba(0,0,0,1) '+(b2*100).toFixed(1)+'%, rgba(0,0,0,0) 100%)';
+      if (el.__m !== m){ el.style.maskImage = m; el.style.webkitMaskImage = m; el.__m = m; }
+      const o = cut <= 0.12 ? 1 : Math.max(0, Math.min(1, (0.26 - cut) / 0.14));
+      const os = o.toFixed(2);
+      if (el.__o !== os){ el.style.opacity = os; el.__o = os; }
+    }
   }
 }
 function bowFrame(){
@@ -725,6 +744,8 @@ function layoutScale(){
   const tags=[...scale.querySelectorAll('.station-tag')];
   if(!tags.length) return;
   tags.forEach(t=>{ t.style.left=t.dataset.x+'px'; t.className='station-tag'; });
+  tags.forEach(t=>{ t.__w = undefined; });
+  scale.querySelectorAll('.tick-label').forEach(t=>{ t.__w = undefined; });
   const items = tags.map(t=>({t, x:parseFloat(t.dataset.x), w:t.offsetWidth})).sort((a,b)=>a.x-b.x);
   const rowEnd=[];
   items.forEach(it=>{
