@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>راديو الطرب</title>
-<meta name="radio-build" content="2026-12-19-35">
+<meta name="radio-build" content="2026-12-19-47">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,12 +92,9 @@
   }
 
   /* ---------- dial window ---------- */
-  .dial{
+  .screen{
     position:relative;
-    perspective:560px;
-    touch-action:pan-y;
-    cursor:grab;
-    height:108px;
+    display:flex; flex-direction:column;
     border-radius:10px;
     background:
       radial-gradient(120% 100% at 50% 0%, rgba(255,255,255,.35), rgba(255,255,255,0) 55%),
@@ -114,17 +111,34 @@
     overflow:hidden;
     margin-bottom:0;
   }
-  .dial::before{ /* glass sheen */
+  .dial{
+    position:relative;
+    flex:0 0 108px;
+    perspective:560px;
+    touch-action:pan-y;
+    cursor:grab;
+    height:108px;
+    border-radius:0;
+    background:none;
+    border:0;
+    box-shadow:none;
+    overflow:hidden;
+    margin-bottom:0;
+  }
+  .screen::before{ /* glass sheen over the whole screen */
     content:""; position:absolute; inset:0;
     background:linear-gradient(115deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.10) 26%, rgba(255,255,255,0) 58%);
     pointer-events:none; z-index:4;
   }
-  .dial::after{ /* curved-glass shading at the edges */
+  .screen::after{ /* curved-glass shading at the edges of the whole screen */
     content:""; position:absolute; inset:0; pointer-events:none; z-index:3;
     background:
-      radial-gradient(42% 150% at 50% 50%, rgba(255,250,236,.20), rgba(255,250,236,0) 72%),
       linear-gradient(90deg, rgba(40,22,7,.56), rgba(40,22,7,.20) 14%, rgba(40,22,7,0) 32%, rgba(40,22,7,0) 68%, rgba(40,22,7,.20) 86%, rgba(40,22,7,.56)),
-      linear-gradient(180deg, rgba(255,255,255,.20), rgba(0,0,0,.06) 55%, rgba(0,0,0,.18));
+      linear-gradient(180deg, rgba(255,255,255,.16), rgba(0,0,0,.04) 45%, rgba(0,0,0,.14));
+  }
+  .dial::after{ /* the strip bulges towards the glass */
+    content:""; position:absolute; inset:0; pointer-events:none; z-index:2;
+    background:radial-gradient(42% 150% at 50% 50%, rgba(255,250,236,.20), rgba(255,250,236,0) 72%);
   }
   .dial.dragging{cursor:grabbing}
   .scale-empty{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:10px;color:rgba(74,49,21,.65);font-family:'Amiri',serif}
@@ -139,7 +153,6 @@
     transform-origin:50% 58%;
     transition:transform .5s cubic-bezier(.22,.9,.25,1);
     will-change:transform;
-    background:linear-gradient(180deg, rgba(255,255,255,.12), rgba(120,80,30,.10) 60%, rgba(90,60,25,.16));
   }
   .dial.dragging .scale-track{transition:none}
   .tick{
@@ -185,7 +198,9 @@
       0 0 10px rgba(255,86,64,.50),
       0 0 3px rgba(255,200,180,.45);
     transform:translateX(-50%);
-    transition:left .55s cubic-bezier(.22,.9,.25,1);
+    z-index:5;
+    opacity:0;
+    transition:left .55s cubic-bezier(.22,.9,.25,1), opacity .45s ease;
   }
   .needle::before{ /* narrow specular down the acrylic */
     content:""; position:absolute; left:2px; top:3px; bottom:9px; width:1.5px; border-radius:1px;
@@ -202,7 +217,14 @@
     background:radial-gradient(70% 130% at 50% 118%, rgba(255,168,60,.42), rgba(255,168,60,0) 72%);
     mix-blend-mode:multiply; opacity:.18; transition:opacity .5s;
   }
-  .dial.on .dial-lamp{opacity:.55}
+  .screen.lit .dial-lamp{opacity:.55}
+  .screen.lit .needle{opacity:1}
+  .veil{
+    position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:6;
+    background:radial-gradient(95% 130% at 50% 38%, rgba(16,11,5,.74), rgba(7,4,2,.93));
+    opacity:1; transition:opacity .55s ease;
+  }
+  .screen.lit .veil{opacity:0}
 
   /* ---------- speaker ---------- */
   .speaker{
@@ -307,19 +329,14 @@
 
   /* ---------- station card ---------- */
   .card{
-    background:
-      radial-gradient(120% 100% at 50% 0%, rgba(255,255,255,.34), rgba(255,255,255,0) 55%),
-      radial-gradient(90% 120% at 12% 88%, rgba(120,80,30,.20), rgba(120,80,30,0) 65%),
-      linear-gradient(180deg,#ecd9ad 0%,#e2caa0 42%,#d3b68a 78%,#c2a273 100%);
-    border-radius:8px;
-    border:1px solid #7d5c26;
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,.75),
-      inset 0 0 14px rgba(120,84,34,.20),
-      0 0 0 2px rgba(216,178,106,.22),
-      0 3px 8px rgba(0,0,0,.5);
+    position:relative;
+    flex:1 1 auto;
+    background:none;
+    border-radius:0;
+    border:0;
+    box-shadow:none;
     width:100%;
-    padding:11px 12px 12px;
+    padding:10px 12px 11px;
     color:var(--ink);
     text-align:center;
     min-height:104px;
@@ -446,7 +463,24 @@
   .radio-details a{color:#654012;text-underline-offset:2px}
   .radio-details dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 12px;margin:0}
   .radio-details dd{margin:0}
+  .radio-details #lyricsHeading{margin-top:11px;padding-top:9px;border-top:1px solid rgba(90,60,25,.22)}
+  .radio-details #lyricsText{font-size:14px;line-height:1.95;color:#241305;margin:2px 0 6px}
   #mixTag[hidden],.radio-details[hidden],.radio-details a[hidden]{display:none}
+  .gate{position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:20px;
+    background:radial-gradient(130% 100% at 50% 0%, #2c1c0e 0%, #140b04 65%, #0b0602 100%);}
+  .gate[hidden]{display:none}
+  .gate-box{width:min(330px,100%); text-align:center}
+  .gate-title{font-family:'Amiri',serif; font-weight:700; font-size:27px; color:#e9ca90; margin:0 0 4px; letter-spacing:.3px}
+  .gate-ask{font-family:'Amiri',serif; font-size:14px; color:rgba(233,202,144,.66); margin:0 0 20px}
+  .gate-opts{display:flex; flex-direction:column; gap:11px}
+  .gate-opts button{font-family:'Amiri',serif; font-weight:700; font-size:21px; padding:15px 10px; border-radius:11px; color:#2a1a0b;
+    background:radial-gradient(60% 90% at 30% 20%, rgba(255,246,214,.55), rgba(255,246,214,0) 70%), linear-gradient(170deg,#e3c995,#bb9150 45%,#7f5f27);
+    border:1px solid #6d4d1c; box-shadow:0 2px 0 rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.65); cursor:pointer;
+    -webkit-tap-highlight-color:transparent}
+  .gate-opts button:active{transform:translateY(1px); box-shadow:0 1px 0 rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.55)}
+  .gate-open{display:block; margin:12px auto 0; background:none; border:0; padding:4px 8px; cursor:pointer;
+    font-family:'Amiri',serif; font-size:12px; color:rgba(233,202,144,.5); text-decoration:underline; text-underline-offset:3px}
+  body.gated{overflow:hidden}
   @media (max-width:380px){
     .brand{gap:7px}
     .knob{width:72px;height:74px}
@@ -455,7 +489,7 @@
     .speaker::before{inset:4px}
     .speaker::after{width:22px;height:22px}
     .speaker .cone{width:22px;height:22px}
-    .card{min-height:104px;padding:9px 7px 10px}
+    .card{min-height:104px;padding:8px 7px 9px}
     .card .singer{font-size:17px}
     .card .song{font-size:12px}
   }
@@ -470,6 +504,7 @@
       <div class="speaker" id="speakerR"><span class="cone" aria-hidden="true"></span></div>
     </div>
 
+    <div class="screen" id="screen">
     <div class="dial" id="dial">
       <div class="scale" id="scale"></div>
       <div class="dial-lamp"></div>
@@ -487,107 +522,107 @@
       </div>
 
     </div>
+    <div class="veil" aria-hidden="true"></div>
+    </div>
 
     <div class="dials-row" aria-label="مقابض الراديو">
       <div class="dial-cell switch-cell"><div class="knob-label">التشغيل</div><button class="pwr" id="powerKnob" type="button" role="switch" aria-checked="false" aria-label="التشغيل"><span class="pwr-lamp" aria-hidden="true"></span><span class="pwr-bezel" aria-hidden="true"><span class="pwr-rocker"></span></span></button><output class="dial-read" id="powerKnobRead">متوقف</output></div>
       <div class="dial-cell"><div class="knob-label">المحطات</div><div class="knob" id="stKnob" role="slider" tabindex="0" aria-label="مقبض المحطات" aria-valuemin="1" aria-valuemax="16" aria-valuenow="1"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="stKnobRead">94.9</output></div>
       <div class="dial-cell"><div class="knob-label">الصوت</div><div class="knob" id="volKnob" role="slider" tabindex="0" aria-label="مقبض مستوى الصوت" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="volKnobRead">70٪</output></div>
-      <div class="dial-cell slider-cell"><div class="knob-label">التصنيف</div><div class="vslider" id="catSlider" role="slider" aria-orientation="vertical" tabindex="0" aria-label="تصنيف المحطات" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-valuetext="الكل"><span class="vs-ticks" aria-hidden="true"></span><span class="vs-track" aria-hidden="true"></span><span class="vs-thumb" aria-hidden="true"></span></div><output class="dial-read cat-read" id="catSliderRead">الكل</output></div><div class="dial-cell slider-cell"><div class="knob-label">الأصوات</div><div class="vslider" id="subSlider" role="slider" aria-orientation="vertical" tabindex="0" aria-label="الأصوات داخل التصنيف" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1" aria-valuetext="الكل"><span class="vs-ticks" aria-hidden="true"></span><span class="vs-track" aria-hidden="true"></span><span class="vs-thumb" aria-hidden="true"></span></div><output class="dial-read cat-read" id="subSliderRead">الكل</output></div>
+      <div class="dial-cell slider-cell"><div class="knob-label">الأصوات</div><div class="vslider" id="subSlider" role="slider" aria-orientation="vertical" tabindex="0" aria-label="الأصوات داخل التصنيف" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1" aria-valuetext="الكل"><span class="vs-ticks" aria-hidden="true"></span><span class="vs-track" aria-hidden="true"></span><span class="vs-thumb" aria-hidden="true"></span></div><output class="dial-read cat-read" id="subSliderRead">الكل</output></div>
       <div class="dial-cell knob-track"><div class="knob-label">الأغنية</div><div class="knob" id="trackKnob" role="slider" tabindex="0" aria-label="الأغنية" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="trackKnobRead">وسط</output></div>
-      <div class="dial-cell knob-lyrics"><div class="knob-label">الكلمات</div><div class="knob" id="lyricsKnob" role="slider" tabindex="0" aria-label="الكلمات" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-controls="lyricsPanel"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="lyricsKnobRead">مغلق</output></div>
-      <div class="dial-cell knob-facts"><div class="knob-label">التسجيل</div><div class="knob" id="factsKnob" role="slider" tabindex="0" aria-label="معلومات التسجيل" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-controls="factsPanel"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="factsKnobRead">مغلق</output></div>
+      <div class="dial-cell slider-cell"><div class="knob-label">الكلمات</div><div class="vslider" id="infoSlider" role="slider" aria-orientation="vertical" tabindex="0" aria-label="الكلمات وتفاصيل الأغنية" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" aria-valuetext="مغلق" aria-controls="infoPanel"><span class="vs-ticks" aria-hidden="true"></span><span class="vs-track" aria-hidden="true"></span><span class="vs-thumb" aria-hidden="true"></span></div><output class="dial-read cat-read" id="infoSliderRead">مغلق</output></div>
     </div>
-    <section id="lyricsPanel" class="radio-details" hidden aria-labelledby="lyricsHeading"><h2 id="lyricsHeading">الكلمات</h2><p id="lyricsText"></p><a id="lyricsLink" target="_blank" rel="noopener" hidden></a></section>
-    <section id="factsPanel" class="radio-details" hidden aria-labelledby="factsHeading"><h2 id="factsHeading">معلومات التسجيل</h2><dl id="factsList"></dl><p id="factsCredits"></p></section>
+    <section id="infoPanel" class="radio-details" hidden aria-labelledby="factsHeading"><h2 id="factsHeading">معلومات التسجيل</h2><dl id="factsList"></dl><p id="factsCredits"></p><h2 id="lyricsHeading">الكلمات</h2><p id="lyricsText"></p><a id="lyricsLink" target="_blank" rel="noopener" hidden></a></section>
     <div class="signature">مصنوع من أجل كريم مكي</div>
+  </div>
+  <button class="gate-open" id="gateOpen" type="button">تغيير نوع الاستماع</button>
+</div>
+<div class="gate" id="gate" hidden>
+  <div class="gate-box">
+    <div class="gate-title">راديو الطرب</div>
+    <p class="gate-ask">اختر نوع الاستماع</p>
+    <div class="gate-opts">
+      <button type="button" data-cat="ديني">ديني</button>
+      <button type="button" data-cat="عربي">عربي</button>
+      <button type="button" data-cat="أجنبي">أجنبي</button>
+    </div>
   </div>
 </div>
 <audio id="player" preload="none"></audio>
 
 <script>
-const STATIONS = [
-  { name:'محمد عبد الوهاب', freq:89.5, tracks:[
-    { title:'يا دي النعيم', dur:375, url:'https://archive.org/download/yedinna3im-tessgilette-zemene/%D9%8A%D8%A7%20%D8%AF%D9%8A%20%D8%A7%D9%84%D9%86%D8%B9%D9%8A%D9%85.MP3', mirrors:["https://dn801700.us.archive.org/0/items/yedinna3im-tessgilette-zemene/%D9%8A%D8%A7%20%D8%AF%D9%8A%20%D8%A7%D9%84%D9%86%D8%B9%D9%8A%D9%85.MP3"] },
-    { title:'تراعيني قيراط', dur:210, url:'https://archive.org/download/tera3ini-9irat-tessgilette-zemene/%D8%AA%D8%B1%D8%A7%D8%B9%D9%8A%D9%86%D9%8A%20%D9%82%D9%8A%D8%B1%D8%A7%D8%B7.mp3', mirrors:["https://dn601707.us.archive.org/0/items/tera3ini-9irat-tessgilette-zemene/%D8%AA%D8%B1%D8%A7%D8%B9%D9%8A%D9%86%D9%8A%20%D9%82%D9%8A%D8%B1%D8%A7%D8%B7.mp3"] },
-    { title:'كل اللي حب اتنصف', dur:362, url:'https://archive.org/download/kolelli7ib-tessgilette-zemene/%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8%20%D9%80%20%D9%83%D9%84%20%D8%A7%D9%84%D9%84%D9%8A%20%D8%AD%D8%A8%20%D8%A7%D8%AA%D9%86%D8%B5%D9%81.mp3', mirrors:["https://dn801304.us.archive.org/0/items/kolelli7ib-tessgilette-zemene/%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8%20%D9%80%20%D9%83%D9%84%20%D8%A7%D9%84%D9%84%D9%8A%20%D8%AD%D8%A8%20%D8%A7%D8%AA%D9%86%D8%B5%D9%81.mp3"] },
-    { title:'الظلم ده كان ليه', dur:357, url:'https://archive.org/download/edholm-dekenlih-tessgilette-zemene/%D8%A7%D9%84%D8%B8%D9%84%D9%85%20%D8%AF%D9%87%20%D9%83%D8%A7%D9%86%20%D9%84%D9%8A%D9%87.mp3', mirrors:["https://dn801305.us.archive.org/0/items/edholm-dekenlih-tessgilette-zemene/%D8%A7%D9%84%D8%B8%D9%84%D9%85%20%D8%AF%D9%87%20%D9%83%D8%A7%D9%86%20%D9%84%D9%8A%D9%87.mp3"] },
-    { title:'أشكي لمين الهوى', dur:351, url:'https://archive.org/download/achki-limine-tessgilette-zemene/%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8%20%D9%80%20%D8%A3%D8%B4%D9%83%D9%8A%20%D9%84%D9%85%D9%8A%D9%86%20%D8%A7%D9%84%D9%87%D9%88%D9%89.mp3', mirrors:["https://dn601707.us.archive.org/0/items/achki-limine-tessgilette-zemene/%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8%20%D9%80%20%D8%A3%D8%B4%D9%83%D9%8A%20%D9%84%D9%85%D9%8A%D9%86%20%D8%A7%D9%84%D9%87%D9%88%D9%89.mp3"] },
-    { title:'بلبل حيران', dur:516, url:'https://archive.org/download/bobol7ayrane-tessgilette-zemene/%D8%A8%D9%84%D8%A8%D9%84%20%D8%AD%D9%8A%D8%B1%D8%A7%D9%86.mp3', mirrors:["https://dn601703.us.archive.org/0/items/bobol7ayrane-tessgilette-zemene/%D8%A8%D9%84%D8%A8%D9%84%20%D8%AD%D9%8A%D8%B1%D8%A7%D9%86.mp3"] },
-    { title:'طول عمري عايش لوحدي', dur:396, url:'https://archive.org/download/tool3omri-tessgilette-zemene/%D8%B7%D9%88%D9%84%20%D8%B9%D9%85%D8%B1%D9%8A%20%D8%B9%D8%A7%D9%8A%D8%B4%20%D9%84%D9%88%D8%AD%D8%AF%D9%8A.mp3', mirrors:["https://dn601306.us.archive.org/0/items/tool3omri-tessgilette-zemene/%D8%B7%D9%88%D9%84%20%D8%B9%D9%85%D8%B1%D9%8A%20%D8%B9%D8%A7%D9%8A%D8%B4%20%D9%84%D9%88%D8%AD%D8%AF%D9%8A.mp3"] }
-  ]},
-  { name:'نجاة الصغيرة', freq:92.0, tracks:[
-    { title:'فاكرة', dur:603, url:'https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20-%20Fakra%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D9%81%D8%A7%D9%83%D8%B1%D8%A9.mp3', mirrors:["https://ia801803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20-%20Fakra%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D9%81%D8%A7%D9%83%D8%B1%D8%A9.mp3", "https://ia601803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20-%20Fakra%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D9%81%D8%A7%D9%83%D8%B1%D8%A9.mp3"] },
-    { title:'إلا إنت', dur:583, url:'https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20-%20illa%20inta%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A5%D9%84%D8%A7%20%D8%A5%D9%86%D8%AA.mp3', mirrors:["https://ia801803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20-%20illa%20inta%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A5%D9%84%D8%A7%20%D8%A5%D9%86%D8%AA.mp3", "https://ia601803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20-%20illa%20inta%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A5%D9%84%D8%A7%20%D8%A5%D9%86%D8%AA.mp3"] },
-    { title:'آه لو تعرف', dur:513, url:'https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20-%20%D8%B1%D8%A7%D8%A6%D8%B9%D8%A9%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D9%87%20-%20%D8%A2%D9%87%20%D9%84%D9%88%20%D8%AA%D8%B9%D8%B1%D9%81.mp3', mirrors:["https://ia801803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20-%20%D8%B1%D8%A7%D8%A6%D8%B9%D8%A9%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D9%87%20-%20%D8%A2%D9%87%20%D9%84%D9%88%20%D8%AA%D8%B9%D8%B1%D9%81.mp3", "https://ia601803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20-%20%D8%B1%D8%A7%D8%A6%D8%B9%D8%A9%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D9%87%20-%20%D8%A2%D9%87%20%D9%84%D9%88%20%D8%AA%D8%B9%D8%B1%D9%81.mp3"] },
-    { title:'قريبة منسية', dur:440, url:'https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D9%82%D8%B1%D9%8A%D8%A8%D8%A9%20%D9%85%D9%86%D8%B3%D9%8A%D8%A9%20%281%29.mp3', mirrors:["https://ia801803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D9%82%D8%B1%D9%8A%D8%A8%D8%A9%20%D9%85%D9%86%D8%B3%D9%8A%D8%A9%20%281%29.mp3", "https://ia601803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D9%82%D8%B1%D9%8A%D8%A8%D8%A9%20%D9%85%D9%86%D8%B3%D9%8A%D8%A9%20%281%29.mp3"] },
-    { title:'أنا بعشق البحر', dur:338, url:'https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A7%D9%86%D8%A7%20%D8%A8%D8%B9%D8%B4%D9%82%20%D8%A7%D9%84%D8%A8%D8%AD%D8%B1.mp3', mirrors:["https://ia801803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A7%D9%86%D8%A7%20%D8%A8%D8%B9%D8%B4%D9%82%20%D8%A7%D9%84%D8%A8%D8%AD%D8%B1.mp3", "https://ia601803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A7%D9%86%D8%A7%20%D8%A8%D8%B9%D8%B4%D9%82%20%D8%A7%D9%84%D8%A8%D8%AD%D8%B1.mp3"] },
-    { title:'الطير المسافر', dur:587, url:'https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20songs%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A7%D9%84%D8%B7%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1.mp3', mirrors:["https://ia801803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20songs%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A7%D9%84%D8%B7%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1.mp3", "https://ia601803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20songs%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A7%D9%84%D8%B7%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1.mp3"] },
-    { title:'القريب منك بعيد', dur:701, url:'https://archive.org/download/najat-al-saghira/%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%B1%D9%8A%D8%A8%20%D9%85%D9%86%D9%83%20%D8%A8%D8%B9%D9%8A%D8%AF%20Najat%20Al%20Saghira.mp3', mirrors:["https://ia801803.us.archive.org/18/items/najat-al-saghira/%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%B1%D9%8A%D8%A8%20%D9%85%D9%86%D9%83%20%D8%A8%D8%B9%D9%8A%D8%AF%20Najat%20Al%20Saghira.mp3", "https://ia601803.us.archive.org/18/items/najat-al-saghira/%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%B1%D9%8A%D8%A8%20%D9%85%D9%86%D9%83%20%D8%A8%D8%B9%D9%8A%D8%AF%20Najat%20Al%20Saghira.mp3"] }
-  ]},
-  { name:'فريد الأطرش', freq:95.5, tracks:[
-    { title:'الليلة النور هل علينا', dur:483, url:'https://archive.org/download/EllilaEnnourhall-TessgiletteZemene/%D8%A7%D9%84%D9%8A%D9%84%D9%87%20%D8%A7%D9%84%D9%86%D9%88%D8%B1%20%D9%87%D9%84%20%D8%B9%D9%84%D9%8A%D9%86%D8%A7.mp3', mirrors:["https://dn801205.us.archive.org/0/items/EllilaEnnourhall-TessgiletteZemene/%D8%A7%D9%84%D9%8A%D9%84%D9%87%20%D8%A7%D9%84%D9%86%D9%88%D8%B1%20%D9%87%D9%84%20%D8%B9%D9%84%D9%8A%D9%86%D8%A7.mp3"] },
-    { title:'أشتقت لك (حفلة ١٩٦٤)', dur:651, url:'https://archive.org/download/Echta9tellek-tessgiletteZemene/%D8%A3%D8%B4%D8%AA%D9%82%D8%AA%20%D9%84%D9%83%20..%20%D8%AD%D9%81%D9%84%D8%A9%20%D9%8A%D9%88%D9%85%2014%20%D9%81%D8%A8%D8%B1%D8%A7%D9%8A%D8%B1%201964.mp3', mirrors:["https://dn601300.us.archive.org/0/items/Echta9tellek-tessgiletteZemene/%D8%A3%D8%B4%D8%AA%D9%82%D8%AA%20%D9%84%D9%83%20..%20%D8%AD%D9%81%D9%84%D8%A9%20%D9%8A%D9%88%D9%85%2014%20%D9%81%D8%A8%D8%B1%D8%A7%D9%8A%D8%B1%201964.mp3"] },
-    { title:'ارحمني وطمني', dur:391, url:'https://archive.org/download/farid_alatrach_erhamni_w_tammenni_vinyl_lp_studio/%D8%A7%D8%B1%D8%AD%D9%85%D9%86%D9%89%20%D9%88%D8%B7%D9%85%D9%86%D9%89%20%D8%A3%D8%B3%D8%B7%D9%88%D8%A7%D9%86%D8%A9%20%D8%A3%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88.mp3', mirrors:["https://ia801403.us.archive.org/33/items/farid_alatrach_erhamni_w_tammenni_vinyl_lp_studio/%D8%A7%D8%B1%D8%AD%D9%85%D9%86%D9%89%20%D9%88%D8%B7%D9%85%D9%86%D9%89%20%D8%A3%D8%B3%D8%B7%D9%88%D8%A7%D9%86%D8%A9%20%D8%A3%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88.mp3", "https://ia601403.us.archive.org/33/items/farid_alatrach_erhamni_w_tammenni_vinyl_lp_studio/%D8%A7%D8%B1%D8%AD%D9%85%D9%86%D9%89%20%D9%88%D8%B7%D9%85%D9%86%D9%89%20%D8%A3%D8%B3%D8%B7%D9%88%D8%A7%D9%86%D8%A9%20%D8%A3%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88.mp3"] },
-    { title:'كفاية يا عين', dur:556, url:'https://archive.org/download/farid_alatrach_kefaya_ya_ein_vinyl_lp_studio/%D8%A3%D8%B3%D8%B7%D9%88%D8%A7%D9%86%D8%A9%20%D9%83%D9%81%D8%A7%D9%8A%D8%A9%20%D9%8A%D8%A7%D8%B9%D9%8A%D9%86%20%D8%A3%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88.mp3', mirrors:["https://ia801507.us.archive.org/13/items/farid_alatrach_kefaya_ya_ein_vinyl_lp_studio/%D8%A3%D8%B3%D8%B7%D9%88%D8%A7%D9%86%D8%A9%20%D9%83%D9%81%D8%A7%D9%8A%D8%A9%20%D9%8A%D8%A7%D8%B9%D9%8A%D9%86%20%D8%A3%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88.mp3", "https://ia601507.us.archive.org/13/items/farid_alatrach_kefaya_ya_ein_vinyl_lp_studio/%D8%A3%D8%B3%D8%B7%D9%88%D8%A7%D9%86%D8%A9%20%D9%83%D9%81%D8%A7%D9%8A%D8%A9%20%D9%8A%D8%A7%D8%B9%D9%8A%D9%86%20%D8%A3%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88.mp3"] },
-    { title:'الربيع (تسجيل إذاعي مطوّل)', dur:1474, url:'https://archive.org/download/aderabe3-tessgilette-zemene/%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20%D9%80%20%D8%A7%D9%84%D8%B1%D8%A8%D9%8A%D8%B9%20%28%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D8%A5%D8%B0%D8%A7%D8%B9%D9%8A%20%D9%85%D8%B7%D9%88%D9%84%29.mp3', mirrors:["https://dn801301.us.archive.org/0/items/aderabe3-tessgilette-zemene/%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20%D9%80%20%D8%A7%D9%84%D8%B1%D8%A8%D9%8A%D8%B9%20%28%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D8%A5%D8%B0%D8%A7%D8%B9%D9%8A%20%D9%85%D8%B7%D9%88%D9%84%29.mp3"] },
-    { title:'من يوم جفاكي', dur:390, url:'https://archive.org/download/farid_alatrach_min_youm_jafaki_vinyl_lp/%D9%85%D9%86%20%D9%8A%D9%88%D9%85%20%D8%AC%D9%81%D8%A7%D9%83%D9%89.mp3', mirrors:["https://ia801502.us.archive.org/28/items/farid_alatrach_min_youm_jafaki_vinyl_lp/%D9%85%D9%86%20%D9%8A%D9%88%D9%85%20%D8%AC%D9%81%D8%A7%D9%83%D9%89.mp3", "https://ia601502.us.archive.org/28/items/farid_alatrach_min_youm_jafaki_vinyl_lp/%D9%85%D9%86%20%D9%8A%D9%88%D9%85%20%D8%AC%D9%81%D8%A7%D9%83%D9%89.mp3"] },
-    { title:'أوبريت الشرق والغرب', dur:876, url:'https://archive.org/download/chark-gharb-tessgilette-zemene_202307/%D8%A7%D9%88%D8%A8%D8%B1%D9%8A%D8%AA%20-%20%D8%A7%D9%84%D8%B4%D8%B1%D9%82%20%D9%88%D8%A7%D9%84%D8%BA%D8%B1%D8%A8%20-%20%D9%83%D9%84%D9%85%D8%A7%D8%AA%20%D8%B5%D8%A7%D9%84%D8%AD%20%D8%AC%D9%88%D8%AF%D8%AA%20-%20%20%D9%81%D8%B1%D9%8A%D8%AF%D8%A7%D9%84%D8%A7%D8%B7%D8%B1%D8%B4%20%40%20%D8%B4%D8%A7%D9%81%D9%8A%D8%A9%20%D8%A7%D8%AD%D9%85%D8%AF%20%201949.mp3', mirrors:["https://dn801307.us.archive.org/0/items/chark-gharb-tessgilette-zemene_202307/%D8%A7%D9%88%D8%A8%D8%B1%D9%8A%D8%AA%20-%20%D8%A7%D9%84%D8%B4%D8%B1%D9%82%20%D9%88%D8%A7%D9%84%D8%BA%D8%B1%D8%A8%20-%20%D9%83%D9%84%D9%85%D8%A7%D8%AA%20%D8%B5%D8%A7%D9%84%D8%AD%20%D8%AC%D9%88%D8%AF%D8%AA%20-%20%20%D9%81%D8%B1%D9%8A%D8%AF%D8%A7%D9%84%D8%A7%D8%B7%D8%B1%D8%B4%20%40%20%D8%B4%D8%A7%D9%81%D9%8A%D8%A9%20%D8%A7%D8%AD%D9%85%D8%AF%20%201949.mp3"] }
-  ]},
-  { name:'عبد الحليم حافظ', freq:99.5, tracks:[
-    { title:'أول مرة', dur:196, url:'https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A2%20Awel%20Marra%20%D8%A3%D9%88%D9%84%20%D9%85%D8%B1%D8%A9%20.mp3', mirrors:["https://ia601509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A2%20Awel%20Marra%20%D8%A3%D9%88%D9%84%20%D9%85%D8%B1%D8%A9%20.mp3", "https://ia801509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A2%20Awel%20Marra%20%D8%A3%D9%88%D9%84%20%D9%85%D8%B1%D8%A9%20.mp3"] },
-    { title:'وحياة قلبي', dur:270, url:'https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A3%20%20Wehyat%20qalby%20%D9%88%D8%AD%D9%8A%D8%A7%D8%A9%20%D9%82%D9%84%D8%A8%D9%8A.mp3', mirrors:["https://ia601509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A3%20%20Wehyat%20qalby%20%D9%88%D8%AD%D9%8A%D8%A7%D8%A9%20%D9%82%D9%84%D8%A8%D9%8A.mp3", "https://ia801509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A3%20%20Wehyat%20qalby%20%D9%88%D8%AD%D9%8A%D8%A7%D8%A9%20%D9%82%D9%84%D8%A8%D9%8A.mp3"] },
-    { title:'أسمر يا أسمراني', dur:268, url:'https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A4%20Asmar%20Ya%20Asmarani%20%20%D8%A3%D8%B3%D9%85%D8%B1%20%D9%8A%D8%A7%20%D8%A7%D8%B3%D9%85%D8%B1%D8%A7%D9%86%D9%8A%20.mp3', mirrors:["https://ia601509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A4%20Asmar%20Ya%20Asmarani%20%20%D8%A3%D8%B3%D9%85%D8%B1%20%D9%8A%D8%A7%20%D8%A7%D8%B3%D9%85%D8%B1%D8%A7%D9%86%D9%8A%20.mp3", "https://ia801509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A4%20Asmar%20Ya%20Asmarani%20%20%D8%A3%D8%B3%D9%85%D8%B1%20%D9%8A%D8%A7%20%D8%A7%D8%B3%D9%85%D8%B1%D8%A7%D9%86%D9%8A%20.mp3"] },
-    { title:'توبة', dur:315, url:'https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/B1%20Toba%20%D8%AA%D9%88%D8%A8%D8%A9.mp3', mirrors:["https://ia601509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/B1%20Toba%20%D8%AA%D9%88%D8%A8%D8%A9.mp3", "https://ia801509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/B1%20Toba%20%D8%AA%D9%88%D8%A8%D8%A9.mp3"] },
-    { title:'ضي القناديل', dur:445, url:'https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A1%20Day%20El%20Kanadil%20%20%D8%B6%D9%8A%20%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%AF%D9%8A%D9%84.mp3', mirrors:["https://ia601509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A1%20Day%20El%20Kanadil%20%20%D8%B6%D9%8A%20%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%AF%D9%8A%D9%84.mp3", "https://ia801509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A1%20Day%20El%20Kanadil%20%20%D8%B6%D9%8A%20%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%AF%D9%8A%D9%84.mp3"] },
-    { title:'يا قلبي يا خالي', dur:209, url:'https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/B2%20Ya%20qalby%20Ya%20Khaly%20%D9%8A%D8%A7%20%D9%82%D9%84%D8%A8%D9%8A%20%D9%8A%D8%A7%20%D8%AE%D8%A7%D9%84%D9%8A%20.mp3', mirrors:["https://ia601509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/B2%20Ya%20qalby%20Ya%20Khaly%20%D9%8A%D8%A7%20%D9%82%D9%84%D8%A8%D9%8A%20%D9%8A%D8%A7%20%D8%AE%D8%A7%D9%84%D9%8A%20.mp3", "https://ia801509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/B2%20Ya%20qalby%20Ya%20Khaly%20%D9%8A%D8%A7%20%D9%82%D9%84%D8%A8%D9%8A%20%D9%8A%D8%A7%20%D8%AE%D8%A7%D9%84%D9%8A%20.mp3"] }
-  ]},
-  { name:'أم كلثوم', freq:104.5, tracks:[
-    { title:'الأطلال', dur:2401, url:'https://archive.org/download/oumkalthoum/Al_Atlal.mp3', mirrors:["https://ia903105.us.archive.org/9/items/oumkalthoum/Al_Atlal.mp3", "https://ia803105.us.archive.org/9/items/oumkalthoum/Al_Atlal.mp3"] },
-    { title:'إنت عمري', dur:3565, url:'https://archive.org/download/oumkalthoum/Enta_Omry.mp3', mirrors:["https://ia903105.us.archive.org/9/items/oumkalthoum/Enta_Omry.mp3", "https://ia803105.us.archive.org/9/items/oumkalthoum/Enta_Omry.mp3"] },
-    { title:'ألف ليلة وليلة', dur:2521, url:'https://archive.org/download/oumkalthoum/Alf_Lela_Wlela.mp3', mirrors:["https://ia903105.us.archive.org/9/items/oumkalthoum/Alf_Lela_Wlela.mp3", "https://ia803105.us.archive.org/9/items/oumkalthoum/Alf_Lela_Wlela.mp3"] },
-    { title:'الأمل حياتي', dur:2310, url:'https://archive.org/download/oumkalthoum/Amal_Hayaty.mp3', mirrors:["https://ia903105.us.archive.org/9/items/oumkalthoum/Amal_Hayaty.mp3", "https://ia803105.us.archive.org/9/items/oumkalthoum/Amal_Hayaty.mp3"] },
-    { title:'أنا في انتظارك', dur:2136, url:'https://archive.org/download/oumkalthoum/Ana_Fee_Entezarak.mp3', mirrors:["https://ia903105.us.archive.org/9/items/oumkalthoum/Ana_Fee_Entezarak.mp3", "https://ia803105.us.archive.org/9/items/oumkalthoum/Ana_Fee_Entezarak.mp3"] },
-    { title:'أقولك إيه', dur:3527, url:'https://archive.org/download/oumkalthoum/Akollak_Eah.mp3', mirrors:["https://ia903105.us.archive.org/9/items/oumkalthoum/Akollak_Eah.mp3", "https://ia803105.us.archive.org/9/items/oumkalthoum/Akollak_Eah.mp3"] }
-  ]},
-];
-
-const reciter = { name:'الشيخ سيد النقشبندي', freq:97.5, tracks:[{"title": "تبتلت مشتاقًا", "url": "https://archive.org/download/ibtihalat-na9shbandi/%D8%AA%D8%A8%D8%AA%D9%84%D8%AA%20%D9%85%D8%B4%D8%AA%D8%A7%D9%82%D8%A7.ogg", "dur": 234, "mirrors": ["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D8%AA%D8%A8%D8%AA%D9%84%D8%AA%20%D9%85%D8%B4%D8%AA%D8%A7%D9%82%D8%A7.ogg", "https://archive.org/download/ibtihalat-na9shbandi/%D8%AA%D8%A8%D8%AA%D9%84%D8%AA%20%D9%85%D8%B4%D8%AA%D8%A7%D9%82%D8%A7.mp3", "https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D8%AA%D8%A8%D8%AA%D9%84%D8%AA%20%D9%85%D8%B4%D8%AA%D8%A7%D9%82%D8%A7.mp3", "https://ia600108.us.archive.org/17/items/ibtihalat-na9shbandi/%D8%AA%D8%A8%D8%AA%D9%84%D8%AA%20%D9%85%D8%B4%D8%AA%D8%A7%D9%82%D8%A7.mp3"]}, {"title": "جلّ شأن الإله", "url": "https://archive.org/download/ibtihalat-na9shbandi/%D8%AC%D9%84%20%D8%B4%D8%A3%D9%86%20%D8%A7%D9%84%D8%A7%D9%84%D9%87.ogg", "dur": 243, "mirrors": ["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D8%AC%D9%84%20%D8%B4%D8%A3%D9%86%20%D8%A7%D9%84%D8%A7%D9%84%D9%87.ogg", "https://archive.org/download/ibtihalat-na9shbandi/%D8%AC%D9%84%20%D8%B4%D8%A3%D9%86%20%D8%A7%D9%84%D8%A7%D9%84%D9%87.mp3", "https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D8%AC%D9%84%20%D8%B4%D8%A3%D9%86%20%D8%A7%D9%84%D8%A7%D9%84%D9%87.mp3", "https://ia600108.us.archive.org/17/items/ibtihalat-na9shbandi/%D8%AC%D9%84%20%D8%B4%D8%A3%D9%86%20%D8%A7%D9%84%D8%A7%D9%84%D9%87.mp3"]}, {"title": "هو ذو اللطائف لا يغيب", "url": "https://archive.org/download/ibtihalat-na9shbandi/%D9%87%D9%88%20%D8%B0%D9%88%20%D8%A7%D9%84%D9%84%D8%B7%D8%A7%D8%A6%D9%81%20%D9%84%D8%A7%20%D9%8A%D8%BA%D9%8A%D8%A8.ogg", "dur": 196, "mirrors": ["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D9%87%D9%88%20%D8%B0%D9%88%20%D8%A7%D9%84%D9%84%D8%B7%D8%A7%D8%A6%D9%81%20%D9%84%D8%A7%20%D9%8A%D8%BA%D9%8A%D8%A8.ogg", "https://archive.org/download/ibtihalat-na9shbandi/%D9%87%D9%88%20%D8%B0%D9%88%20%D8%A7%D9%84%D9%84%D8%B7%D8%A7%D8%A6%D9%81%20%D9%84%D8%A7%20%D9%8A%D8%BA%D9%8A%D8%A8.mp3", "https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D9%87%D9%88%20%D8%B0%D9%88%20%D8%A7%D9%84%D9%84%D8%B7%D8%A7%D8%A6%D9%81%20%D9%84%D8%A7%20%D9%8A%D8%BA%D9%8A%D8%A8.mp3", "https://ia600108.us.archive.org/17/items/ibtihalat-na9shbandi/%D9%87%D9%88%20%D8%B0%D9%88%20%D8%A7%D9%84%D9%84%D8%B7%D8%A7%D8%A6%D9%81%20%D9%84%D8%A7%20%D9%8A%D8%BA%D9%8A%D8%A8.mp3"]}, {"title": "يا نور كل شيء", "url": "https://archive.org/download/ibtihalat-na9shbandi/%D9%8A%D8%A7%20%D9%86%D9%88%D8%B1%20%D9%83%D9%84%20%D8%B4%D9%8A%D8%A1.ogg", "dur": 243, "mirrors": ["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D9%8A%D8%A7%20%D9%86%D9%88%D8%B1%20%D9%83%D9%84%20%D8%B4%D9%8A%D8%A1.ogg", "https://archive.org/download/ibtihalat-na9shbandi/%D9%8A%D8%A7%20%D9%86%D9%88%D8%B1%20%D9%83%D9%84%20%D8%B4%D9%8A%D8%A1.mp3", "https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D9%8A%D8%A7%20%D9%86%D9%88%D8%B1%20%D9%83%D9%84%20%D8%B4%D9%8A%D8%A1.mp3", "https://ia600108.us.archive.org/17/items/ibtihalat-na9shbandi/%D9%8A%D8%A7%20%D9%86%D9%88%D8%B1%20%D9%83%D9%84%20%D8%B4%D9%8A%D8%A1.mp3"]}] };
-STATIONS.splice(3, 0, reciter);
-STATIONS.push(...[{"name": "عمرو دياب", "freq": 0, "tracks": [{"title": "تملي معاك", "url": "https://archive.org/download/Album_AmrDiab_Tamally_Maak_Original_Quality/TamallyMaak.ogg", "dur": 269, "mirrors": ["https://ia903209.us.archive.org/4/items/Album_AmrDiab_Tamally_Maak_Original_Quality/TamallyMaak.ogg", "https://archive.org/download/Album_AmrDiab_Tamally_Maak_Original_Quality/TamallyMaak.mp3"]}, {"title": "العالم الله", "url": "https://archive.org/download/Album_AmrDiab_Tamally_Maak_Original_Quality/Al%20Alem%20Alla.ogg", "dur": 244, "mirrors": ["https://ia903209.us.archive.org/4/items/Album_AmrDiab_Tamally_Maak_Original_Quality/Al%20Alem%20Alla.ogg", "https://archive.org/download/Album_AmrDiab_Tamally_Maak_Original_Quality/Al%20Alem%20Alla.mp3"]}, {"title": "سنين", "url": "https://archive.org/download/Album_AmrDiab_Tamally_Maak_Original_Quality/Senean.ogg", "dur": 269, "mirrors": ["https://ia903209.us.archive.org/4/items/Album_AmrDiab_Tamally_Maak_Original_Quality/Senean.ogg", "https://archive.org/download/Album_AmrDiab_Tamally_Maak_Original_Quality/Senean.mp3"]}]}, {"name": "إيهاب توفيق", "freq": 0, "tracks": [{"title": "سحراني", "url": "https://archive.org/download/Album_EhabTawfik_S7rany_Original_Quality/09.S7rany.ogg", "dur": 257, "mirrors": ["https://ia601501.us.archive.org/13/items/Album_EhabTawfik_S7rany_Original_Quality/09.S7rany.ogg", "https://archive.org/download/Album_EhabTawfik_S7rany_Original_Quality/09.S7rany.mp3"]}, {"title": "كلموه", "url": "https://archive.org/download/Album_EhabTawfik_S7rany_Original_Quality/08.Klmoh.ogg", "dur": 228, "mirrors": ["https://ia601501.us.archive.org/13/items/Album_EhabTawfik_S7rany_Original_Quality/08.Klmoh.ogg", "https://archive.org/download/Album_EhabTawfik_S7rany_Original_Quality/08.Klmoh.mp3"]}, {"title": "قمر الليالي", "url": "https://archive.org/download/Album_EhabTawfik_S7rany_Original_Quality/01.2mr.Ellyaly.ogg", "dur": 353, "mirrors": ["https://ia601501.us.archive.org/13/items/Album_EhabTawfik_S7rany_Original_Quality/01.2mr.Ellyaly.ogg", "https://archive.org/download/Album_EhabTawfik_S7rany_Original_Quality/01.2mr.Ellyaly.mp3"]}]}, {"name": "أنغام", "freq": 0, "tracks": [{"title": "أجمل مكان", "url": "https://archive.org/download/angham_520/angam-ajmal-mkan.ogg", "dur": 243, "mirrors": ["https://ia902808.us.archive.org/33/items/angham_520/angam-ajmal-mkan.ogg", "https://archive.org/download/angham_520/angam-ajmal-mkan.mp3"]}, {"title": "قلبي معي", "url": "https://archive.org/download/AnghamQalby.Ma3y/Angham_Qalby.Ma3y.ogg", "dur": 257, "mirrors": ["https://ia801501.us.archive.org/30/items/AnghamQalby.Ma3y/Angham_Qalby.Ma3y.ogg", "https://archive.org/download/AnghamQalby.Ma3y/Angham_Qalby.Ma3y.mp3"]}, {"title": "قلبك", "url": "https://archive.org/download/angham_313/mawaly_angham_albak.ogg", "dur": 456, "mirrors": ["https://ia600805.us.archive.org/2/items/angham_313/mawaly_angham_albak.ogg", "https://archive.org/download/angham_313/mawaly_angham_albak.mp3"]}]}, {"name": "شيرين عبد الوهاب", "freq": 0, "tracks": [{"title": "مشاعر", "url": "https://archive.org/download/SherineMasha3er/Sherine%20-%20Masha3er%20%20%D8%B4%D9%8A%D8%B1%D9%8A%D9%86%20-%20%D9%85%D8%B4%D8%A7%D8%B9%D8%B1.ogg", "dur": 292, "mirrors": ["https://ia601506.us.archive.org/32/items/SherineMasha3er/Sherine%20-%20Masha3er%20%20%D8%B4%D9%8A%D8%B1%D9%8A%D9%86%20-%20%D9%85%D8%B4%D8%A7%D8%B9%D8%B1.ogg", "https://archive.org/download/SherineMasha3er/Sherine%20-%20Masha3er%20%20%D8%B4%D9%8A%D8%B1%D9%8A%D9%86%20-%20%D9%85%D8%B4%D8%A7%D8%B9%D8%B1.mp3"]}, {"title": "يا بتفكر يا بتحس", "url": "https://archive.org/download/Sherine.Yabtfakr.Ya.bt7es.mazika2day.dahek.net/Sherine.Yabtfakr.Ya.bt7es.mazika2day.dahek.net.ogg", "dur": 191, "mirrors": ["https://dn801701.us.archive.org/0/items/Sherine.Yabtfakr.Ya.bt7es.mazika2day.dahek.net/Sherine.Yabtfakr.Ya.bt7es.mazika2day.dahek.net.ogg", "https://archive.org/download/Sherine.Yabtfakr.Ya.bt7es.mazika2day.dahek.net/Sherine.Yabtfakr.Ya.bt7es.mazika2day.dahek.net.mp3"]}, {"title": "هتروح", "url": "https://archive.org/download/Sherine_201302/04.Hatrooh.ogg", "dur": 300, "mirrors": ["https://ia601503.us.archive.org/8/items/Sherine_201302/04.Hatrooh.ogg", "https://archive.org/download/Sherine_201302/04.Hatrooh.mp3"]}]}]);
-const basit = { name:'عبد الباسط عبد الصمد', kind:'تلاوة', tracks:[
-  { title:'سورة يس', subject:'سورة يس', dur:871, url:'https://archive.org/download/TvQuran.com__basit/036.ogg', mirrors:['https://ia802807.us.archive.org/2/items/TvQuran.com__basit/036.ogg','https://ia902807.us.archive.org/2/items/TvQuran.com__basit/036.ogg','https://archive.org/download/TvQuran.com__basit/036.mp3'] },
-  { title:'سورة الرحمن', subject:'سورة الرحمن', dur:618, url:'https://archive.org/download/TvQuran.com__basit/055.ogg', mirrors:['https://ia802807.us.archive.org/2/items/TvQuran.com__basit/055.ogg','https://ia902807.us.archive.org/2/items/TvQuran.com__basit/055.ogg','https://archive.org/download/TvQuran.com__basit/055.mp3'] },
-  { title:'سورة النبأ', subject:'سورة النبأ', dur:280, url:'https://archive.org/download/TvQuran.com__basit/078.ogg', mirrors:['https://ia802807.us.archive.org/2/items/TvQuran.com__basit/078.ogg','https://ia902807.us.archive.org/2/items/TvQuran.com__basit/078.ogg','https://archive.org/download/TvQuran.com__basit/078.mp3'] }]};
-const refaat = { name:'الشيخ محمد رفعت', kind:'تلاوة', tracks:[
-  { title:'المصحف المرتل — الجزء الأول', subject:'الجزء الأول من المصحف المرتل', dur:1758, url:'https://archive.org/download/Muhammad_Refat/01a_M.Refat.ogg', mirrors:['https://ia601405.us.archive.org/7/items/Muhammad_Refat/01a_M.Refat.ogg','https://ia801405.us.archive.org/7/items/Muhammad_Refat/01a_M.Refat.ogg','https://archive.org/download/Muhammad_Refat/01a_M.Refat.mp3'] },
-  { title:'المصحف المرتل — الجزء الثاني', subject:'الجزء الثاني من المصحف المرتل', dur:2663, url:'https://archive.org/download/Muhammad_Refat/02a_M.Refat.ogg', mirrors:['https://ia601405.us.archive.org/7/items/Muhammad_Refat/02a_M.Refat.ogg','https://ia801405.us.archive.org/7/items/Muhammad_Refat/02a_M.Refat.ogg','https://archive.org/download/Muhammad_Refat/02a_M.Refat.mp3'] }]};
-const shaarawy = { name:'الشيخ محمد متولي الشعراوي', kind:'تفسير', tracks:[
-  { title:'خواطر حول سورة الفاتحة', subject:'سورة الفاتحة', dur:5765, url:'https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/001_Al-Fatihah.ogg', mirrors:['https://ia802800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/001_Al-Fatihah.ogg','https://ia902800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/001_Al-Fatihah.ogg','https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/001_Al-Fatihah.mp3'] },
-  { title:'خواطر حول سورة يس', subject:'سورة يس', dur:28634, url:'https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/036_Ya-Sen.ogg', mirrors:['https://ia802800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/036_Ya-Sen.ogg','https://ia902800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/036_Ya-Sen.ogg','https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/036_Ya-Sen.mp3'] }]};
-const sudais = { name:'الشيخ عبد الرحمن السديس', kind:'تلاوة', tracks:[
-  { title:'سورة يس', subject:'سورة يس', dur:794, url:'https://archive.org/download/www.elahmad.com_15/036.ogg', mirrors:['https://ia601506.us.archive.org/1/items/www.elahmad.com_15/036.ogg','https://ia801506.us.archive.org/1/items/www.elahmad.com_15/036.ogg','https://archive.org/download/www.elahmad.com_15/036.mp3'] },
-  { title:'سورة الملك', subject:'سورة الملك', dur:319, url:'https://archive.org/download/www.elahmad.com_15/067.ogg', mirrors:['https://ia601506.us.archive.org/1/items/www.elahmad.com_15/067.ogg','https://ia801506.us.archive.org/1/items/www.elahmad.com_15/067.ogg','https://archive.org/download/www.elahmad.com_15/067.mp3'] },
-  { title:'دعاء', subject:'دعاء', dur:39, url:'https://archive.org/download/DoaaAl_sudais_6/Al_Sudais_6.ogg', mirrors:['https://ia800505.us.archive.org/11/items/DoaaAl_sudais_6/Al_Sudais_6.ogg','https://ia600505.us.archive.org/11/items/DoaaAl_sudais_6/Al_Sudais_6.ogg','https://archive.org/download/DoaaAl_sudais_6/Al_Sudais_6.mp3'] }]};
-const shuraim = { name:'الشيخ سعود الشريم', kind:'تلاوة', tracks:[
-  { title:'سورة يس', subject:'سورة يس', dur:617, url:'https://archive.org/download/TvQuran.com__Al-Shuraim/036.ogg', mirrors:['https://ia801605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/036.ogg','https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/036.ogg','https://archive.org/download/TvQuran.com__Al-Shuraim/036.mp3'] },
-  { title:'سورة الملك', subject:'سورة الملك', dur:273, url:'https://archive.org/download/TvQuran.com__Al-Shuraim/067.ogg', mirrors:['https://ia801605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/067.ogg','https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/067.ogg','https://archive.org/download/TvQuran.com__Al-Shuraim/067.mp3'] }]};
 const mix = { name:'مزيج المحطات', tracks:[] };
-const arabicOld=[STATIONS[0],STATIONS[1],STATIONS[2],STATIONS[4],STATIONS[5]];
-const arabicNew=[STATIONS[6],STATIONS[7],STATIONS[8],STATIONS[9]];
-STATIONS.length=0;
-STATIONS.push(...arabicOld, basit, refaat, reciter, shaarawy, sudais, shuraim, ...arabicNew, mix);
-const stationFrequencies=[88.5,89.8,91.1,92.4,93.6,94.9,96.2,97.5,98.7,99.8,101.0,102.1,103.3,104.4,105.6,106.7];
-STATIONS.forEach((s,i)=>{s.freq=stationFrequencies[i];});
-const CAT_ORDER=['الكل','عربي قديم','عربي جديد','ديني','أجنبي'];
-const CAT_SHORT_OF={'الكل':'الكل','عربي قديم':'قديم','عربي جديد':'جديد','ديني':'ديني','أجنبي':'أجنبي'};
-let CATS=[], CAT_SHORT=[];
-let catIdx=0;
-const OLD_ARABIC=new Set(['محمد عبد الوهاب','نجاة الصغيرة','فريد الأطرش','عبد الحليم حافظ','أم كلثوم']);
-const RELIGIOUS=new Set(['الشيخ سيد النقشبندي','عبد الباسط عبد الصمد','الشيخ محمد رفعت','الشيخ محمد متولي الشعراوي','الشيخ عبد الرحمن السديس','الشيخ سعود الشريم']);
-STATIONS.forEach(s=>{ s.cat = RELIGIOUS.has(s.name) ? 'ديني' : OLD_ARABIC.has(s.name) ? 'عربي قديم' : 'عربي جديد'; });
-CATS=CAT_ORDER.filter(c=>c==='الكل'||STATIONS.some(s=>s!==mix&&s.cat===c));
-CAT_SHORT=CATS.map(c=>CAT_SHORT_OF[c]);
-let subIdx=0;
+/* Every recording here carries a stated licence or a documented public-domain mark on its source item. */
+const STATIONS = [
+  { name:"عبد الباسط عبد الصمد", short:"باسط", cat:"ديني", freq:88.5, kind:"تلاوة", tracks:[
+    { title:"سورة يس", dur:1100, lic:"CC BY-NC-ND 4.0", url:"https://archive.org/download/al-mushaf-al-murttal-biriwayt-warsh-an-nafi-by-sheikh-abdul-basit-abdul-samad-original-copy/036.mp3" },
+    { title:"سورة الرحمن", dur:701, lic:"CC BY-NC-ND 4.0", url:"https://archive.org/download/al-mushaf-al-murttal-biriwayt-warsh-an-nafi-by-sheikh-abdul-basit-abdul-samad-original-copy/055.mp3" }
+  ]},
+  { name:"الشيخ عبد الرحمن السديس", short:"السديس", cat:"ديني", freq:89.8, kind:"تلاوة", tracks:[
+    { title:"سورة يس", dur:795, lic:"Public Domain Mark 1.0", url:"https://archive.org/download/SODAISS_201303/036.mp3" },
+    { title:"سورة الرحمن", dur:513, lic:"Public Domain Mark 1.0", url:"https://archive.org/download/SODAISS_201303/055.mp3" },
+    { title:"سورة الملك", dur:320, lic:"Public Domain Mark 1.0", url:"https://archive.org/download/SODAISS_201303/067.mp3" }
+  ]},
+  { name:"إسماعيل النوري", short:"النوري", cat:"ديني", freq:91.1, kind:"تلاوة", tracks:[
+    { title:"الجزء الثامن والعشرون", dur:3155, lic:"Public Domain Mark 1.0", url:"https://archive.org/download/surah-al-baqarah-ismail-annuri/Juz%2028_Ismail%20Annuri.mp3" },
+    { title:"الجزء التاسع والعشرون", dur:3414, lic:"Public Domain Mark 1.0", url:"https://archive.org/download/surah-al-baqarah-ismail-annuri/Juz%2029_Ismail%20Annuri.mp3" },
+    { title:"جزء عمّ", dur:3344, lic:"Public Domain Mark 1.0", url:"https://archive.org/download/surah-al-baqarah-ismail-annuri/Juz%20Amma%20%28version%201%29_Ismail%20Annuri.mp3" }
+  ]},
+  { name:"ياسر الدوسري", short:"الدوسري", cat:"ديني", freq:92.4, kind:"تلاوة", tracks:[
+    { title:"سورة يس", dur:916, lic:"CC BY-ND 4.0", url:"https://archive.org/download/holyquranyasiraldosary/036.MP3" },
+    { title:"سورة الرحمن", dur:530, lic:"CC BY-ND 4.0", url:"https://archive.org/download/holyquranyasiraldosary/055.MP3" },
+    { title:"سورة الملك", dur:383, lic:"CC BY-ND 4.0", url:"https://archive.org/download/holyquranyasiraldosary/067.MP3" }
+  ]},
+  { name:"محمد عبد الوهاب", short:"عبد الوهاب", cat:"عربي", freq:93.6, tracks:[
+    { title:"يا دي النعيم", dur:375, lic:"CC0 1.0", url:"https://archive.org/download/yedinna3im-tessgilette-zemene/%D9%8A%D8%A7%20%D8%AF%D9%8A%20%D8%A7%D9%84%D9%86%D8%B9%D9%8A%D9%85.MP3" },
+    { title:"تراعيني قيراط", dur:300, lic:"CC0 1.0", url:"https://archive.org/download/tera3ini-9irat-tessgilette-zemene/%D8%AA%D8%B1%D8%A7%D8%B9%D9%8A%D9%86%D9%8A%20%D9%82%D9%8A%D8%B1%D8%A7%D8%B7.mp3" },
+    { title:"طول عمري عايش لوحدي", dur:330, lic:"CC0 1.0", url:"https://archive.org/download/tool3omri-tessgilette-zemene/%D8%B7%D9%88%D9%84%20%D8%B9%D9%85%D8%B1%D9%8A%20%D8%B9%D8%A7%D9%8A%D8%B4%20%D9%84%D9%88%D8%AD%D8%AF%D9%8A.mp3" },
+    { title:"كل اللي حب اتنصف", dur:290, lic:"CC0 1.0", url:"https://archive.org/download/kolelli7ib-tessgilette-zemene/%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8%20%D9%80%20%D9%83%D9%84%20%D8%A7%D9%84%D9%84%D9%8A%20%D8%AD%D8%A8%20%D8%A7%D8%AA%D9%86%D8%B5%D9%81.mp3" },
+    { title:"بلبل حيران", dur:320, lic:"CC0 1.0", url:"https://archive.org/download/bobol7ayrane-tessgilette-zemene/%D8%A8%D9%84%D8%A8%D9%84%20%D8%AD%D9%8A%D8%B1%D8%A7%D9%86.mp3" },
+    { title:"أشكي لمين الهوى", dur:310, lic:"CC0 1.0", url:"https://archive.org/download/achki-limine-tessgilette-zemene/%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8%20%D9%80%20%D8%A3%D8%B4%D9%83%D9%8A%20%D9%84%D9%85%D9%8A%D9%86%20%D8%A7%D9%84%D9%87%D9%88%D9%89.mp3" }
+  ]},
+  { name:"فريد الأطرش", short:"فريد", cat:"عربي", freq:94.9, tracks:[
+    { title:"الليلة النور هل علينا", dur:400, lic:"CC0 1.0", url:"https://archive.org/download/EllilaEnnourhall-TessgiletteZemene/%D8%A7%D9%84%D9%8A%D9%84%D9%87%20%D8%A7%D9%84%D9%86%D9%88%D8%B1%20%D9%87%D9%84%20%D8%B9%D9%84%D9%8A%D9%86%D8%A7.mp3" },
+    { title:"أشتقت لك (حفلة ١٩٦٤)", dur:360, lic:"CC0 1.0", url:"https://archive.org/download/Echta9tellek-tessgiletteZemene/%D8%A3%D8%B4%D8%AA%D9%82%D8%AA%20%D9%84%D9%83%20..%20%D8%AD%D9%81%D9%84%D8%A9%20%D9%8A%D9%88%D9%85%2014%20%D9%81%D8%A8%D8%B1%D8%A7%D9%8A%D8%B1%201964.mp3" }
+  ]},
+  { name:"أم كلثوم", short:"أم كلثوم", cat:"عربي", freq:96.2, tracks:[
+    { title:"يا ليلة العيد", dur:397, lic:"CC0 1.0", url:"https://archive.org/download/yalilte3id-tessgilette-zemene/%D9%8A%D8%A7%20%D9%84%D9%8A%D9%84%D8%A9%20%D8%A7%D9%84%D8%B9%D9%8A%D8%AF-%D8%A2%D8%B3%D8%AA%D9%8A%D8%AF%D9%8A%D9%88-%D8%A3%D9%85%20%D9%83%D9%84%D8%AB%D9%88%D9%85.mp3" },
+    { title:"هجرتك", dur:2984, lic:"CC0 1.0", url:"https://archive.org/download/hagartak-rami/%D8%A3%D9%85%20%D9%83%D9%84%D8%AB%D9%88%D9%85%20%D9%87%D8%AC%D8%B1%D8%AA%D9%83%20%D9%8A%D9%85%D9%83%D9%86%20%D8%A3%D9%86%D8%B3%D9%89%20%D9%87%D9%88%D8%A7%D9%83%20%D9%81%D9%8A%20%D9%85%D9%86%D8%B2%D9%84%20%D8%A3%D8%AD%D9%85%D8%AF%20%D8%B1%D8%A7%D9%85%D9%8A%20%D9%A2%D9%A0%20%D9%81%D8%A8%D8%B1%D8%A7%D9%8A%D8%B1%20%D8%B9%D8%A7%D9%85%20%D9%A1%D9%A9%D9%A5%26.mp3" },
+    { title:"سهران لوجدي", dur:4570, lic:"CC0 1.0", url:"https://archive.org/download/sahran1957-tessgilette-zemene/%D8%A3%D9%85%20%D9%83%D9%84%D8%AB%D9%88%D9%85%20-%20%D8%B3%D9%87%D8%B1%D8%A7%D9%86%20%D9%84%D9%88%D8%AC%D8%AF%D9%8A%207-3-1957-%20%D8%A7%D9%84%D8%A3%D8%B2%D8%A8%D9%83%D9%8A%D8%A9%20%D9%88%D8%B5%D9%84%D8%A9%20%D8%A3%D9%88%D9%84%D9%89%20-%20%D8%AA%D9%82%D8%AF%D9%8A%D9%85%20%D9%86%D8%A8%D9%8A%D9%84%20%D8%A8%D8%AF%D8%B1.mp3" }
+  ]},
+  { name:"عبد الحليم حافظ", short:"عبد الحليم", cat:"عربي", freq:97.5, tracks:[
+    { title:"أنا والا أنت", dur:339, lic:"CC0 1.0", url:"https://archive.org/download/halim-tessgilette-zemene_201508/%D8%A3%D9%86%D8%A7%20%D9%88%D8%A7%D9%84%D8%A7%20%D8%A3%D9%86%D8%AA%20.mp3" },
+    { title:"التوبة (حفلة)", dur:273, lic:"CC0 1.0", url:"https://archive.org/download/halim-tessgilette-zemene_201508/%D8%A7%D9%84%D8%AA%D9%88%D8%A8%D8%A9%20.....%D8%AD%D9%81%D9%84%D8%A9%20%D9%81%D9%89%20%D8%B1%D9%88%D9%8A%D8%A7%D9%84%20%D8%A7%D9%84%D8%A8%D8%B1%D8%AA%20%D9%87%D9%88%D9%84%20%D9%84%D9%86%D8%AF%D9%86.mp3" },
+    { title:"أحبك (حفلة)", dur:704, lic:"CC0 1.0", url:"https://archive.org/download/halim-tessgilette-zemene_201508/%D8%A3%D8%AD%D8%A8%D9%83%20%D9%80%20%D8%AD%D9%81%D9%84%D8%A9%20.mp3" },
+    { title:"يا مولعين بالسهر", dur:707, lic:"CC0 1.0", url:"https://archive.org/download/halim-tessgilette-zemene_202210/%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D8%AD%D9%84%D9%8A%D9%85%20%D8%AD%D8%A7%D9%81%D8%B8-%D9%8A%D8%A7%20%D9%85%D9%88%D9%84%D8%B9%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B3%D9%87%D8%B1%20%28Live%29.mp3" }
+  ]},
+  { name:"نجاة الصغيرة", short:"نجاة", cat:"عربي", freq:98.7, tracks:[
+    { title:"كل ده كان ليه", dur:513, lic:"CC0 1.0", url:"https://archive.org/download/kol-deh-kenlih-tessgilette-zemene/%D8%A7%D9%84%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%20%D9%88%20%D9%86%D8%AC%D8%A7%D8%A9%20-%20%D9%83%D9%84%20%D8%AF%D9%87%20%D9%83%D8%A7%D9%86%20%D9%84%D9%8A%D9%87.mp3" },
+    { title:"اسألك الرحيل", dur:2167, lic:"Public Domain Mark 1.0", url:"https://archive.org/download/ward2u_com_2017-1-8/%D8%A7%D8%B3%D8%A3%D9%84%D9%83%20%D8%A7%D9%84%D8%B1%D8%AD%D9%8A%D9%84.mp3" },
+    { title:"اطمن", dur:592, lic:"Public Domain Mark 1.0", url:"https://archive.org/download/ward2u_com_2017-1-8/%D8%A7%D8%B7%D9%85%D9%86.mp3" }
+  ]},
+  { name:"جاز", short:"جاز", cat:"أجنبي", freq:99.8, kind:"موسيقى", tracks:[
+    { title:"West End Blues", dur:203, lic:"Public Domain Mark 1.0", url:"https://archive.org/download/westend-blues-hot-five/Westend%20Blues%20%28Hot%20Five%29.mp3" },
+    { title:"Skip the Gutter", dur:191, lic:"Public Domain Mark 1.0", url:"https://archive.org/download/HotFiveSkipTheGutter/Hot%20Five%20Skip%20the%20gutter.mp3" }
+  ]},
+  { name:"أوبرا", short:"أوبرا", cat:"أجنبي", freq:101.0, kind:"موسيقى", tracks:[
+    { title:"Vesti la giubba", dur:148, lic:"Public Domain Mark 1.0", url:"https://archive.org/download/loc-jukebox-119158-vesti-la-giubba/jukebox-119158_vesti-la-giubba.mp3" },
+    { title:"Di quella pira", dur:95, lic:"Public Domain Mark 1.0", url:"https://archive.org/download/loc-jukebox-122539-di-quella-pira/jukebox-122539_di-quella-pira.mp3" },
+    { title:"Miserere", dur:216, lic:"Public Domain Mark 1.0", url:"https://archive.org/download/loc-jukebox-128266-miserere/jukebox-128266_miserere.mp3" }
+  ]},
+  { name:"بيانو", short:"بيانو", cat:"أجنبي", freq:102.1, kind:"موسيقى", tracks:[
+    { title:"Fantasie Impromptu Op. 66", dur:326, lic:"CC0 1.0", url:"https://archive.org/download/musopen-chopin/Fantasie%20Impromptu%20Op.%2066.mp3" },
+    { title:"Grande Valse Brillante Op. 18", dur:319, lic:"CC0 1.0", url:"https://archive.org/download/musopen-chopin/Grande%20Valse%20Brilliante%20Op.18%20In%20E%20flat%20major.mp3" },
+    { title:"Mazurka Op. 17 no. 4", dur:299, lic:"CC0 1.0", url:"https://archive.org/download/musopen-chopin/Mazurka%20Op.%2017%20no.%204%20in%20A%20minor.mp3" }
+  ]},
+  mix
+];
+const CAT_ORDER=['ديني','عربي','أجنبي'];
+const CAT_SHORT_OF={'ديني':'ديني','عربي':'عربي','أجنبي':'أجنبي'};
+let CATS=CAT_ORDER.filter(c=>STATIONS.some(s=>s!==mix && s.cat===c));
+let CAT_SHORT=CATS.map(c=>CAT_SHORT_OF[c]);
+let catIdx=0, subIdx=0;
 function subNames(ci){
   const base=CATS[ci];
   if(base==='الكل') return ['الكل'];
@@ -641,7 +676,7 @@ const el = (id) => document.getElementById(id);
 const dial = el('dial'), needle = el('needle'), scale = el('scale');
 const singerEl = el('singer'), songEl = el('song'), freqEl = el('freq'), stateEl = el('state');
 const stKnob = el('stKnob'), volKnob = el('volKnob');
-const powerKnob=el('powerKnob'), trackKnob=el('trackKnob'), lyricsKnob=el('lyricsKnob'), factsKnob=el('factsKnob');
+const powerKnob=el('powerKnob'), trackKnob=el('trackKnob');
 const audio = el('player');
 audio.crossOrigin='anonymous';
 const bar = el('bar');
@@ -668,7 +703,7 @@ function preloadNext(){
 }
 
 
-const SHORT = ['عبد الوهاب','نجاة','فريد','عبد الحليم','أم كلثوم','باسط','رفعت','النقشبندي','الشعراوي','السديس','الشريم','عمرو','إيهاب','أنغام','شيرين','مزيج'];
+const SHORT = STATIONS.map(s=>s.short||s.name);
 let scaleOrder=[], scaleTrackEl=null, scaleW=0, dialDrag=null;
 function freqX(f){ const p=(f-MIN_F)/(MAX_F-MIN_F); return scaleW*1.7 + (p-0.5)*scaleW*2.2; }
 /* --- the strip is a disc turning under the glass: project every mark on a
@@ -800,12 +835,15 @@ function showDetails(t){
   const st=STATIONS[station];
   const artist=t.artist || st.name;
   const spoken = st.kind==='تفسير';
+  const music = st.kind==='موسيقى';
   const material = !!st.kind;
-  el('lyricsHeading').textContent = spoken ? 'الموضوع: '+t.title : 'الكلمات: '+t.title;
+  el('lyricsHeading').textContent = spoken ? 'الموضوع: '+t.title : music ? 'المقطوعة: '+t.title : 'الكلمات: '+t.title;
   el('factsHeading').textContent = spoken ? 'معلومات المادة: '+t.title : 'معلومات التسجيل: '+t.title;
   el('lyricsText').textContent = spoken
     ? 'هذه مادة تفسير منطوقة لا أغنية، ولا نص مكتوب مرفق بها هنا.'
-    : material
+    : music
+      ? 'مقطوعة موسيقية بلا كلمات.'
+      : material
       ? 'تلاوة مسموعة؛ نص السورة ليس مرفقًا بهذه الصفحة.'
       : (f.excerpt || (f.lyric ? 'يتوفر نص العمل في المصدر؛ لم نتحقق من مطلع هذا التسجيل.' : 'لم نتحقق من الكلمات لهذا التسجيل.'));
   const lyric=el('lyricsLink');
@@ -814,10 +852,10 @@ function showDetails(t){
   else lyric.removeAttribute('href');
   el('factsList').replaceChildren();
   const rows = material
-    ? [['الأداء',artist],['نوع المادة',spoken?'تفسير منطوق (خواطر الشعراوي)':'تلاوة قرآنية'],['السورة / الموضوع',t.subject],['المدة',t.dur?Math.round(t.dur/60)+' دقيقة تقريبًا':''],['نسخة التسجيل',f.version]]
+    ? [['الأداء',artist],['نوع المادة',spoken?'تفسير منطوق (خواطر الشعراوي)':music?'موسيقى':'تلاوة قرآنية'],['السورة / الموضوع',t.subject],['المدة',t.dur?Math.round(t.dur/60)+' دقيقة تقريبًا':''],['نسخة التسجيل',f.version]]
     : [['الأداء',f.artist || artist], ['الشاعر / المؤلف',f.writer],['الملحن',f.composer],['سنة التسجيل',f.year],['نسخة التسجيل',f.version],['ظهور العمل',f.workYear]];
   for(const [label,value] of rows){
-    if((label==='ظهور العمل'||label==='المدة') && !value) continue;
+    if((label==='ظهور العمل'||label==='المدة'||label==='السورة / الموضوع') && !value) continue;
     const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value||'غير مؤكد';el('factsList').append(dt,dd);
   }
   const credit=el('factsCredits');credit.replaceChildren(document.createTextNode('المصادر: '));
@@ -827,6 +865,7 @@ function showDetails(t){
     if(credit.childNodes.length>1) credit.append(document.createTextNode(' · '));
     const a=document.createElement('a'); a.href=url;a.target='_blank';a.rel='noopener';a.textContent=name;credit.append(a);
   }
+  if(t.lic){ credit.append(document.createTextNode(' · الرخصة: '+t.lic)); }
   if(unlicensed.has(archiveID)){credit.append(document.createTextNode(' — نسخة صوتية رفعها مستخدم على أرشيف الإنترنت، دون ترخيص معلن؛ الرابط للأداء الأصلي ولم يُعد استضافته.'));
 }
 }
@@ -1199,6 +1238,8 @@ function showPower(on){
   if (out.textContent !== word) out.textContent = word;
   powerKnob.setAttribute('aria-checked', on ? 'true' : 'false');
   powerKnob.classList.toggle('on', !!on);
+  const screenEl = el('screen');
+  if (screenEl) screenEl.classList.toggle('lit', !!on);
 }
 function togglePower(on){
   if(!view().length){ if(on) emptyCategory(); else showPower(false); return; }
@@ -1222,9 +1263,6 @@ function twoPosition(node,isOn,apply){
   });
 }
 powerKnob.addEventListener('click',()=>{ togglePower(powerKnob.getAttribute('aria-checked')!=='true'); });
-for(const [n,id] of [[lyricsKnob,'lyricsPanel'],[factsKnob,'factsPanel']]){
-  twoPosition(n,()=>!el(id).hidden,v=>panelDial(n,id,v));panelDial(n,id,false);
-}
 let trackTurn=0;
 function neutralTrack(){smallValue(trackKnob,0,'وسط',0);}
 connectRotary(trackKnob,{
@@ -1273,13 +1311,12 @@ let resumeAfterEmpty=false;
 function emptyCategory(){
   resumeAfterEmpty = resumeAfterEmpty || started || pendingStart;
   stopPlayback();
-  needle.style.opacity='.12';
+  needle.style.removeProperty('opacity');
   el('mixTag').hidden=true;
   singerEl.textContent='لا توجد محطات';
   songEl.textContent='لا توجد محطات في تصنيف «'+CATS[catIdx]+'» بعد. حرّك شريط التصنيف إلى تصنيف آخر.';
   freqEl.textContent='—';
-  panelDial(lyricsKnob,'lyricsPanel',false);
-  panelDial(factsKnob,'factsPanel',false);
+  infoSliderCtl.set(0); el('infoPanel').hidden=true;
   stKnob.setAttribute('aria-valuenow','0');
   stKnob.setAttribute('aria-valuetext','لا محطات في هذا التصنيف');
   paintAngle(stKnob,0);
@@ -1292,11 +1329,10 @@ function rebuildPool(){
   const prevSong = STATIONS[station].tracks[track];
   shuffleCategorySongs();
   renderScale();
-  catSliderCtl.set(catIdx);
   subSliderCtl.set(subIdx);
   if(!view().length){ emptyCategory(); return; }
   const resume=resumeAfterEmpty; resumeAfterEmpty=false;
-  needle.style.opacity='1';
+  needle.style.removeProperty('opacity');
   const prevStation=station;
   if(view().indexOf(station)<0){ station=view()[0]; track=0; }
   renderStation();
@@ -1316,9 +1352,10 @@ function applySub(next){
   subIdx=next;
   rebuildPool();
 }
-const catSliderCtl=sliderInit(el('catSlider'), el('catSliderRead'), ()=>CATS.length, i=>CAT_SHORT[i]||'—', i=>{ if(i!==catIdx) applyCategory(i); });
+const infoSliderCtl=sliderInit(el('infoSlider'), el('infoSliderRead'), ()=>2, i=>i?'مفتوح':'مغلق', i=>{ el('infoPanel').hidden=!i; if(i) showDetails(STATIONS[station].tracks[track]); });
+infoSliderCtl.set(0);
 const subSliderCtl=sliderInit(el('subSlider'), el('subSliderRead'), ()=>subNames(catIdx).length, i=>subNames(catIdx)[i]||'—', i=>{ if(i!==subIdx) applySub(i); });
-catSliderCtl.set(catIdx); subSliderCtl.set(subIdx);
+subSliderCtl.set(subIdx);
 window.addEventListener('resize',()=>{ try{ layoutScale(); bowKick(60); }catch(e){} });
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ try{ layoutScale(); bowKick(60); }catch(e){} });
 function nearestStation(f){
@@ -1362,6 +1399,28 @@ function endDialDrag(e){
 }
 dial.addEventListener('pointerup', endDialDrag);
 dial.addEventListener('pointercancel', ()=>{ if(dialDrag){ dialDrag=null; dial.classList.remove('dragging'); paintScalePos(STATIONS[station].freq, true);} });
+const STORE='tarab-listening';
+function openGate(){ el('gate').hidden=false; document.body.classList.add('gated'); }
+function closeGate(){ el('gate').hidden=true; document.body.classList.remove('gated'); }
+function chooseCat(name){
+  const i=CATS.indexOf(name);
+  if(i<0) return;
+  try{ localStorage.setItem(STORE,name); }catch(e){}
+  catIdx=i; subIdx=0;
+  rebuildPool();
+  closeGate();
+}
+el('gate').addEventListener('click', e=>{ const b=e.target.closest('[data-cat]'); if(b) chooseCat(b.getAttribute('data-cat')); });
+el('gateOpen').addEventListener('click', openGate);
+(function(){
+  let saved=null;
+  try{ saved=localStorage.getItem(STORE); }catch(e){}
+  const known = saved && CATS.indexOf(saved)>=0;
+  if(known) catIdx=CATS.indexOf(saved);
+  subIdx=0; rebuildPool();
+  if(known) closeGate(); else openGate();
+})();
+
 neutralTrack();showPower(false);
 
 shuffleCategorySongs();
