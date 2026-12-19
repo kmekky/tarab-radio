@@ -567,6 +567,7 @@
       <button type="button" data-cat="ديني">ديني</button>
       <button type="button" data-cat="عربي">عربي</button>
       <button type="button" data-cat="أجنبي">أجنبي</button>
+      <button type="button" data-cat="مسلسلات إذاعية">مسلسلات إذاعية</button>
     </div>
   </div>
 </div>
@@ -1005,13 +1006,50 @@ const STATIONS = [
     {title:"Stravinsky Sonata for Two Pianos", dur:634, url:"https://archive.org/download/concert-hall-a-6-stravinsky-sonata-5-easy-pieces-gold-fizdale/Concert%20Hall%20A%206%20%5BS1-S3%5D%20Stravinsky%20Sonata%20for%202%20Pianos%20Gold%20%26%20Fizdale.mp3", mirrors:["https://dn601708.us.archive.org/0/items/concert-hall-a-6-stravinsky-sonata-5-easy-pieces-gold-fizdale/Concert%20Hall%20A%206%20%5BS1-S3%5D%20Stravinsky%20Sonata%20for%202%20Pianos%20Gold%20%26%20Fizdale.mp3"]},
     {title:"Stravinsky Five Easy Pieces for piano duet", dur:380, url:"https://archive.org/download/concert-hall-a-6-stravinsky-sonata-5-easy-pieces-gold-fizdale/Concert%20Hall%20A%206%20%5BS3-S4%5D%20Stravinsky%205%20Easy%20Pieces%20Gold%20%26%20Fizdale.mp3", mirrors:["https://dn601708.us.archive.org/0/items/concert-hall-a-6-stravinsky-sonata-5-easy-pieces-gold-fizdale/Concert%20Hall%20A%206%20%5BS3-S4%5D%20Stravinsky%205%20Easy%20Pieces%20Gold%20%26%20Fizdale.mp3"]},
   ]},
+  {name:"ساعة لقلبك",cat:"مسلسلات إذاعية",short:"ساعة لقلبك",kind:"تمثيل",tracks:[
+    {title:"بيجو وأبو لمعة وجومجوم أغبياء ولكن ظرفاء 2", dur:1764, url:"https://archive.org/download/2_20210309_20210309_1213/%D8%A8%D9%8A%D8%AC%D9%88%D8%A3%D8%A8%D9%88%20%D8%A7%D9%84%D9%84%D9%85%D8%B9%20%D9%88%D8%AC%D9%88%D9%85%D8%AC%D9%88%D9%85%20%D8%A3%D8%BA%D8%A8%D9%8A%D8%A7%D8%A1%20%D9%88%D9%84%D8%A7%D9%83%D9%86%20%D8%B8%D8%B1%D9%81%D8%A7%D8%A12.mp3"},
+    {title:"بيجو وأبو لمعة وجومجوم أغبياء ولكن ظرفاء 3", dur:1669, url:"https://archive.org/download/2_20210309_20210309_1213/%D8%A8%D9%8A%D8%AC%D9%88%D8%A3%D8%A8%D9%88%20%D8%A7%D9%84%D9%84%D9%85%D8%B9%20%20%D9%88%D8%AC%D9%88%D9%85%D8%AC%D9%88%D9%85%20%D8%A3%D8%BA%D8%A8%D9%8A%D8%A7%D8%A1%20%D9%88%D9%84%D8%A7%D9%83%D9%86%20%D8%B8%D8%B1%D9%81%D8%A7%D8%A13.mp3"},
+    {title:"بيجو وأبو لمعة وجومجوم أغبياء ولكن ظرفاء 1", dur:1624, url:"https://archive.org/download/2_20210309_20210309_1213/%D8%A8%D9%8A%D8%AC%D9%88%D8%A3%D8%A8%D9%88%20%D8%A7%D9%84%D9%84%D9%85%D8%B9%20%20%D9%88%D8%AC%D9%88%D9%85%D8%AC%D9%88%D9%85%20%D8%A3%D8%BA%D8%A8%D9%8A%D8%A7%D8%A1%20%D9%88%D9%84%D8%A7%D9%83%D9%86%20%D8%B8%D8%B1%D9%81%D8%A7%D8%A11.mp3"},
+    {title:"بيجو و أبو لمعة وجومجوم في أغبياء و لكن ظرفاء عن تأجير العجل", dur:808, url:"https://archive.org/download/2_20210309_20210309_1213/%D8%A8%D9%8A%D8%AC%D9%88%20%D9%88%20%D8%A3%D8%A8%D9%88%20%D9%84%D9%85%D8%B9%D8%A9%20%D9%88%D8%AC%D9%88%D9%85%D8%AC%D9%88%D9%85%20%D9%81%D9%8A%20%D8%A3%D8%BA%D8%A8%D9%8A%D8%A7%D8%A1%20%D9%88%20%D9%84%D9%83%D9%86%20%D8%B8%D8%B1%D9%81%D8%A7%D8%A1%20%D8%B9%D9%86%20%D8%AA%D8%A3%D8%AC%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B9%D8%AC%D9%84.mp3"},
+    {title:"بيجو وأبو لمعه وجمجوم (ضيوف رخمين جدا)", dur:369, url:"https://archive.org/download/2_20210309_20210309_1213/%D8%A8%D9%8A%D8%AC%D9%88%20%D9%88%D8%A3%D8%A8%D9%88%20%D9%84%D9%85%D8%B9%D9%87%20%D9%88%D8%AC%D9%85%D8%AC%D9%88%D9%85%20%28%D8%B6%D9%8A%D9%88%D9%81%20%D8%B1%D8%AE%D9%85%D9%8A%D9%86%20%D8%AC%D8%AF%D8%A7%29.mp3"},
+    {title:"بيجو و أبو لمعة وجومجوم في أغبياء و لكن ظرفاء عن البحث عن وظيفة", dur:840, url:"https://archive.org/download/2_20210309_20210309_1213/%D8%A8%D9%8A%D8%AC%D9%88%20%D9%88%20%D8%A3%D8%A8%D9%88%20%D9%84%D9%85%D8%B9%D8%A9%20%D9%88%D8%AC%D9%88%D9%85%D8%AC%D9%88%D9%85%20%D9%81%D9%8A%20%D8%A3%D8%BA%D8%A8%D9%8A%D8%A7%D8%A1%20%D9%88%20%D9%84%D9%83%D9%86%20%D8%B8%D8%B1%D9%81%D8%A7%D8%A1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%AD%D8%AB%20%D8%B9%D9%86%20%D9%88%D8%B8%D9%8A%D9%81%D8%A9.mp3"},
+    {title:"بيجو و أبو لمعة وجومجوم في أغبياء و لكن ظرفاء ( في السيرك )", dur:815, url:"https://archive.org/download/2_20210309_20210309_1213/%D8%A8%D9%8A%D8%AC%D9%88%20%D9%88%20%D8%A3%D8%A8%D9%88%20%D9%84%D9%85%D8%B9%D8%A9%20%D9%88%D8%AC%D9%88%D9%85%D8%AC%D9%88%D9%85%20%D9%81%D9%8A%20%D8%A3%D8%BA%D8%A8%D9%8A%D8%A7%D8%A1%20%D9%88%20%D9%84%D9%83%D9%86%20%D8%B8%D8%B1%D9%81%D8%A7%D8%A1%20%28%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B3%D9%8A%D8%B1%D9%83%20%29%20.mp3"},
+    {title:"حفل عيد ميلاد الأذاعة الخمسين ( لاحظوا صوت الخواجة بيجو ضعيف", dur:677, url:"https://archive.org/download/2_20210309_20210309_1213/%D8%AD%D9%81%D9%84%20%D8%B9%D9%8A%D8%AF%20%D9%85%D9%8A%D9%84%D8%A7%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B0%D8%A7%D8%B9%D8%A9%20%D8%A7%D9%84%D8%AE%D9%85%D8%B3%D9%8A%D9%86%20%28%20%D9%84%D8%A7%D8%AD%D8%B8%D9%88%D8%A7%20%D8%B5%D9%88%D8%AA%20%D8%A7%D9%84%D8%AE%D9%88%D8%A7%D8%AC%D8%A9%20%D8%A8%D9%8A%D8%AC%D9%88%20%D8%B6%D8%B9%D9%8A%D9%81.mp3"},
+    {title:"حفل عام 1962 ( وتقدمهم على المسرح الفنانة نادية لطفى )", dur:597, url:"https://archive.org/download/2_20210309_20210309_1213/%D8%AD%D9%81%D9%84%20%D8%B9%D8%A7%D9%85%201962%20%28%20%D9%88%D8%AA%D9%82%D8%AF%D9%85%D9%87%D9%85%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%85%D8%B3%D8%B1%D8%AD%20%D8%A7%D9%84%D9%81%D9%86%D8%A7%D9%86%D8%A9%20%D9%86%D8%A7%D8%AF%D9%8A%D8%A9%20%D9%84%D8%B7%D9%81%D9%89%20%29.mp3"},
+    {title:"الحلقة الاولي لابو لمعة", dur:283, url:"https://archive.org/download/2_20210309_20210309_1213/%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%D8%A7%D9%84%D8%A7%D9%88%D9%84%D9%8A%20%D9%84%D8%A7%D8%A8%D9%88%20%D9%84%D9%85%D8%B9%D8%A9.mp3"},
+    {title:"الخواجه بيجو وأبو لمعه الخروف حفل اضواء المدينة", dur:277, url:"https://archive.org/download/2_20210309_20210309_1213/%D8%A7%D9%84%D8%AE%D9%88%D8%A7%D8%AC%D9%87%20%D8%A8%D9%8A%D8%AC%D9%88%20%D9%88%D8%A3%D8%A8%D9%88%20%D9%84%D9%85%D8%B9%D9%87%20%D8%A7%D9%84%D8%AE%D8%B1%D9%88%D9%81%20%D8%AD%D9%81%D9%84%20%D8%A7%D8%B6%D9%88%D8%A7%D8%A1%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9.mp3"},
+    {title:"الخواجه بيجو وأبو لمعه والمدفع سماعي", dur:266, url:"https://archive.org/download/2_20210309_20210309_1213/%D8%A7%D9%84%D8%AE%D9%88%D8%A7%D8%AC%D9%87%20%D8%A8%D9%8A%D8%AC%D9%88%20%D9%88%D8%A3%D8%A8%D9%88%20%D9%84%D9%85%D8%B9%D9%87%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D9%81%D8%B9%20%D8%B3%D9%85%D8%A7%D8%B9%D9%8A.mp3"},
+    {title:"ابو لمعة و الف ليلةوليلة", dur:282, url:"https://archive.org/download/2_20210309_20210309_1213/%D8%A7%D8%A8%D9%88%20%D9%84%D9%85%D8%B9%D8%A9%20%D9%88%20%D8%A7%D9%84%D9%81%20%D9%84%D9%8A%D9%84%D8%A9%D9%88%D9%84%D9%8A%D9%84%D8%A9.mp3"},
+    {title:"ابو لمعة و الرياضة", dur:267, url:"https://archive.org/download/2_20210309_20210309_1213/%D8%A7%D8%A8%D9%88%20%D9%84%D9%85%D8%B9%D8%A9%20%D9%88%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9.mp3"},
+  ]},
+  {name:"تمثيليات إذاعية",cat:"مسلسلات إذاعية",short:"تمثيليات",kind:"تمثيل",tracks:[
+    {title:"تمثيلية ليلة حظ — مصطفى ابو حطب", dur:3516, url:"https://archive.org/download/20260130_20260130_1412/%D8%AA%D9%85%D8%AB%D9%8A%D9%84%D9%8A%D8%A9%20%D9%84%D9%8A%D9%84%D8%A9%20%D8%AD%D8%B8.%20%D9%85%D8%B5%D8%B7%D9%81%D9%89%20%D8%A7%D8%A8%D9%88%20%D8%AD%D8%B7%D8%A8.mp3"},
+    {title:"تمثيلية غنائية — جزيرة الذهب — المخرج — يوسف حجازي", dur:1742, url:"https://archive.org/download/20250820_20250820_1824/%F0%9F%93%BB%F0%9F%8E%99%D8%AA%D9%85%D8%AB%D9%8A%D9%84%D9%8A%D8%A9%20%D8%BA%D9%86%D8%A7%D8%A6%D9%8A%D8%A9%20%D9%80%20%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9%20%F0%9F%8F%9D%D8%A7%D9%84%D8%B0%D9%87%D8%A8%F0%9F%8E%99%D8%A7%D9%84%D9%85%D8%AE%D8%B1%D8%AC%20%D9%80%20%D9%8A%D9%88%D8%B3%D9%81%20%D8%AD%D8%AC%D8%A7%D8%B2%D9%8A.mp3"},
+    {title:"تمثيلية في سهرة — الأستاذ — المخرج — محمد توفيق", dur:1809, url:"https://archive.org/download/20250820_20250820_1824/%F0%9F%93%BB%F0%9F%8E%99%D8%AA%D9%85%D8%AB%D9%8A%D9%84%D9%8A%D8%A9%20%D9%81%D9%8A%20%D8%B3%D9%87%D8%B1%D8%A9%20%D9%80%20%D8%A7%D9%84%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%F0%9F%8E%99%D8%A7%D9%84%D9%85%D8%AE%D8%B1%D8%AC%20%D9%80%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%AA%D9%88%D9%81%D9%8A%D9%82.mp3"},
+    {title:"أوبريت الرجل السعيد — عباس أحمد", dur:1460, url:"https://archive.org/download/20251226_20251226_1433/%D8%A3%D9%88%D8%A8%D8%B1%D9%8A%D8%AA%20%D8%A7%D9%84%D8%B1%D8%AC%D9%84%20%D8%A7%D9%84%D8%B3%D8%B9%D9%8A%D8%AF%20%D9%80%20%D8%B9%D8%A8%D8%A7%D8%B3%20%D8%A3%D8%AD%D9%85%D8%AF.mp3"},
+    {title:"تمثيلية — ليلة الوداع — للمخرج — مصطفي أبوحطب", dur:2944, url:"https://archive.org/download/20251226_20251226_1433/%D8%AA%D9%85%D8%AB%D9%8A%D9%84%D9%8A%D8%A9%20%D9%80%20%D9%84%D9%8A%D9%84%D8%A9%20%D8%A7%D9%84%D9%88%D8%AF%D8%A7%D8%B9%20%D9%80%20%D9%84%D9%84%D9%85%D8%AE%D8%B1%D8%AC%20%D9%80%20%D9%85%D8%B5%D8%B7%D9%81%D9%8A%20%D8%A3%D8%A8%D9%88%D8%AD%D8%B7%D8%A8.mp3"},
+    {title:"تمثيلية — أحب النبي — إخراج — أحمد حجازي", dur:1777, url:"https://archive.org/download/20251001_20251001_1841/%D8%AA%D9%85%D8%AB%D9%8A%D9%84%D9%8A%D8%A9%20%D9%80%20%D8%A3%D8%AD%D8%A8%20%D8%A7%D9%84%D9%86%D8%A8%D9%8A%20%D9%80%20%D8%A5%D8%AE%D8%B1%D8%A7%D8%AC%20%D9%80%20%D8%A3%D8%AD%D9%85%D8%AF%20%D8%AD%D8%AC%D8%A7%D8%B2%D9%8A.mp3"},
+    {title:"تمثيلية البحث عن فرصة — عبده يوسف — رمزي مجاهد", dur:1763, url:"https://archive.org/download/20250519_20250519_2127/%F0%9F%93%BB%F0%9F%8E%A7%D8%AA%D9%85%D8%AB%D9%8A%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A8%D8%AD%D8%AB%20%D8%B9%D9%86%20%D9%81%D8%B1%D8%B5%D8%A9%20%F0%9F%8E%A7%D8%B9%D8%A8%D8%AF%D9%87%20%D9%8A%D9%88%D8%B3%D9%81%20%D9%80%20%D8%B1%D9%85%D8%B2%D9%8A%20%D9%85%D8%AC%D8%A7%D9%87%D8%AF.mp3"},
+    {title:"تمثيلية في سهرة — قانون بلا ضمير تأليف — أحمد نورالدين للمخرج — باهر النحال", dur:1800, url:"https://archive.org/download/20250430_20250430_1845/%F0%9F%93%BB%F0%9F%8E%A7%D8%AA%D9%85%D8%AB%D9%8A%D9%84%D9%8A%D8%A9%20%D9%81%D9%8A%20%D8%B3%D9%87%D8%B1%D8%A9%20%D9%80%20%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%A8%D9%84%D8%A7%D8%B6%D9%85%D9%8A%D8%B1%20%F0%9F%8E%A7%D8%AA%D8%A3%D9%84%D9%8A%D9%81%20%D9%80%20%D8%A3%D8%AD%D9%85%D8%AF%20%D9%86%D9%88%D8%B1%D8%A7%D9%84%D8%AF%D9%8A%D9%86%20%F0%9F%8E%A7%D9%84%D9%84%D9%85%D8%AE%D8%B1%D8%AC%20%D9%80%20%D8%A8%D8%A7%D9%87%D8%B1%20%D8%A7%D9%84%D9%86%D8%AD%D8%A7%D9%84.mp3"},
+  ]},
+  {name:"Eighties",cat:"أجنبي",short:"Eighties",tracks:[
+    {title:"Beat It", dur:258, url:"https://archive.org/download/michael_jackson_thriller_1982/05_-_Beat_It.mp3"},
+    {title:"Billie Jean", dur:294, url:"https://archive.org/download/michael_jackson_thriller_1982/06_-_Billie_Jean.mp3"},
+    {title:"Thriller", dur:357, url:"https://archive.org/download/michael_jackson_thriller_1982/04_-_Thriller.mp3"},
+    {title:"Rock with You", dur:220, url:"https://archive.org/download/michael_jackson_off_the_wall_1979/D01-02_-_Rock_with_You.mp3"},
+    {title:"I Will Always Love You", dur:270, url:"https://archive.org/download/the-bodyguard-ost/01%20I%20Will%20Always%20Love%20You.m4a"},
+    {title:"I Have Nothing", dur:290, url:"https://archive.org/download/the-bodyguard-ost/02%20I%20Have%20Nothing.m4a"},
+    {title:"Freedom! '90", dur:391, url:"https://archive.org/download/george-michael-listen-without-prejudice-vol.-1-remastered-1990-24-44.1/02.%20Freedom%21%20%2790%20%28Remastered%29.mp3"},
+    {title:"Praying for Time", dur:281, url:"https://archive.org/download/george-michael-listen-without-prejudice-vol.-1-remastered-1990-24-44.1/01.%20Praying%20for%20Time%20%28Remastered%29.mp3"},
+    {title:"Another Brick in the Wall", dur:360, url:"https://archive.org/download/pink-floyd-another-brick-in-the-wall_202602/Pink%20Floyd%20-%20Another%20Brick%20In%20The%20Wall.mp3"},
+  ]},
 ];
 const mix = { name:'مزيج المحطات', tracks:[] };
 STATIONS.push(mix);
-const stationFrequencies=[88.5,89.2,90.0,90.7,91.4,92.2,92.9,93.6,94.3,95.1,95.8,96.5,97.3,98.0,98.7,99.5,100.2,100.9,101.7,102.4,103.1,103.8,104.6,105.3,106.0,106.8,107.5];
+const stationFrequencies=[88.5,89.2,89.8,90.5,91.1,91.8,92.4,93.1,93.7,94.4,95.1,95.7,96.4,97.0,97.7,98.3,99.0,99.6,100.3,100.9,101.6,102.3,102.9,103.6,104.2,104.9,105.5,106.2,106.8,107.5];
 STATIONS.forEach((s,i)=>{s.freq=stationFrequencies[i];});
-const CAT_ORDER=['ديني','عربي','أجنبي'];
-const CAT_SHORT_OF={'ديني':'ديني','عربي':'عربي','أجنبي':'أجنبي'};
+const CAT_ORDER=['ديني','عربي','أجنبي','مسلسلات إذاعية'];
+const CAT_SHORT_OF={'ديني':'ديني','عربي':'عربي','أجنبي':'أجنبي','مسلسلات إذاعية':'مسلسلات'};
 let CATS=CAT_ORDER.filter(c=>STATIONS.some(s=>s!==mix && s.cat===c));
 let CAT_SHORT=CATS.map(c=>CAT_SHORT_OF[c]);
 let catIdx=0, subIdx=0;
@@ -1392,6 +1430,7 @@ function showDetails(t){
   const artist=t.artist || st.name;
   const spoken = st.kind==='تفسير';
   const music = st.kind==='موسيقى';
+  const drama = st.kind==='تمثيل';
   const material = !!st.kind;
   const religious = st.kind==='تلاوة' || st.kind==='تفسير';
   const qi = religious ? quranIndexOf(t.title) : null;
@@ -1402,8 +1441,10 @@ function showDetails(t){
     renderQuranList(qmode, t);
   } else {
     renderQuranList(-1, t);
-  el('lyricsHeading').textContent = spoken ? 'الموضوع: '+t.title : music ? 'المقطوعة: '+t.title : 'الكلمات: '+t.title;
-  el('lyricsText').textContent = spoken
+  el('lyricsHeading').textContent = drama ? 'الحلقة: '+t.title : spoken ? 'الموضوع: '+t.title : music ? 'المقطوعة: '+t.title : 'الكلمات: '+t.title;
+  el('lyricsText').textContent = drama
+    ? 'تسجيل درامي إذاعي؛ مفيش كلمات أغنية ولا نص مرفق.'
+    : spoken
     ? 'هذه مادة تفسير منطوقة لا أغنية، ولا نص مكتوب مرفق بها هنا.'
     : music
       ? 'مقطوعة موسيقية بلا كلمات.'
@@ -1411,14 +1452,14 @@ function showDetails(t){
       ? 'تلاوة مسموعة؛ نص السورة ليس مرفقًا بهذه الصفحة.'
       : (f.excerpt || (f.lyric ? 'يتوفر نص العمل في المصدر؛ لم نتحقق من مطلع هذا التسجيل.' : 'لم نتحقق من الكلمات لهذا التسجيل.'));
   }
-  el('factsHeading').textContent = spoken ? 'معلومات المادة: '+t.title : 'معلومات التسجيل: '+t.title;
+  el('factsHeading').textContent = drama ? 'معلومات الحلقة: '+t.title : spoken ? 'معلومات المادة: '+t.title : 'معلومات التسجيل: '+t.title;
   const lyric=el('lyricsLink');
   lyric.hidden=!f.lyric;
   if(f.lyric){lyric.href=f.lyric;lyric.textContent='قراءة النص لدى '+(f.lyricLabel||'أعلام الطرب');}
   else lyric.removeAttribute('href');
   el('factsList').replaceChildren();
   const rows = material
-    ? [['الأداء',artist],['نوع المادة',spoken?'تفسير منطوق (خواطر الشعراوي)':music?'موسيقى':'تلاوة قرآنية'],['السورة / الموضوع',t.subject],['المدة',t.dur?Math.round(t.dur/60)+' دقيقة تقريبًا':''],['نسخة التسجيل',f.version]]
+    ? [['الأداء',artist],['نوع المادة',drama?'دراما إذاعية':spoken?'تفسير منطوق (خواطر الشعراوي)':music?'موسيقى':'تلاوة قرآنية'],['السورة / الموضوع',t.subject],['المدة',t.dur?Math.round(t.dur/60)+' دقيقة تقريبًا':''],['نسخة التسجيل',f.version]]
     : [['الأداء',f.artist || artist], ['الشاعر / المؤلف',f.writer],['الملحن',f.composer],['سنة التسجيل',f.year],['نسخة التسجيل',f.version],['ظهور العمل',f.workYear]];
   const _lib=STATIONS.filter(s=>s!==mix);
   rows.push(['المحطة','عدد تسجيلاتها: '+STATIONS[station].tracks.length],['المكتبة',_lib.length+' محطة · '+_lib.reduce((n,s)=>n+s.tracks.length,0)+' تسجيلًا']);
