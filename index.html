@@ -395,14 +395,23 @@
   .switch-cell .pwr:focus-visible{outline:2px solid #efc988;outline-offset:2px;border-radius:6px}
   .pwr-plate{position:absolute;inset:0;border-radius:5px;background:linear-gradient(180deg,#4b341c,#2b1c0d);box-shadow:inset 0 1px 0 rgba(255,232,196,.28),inset 0 -2px 4px rgba(0,0,0,.65),0 1px 3px rgba(0,0,0,.5)}
   .pwr-key{position:absolute;left:4px;right:4px;top:5px;bottom:5px;border-radius:4px;
-    background:linear-gradient(180deg,#8d6031 0%,#714a24 42%,#523318 100%);
-    box-shadow:inset 0 1px 0 rgba(255,228,186,.5),inset 0 -2px 3px rgba(0,0,0,.45),0 2px 3px rgba(0,0,0,.55);
-    transition:transform .1s ease, box-shadow .1s ease, background .1s ease}
+    background:linear-gradient(180deg,#6b4622 0%,#54351a 45%,#3a2310 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255,236,200,.55),
+      inset 0 -2px 3px rgba(0,0,0,.45),
+      0 3px 4px rgba(0,0,0,.60),
+      0 1px 0 rgba(0,0,0,.55);
+    transition:transform .12s ease, box-shadow .2s ease, background .2s ease}
   .pwr-key::after{content:"";position:absolute;left:5px;right:5px;top:46%;height:1px;background:rgba(255,222,175,.35);box-shadow:0 2px 0 rgba(0,0,0,.18)}
-  .pwr.on .pwr-key{transform:translateY(1.6px);background:linear-gradient(180deg,#5f3f20 0%,#4a3016 50%,#33200e 100%);box-shadow:inset 0 2px 4px rgba(0,0,0,.62),0 1px 0 rgba(255,228,186,.22)}
+  .pwr.on .pwr-key{transform:translateY(2.2px);background:linear-gradient(180deg,#ffd79a 0%,#e5a856 42%,#b0742b 100%);
+    box-shadow:
+      inset 0 0 9px rgba(255,232,175,.90),
+      inset 0 2px 4px rgba(120,62,12,.45),
+      0 0 12px rgba(255,172,72,.60),
+      0 1px 2px rgba(0,0,0,.50)}
   .pwr-read{display:inline-flex;align-items:center;justify-content:center;gap:3px}
-  .pwr-lamp{width:5px;height:5px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#5a2018,#2a0d07 78%);box-shadow:0 0 0 1.5px #e6dfcc,0 0 0 2.4px rgba(140,122,88,.55),inset 0 0 1px rgba(0,0,0,.9);transition:background .16s,box-shadow .16s}
-  .pwr-read.on .pwr-lamp{background:radial-gradient(circle at 40% 35%,#ffd6bc,#ff4a20 55%,#bd1a06);box-shadow:0 0 0 1.5px #eee7d4,0 0 0 2.4px rgba(140,122,88,.55),0 0 8px rgba(255,70,30,.95)}
+  .dial-cell .dial-read.pwr-read{overflow:visible}
+  .pwr-lamp{display:none}
   .speaker .cone{
     position:absolute; left:50%; top:50%; width:clamp(24px,7vw,30px); height:clamp(24px,7vw,30px); border-radius:50%; z-index:2;
     transform:translate(-50%,-50%) scale(calc(.74 + var(--pulse,0) * .28));
@@ -536,7 +545,7 @@
     </div>
 
     <div class="dials-row" aria-label="مقابض الراديو">
-      <div class="dial-cell switch-cell"><div class="knob-label">التشغيل</div><button class="pwr" id="powerKnob" type="button" role="switch" aria-checked="false" aria-label="التشغيل"><span class="pwr-plate" aria-hidden="true"></span><span class="pwr-key" aria-hidden="true"></span></button><output class="dial-read pwr-read" id="powerKnobOut"><span class="pwr-lamp" aria-hidden="true"></span><span id="powerKnobRead">لا يعمل</span></output></div>
+      <div class="dial-cell switch-cell"><div class="knob-label">التشغيل</div><button class="pwr" id="powerKnob" type="button" role="switch" aria-checked="false" aria-label="التشغيل"><span class="pwr-plate" aria-hidden="true"></span><span class="pwr-key" aria-hidden="true"></span></button><output class="dial-read pwr-read" id="powerKnobOut"><span id="powerKnobRead">لا يعمل</span></output></div>
       <div class="dial-cell"><div class="knob-label">المحطات</div><div class="knob" id="stKnob" role="slider" tabindex="0" aria-label="مقبض المحطات" aria-valuemin="1" aria-valuemax="16" aria-valuenow="1"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="stKnobRead">94.9</output></div>
       <div class="dial-cell"><div class="knob-label">السابقة</div><div class="knob" id="prevKnob" role="slider" tabindex="0" aria-label="الأغنية السابقة" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="prevKnobRead">السابقة</output></div>
       <div class="dial-cell"><div class="knob-label">التالية</div><div class="knob" id="nextKnob" role="slider" tabindex="0" aria-label="الأغنية التالية" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="nextKnobRead">التالية</output></div>
@@ -648,6 +657,8 @@ const STATIONS = [
     {title:"Saaban Alaya", dur:222, url:"https://archive.org/download/Album_AmrDiab_Tamally_Maak_Original_Quality/SaabanAlaya.mp3", mirrors:["https://ia803209.us.archive.org/4/items/Album_AmrDiab_Tamally_Maak_Original_Quality/SaabanAlaya.mp3"]},
     {title:"Tamally Maak", dur:269, url:"https://archive.org/download/Album_AmrDiab_Tamally_Maak_Original_Quality/TamallyMaak.mp3", mirrors:["https://ia803209.us.archive.org/4/items/Album_AmrDiab_Tamally_Maak_Original_Quality/TamallyMaak.mp3"]},
     {title:"We Heya Amla Aeh Delwat", dur:281, url:"https://archive.org/download/Album_AmrDiab_Tamally_Maak_Original_Quality/WeHeyaAmlaAehDelwat.mp3", mirrors:["https://ia803209.us.archive.org/4/items/Album_AmrDiab_Tamally_Maak_Original_Quality/WeHeyaAmlaAehDelwat.mp3"]},
+    {title:"قمرين", dur:265, url:"https://archive.org/download/Album_AmrDiab_Amarain_Original_Quality/Amarain.ogg", mirrors:["https://archive.org/download/Album_AmrDiab_Amarain_Original_Quality/Amarain.mp3"]},
+    {title:"لولا البنات (نسخة أورنج)", dur:229, url:"https://archive.org/download/amr-diab-orange-lola-el-banat/Amr-Diab-%26-Orange_Lola-El-Banat.mp3"},
   ]},
   {name:"إيهاب توفيق",cat:"عربي",short:"إيهاب",tracks:[
     {title:"سحراني", dur:257, url:"https://archive.org/download/Album_EhabTawfik_S7rany_Original_Quality/09.S7rany.ogg", mirrors:["https://ia601501.us.archive.org/13/items/Album_EhabTawfik_S7rany_Original_Quality/09.S7rany.ogg", "https://archive.org/download/Album_EhabTawfik_S7rany_Original_Quality/09.S7rany.mp3"]},
