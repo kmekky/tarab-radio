@@ -551,7 +551,7 @@
       <div class="dial-cell switch-cell"><div class="knob-label">التشغيل</div><button class="pwr" id="powerKnob" type="button" role="switch" aria-checked="false" aria-label="التشغيل"><span class="pwr-plate" aria-hidden="true"></span><span class="pwr-key" aria-hidden="true"></span></button><output class="dial-read pwr-read" id="powerKnobOut"><span id="powerKnobRead">لا يعمل</span></output></div>
       <div class="dial-cell"><div class="knob-label">السابق</div><div class="knob" id="prevKnob" role="slider" tabindex="0" aria-label="السابق" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="prevKnobRead">السابق</output></div>
       <div class="dial-cell"><div class="knob-label">التالي</div><div class="knob" id="nextKnob" role="slider" tabindex="0" aria-label="التالي" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="nextKnobRead">التالي</output></div>
-      <div class="dial-cell knob-track"><div class="knob-label">الأغنية</div><div class="knob" id="trackKnob" role="slider" tabindex="0" aria-label="الأغنية" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="trackKnobRead">وسط</output></div>
+      <div class="dial-cell knob-track"><div class="knob-label" id="trackLabel">الأغنية</div><div class="knob" id="trackKnob" role="slider" tabindex="0" aria-label="الأغنية" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="trackKnobRead">وسط</output></div>
       <div class="dial-cell slider-cell"><div class="knob-label" id="infoLabel">الكلمات</div><div class="vslider" id="infoSlider" role="slider" aria-orientation="vertical" tabindex="0" aria-label="الكلمات وتفاصيل الأغنية" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" aria-valuetext="مغلق" aria-controls="infoPanel"><span class="vs-ticks" aria-hidden="true"></span><span class="vs-track" aria-hidden="true"></span><span class="vs-thumb" aria-hidden="true"></span></div><output class="dial-read cat-read" id="infoSliderRead">مغلق</output></div>
     </div>
     <section id="infoPanel" class="radio-details" hidden aria-labelledby="factsHeading"><h2 id="factsHeading">معلومات التسجيل</h2><dl id="factsList"></dl><p id="factsCredits"></p><h2 id="lyricsHeading">الكلمات</h2><p id="lyricsText"></p><ol id="quranList" class="qlist" hidden></ol><a id="lyricsLink" target="_blank" rel="noopener" hidden></a></section>
@@ -1686,6 +1686,8 @@ function shuffleCategorySongs(){
   view().forEach(idx=>{
     const st = STATIONS[idx];
     if (st === mix || st.tracks.length < 2) return;
+    /* القرآن بيمشي بترتيب السور/الأجزاء — مفيش خلط في المحطات الدينية */
+    if (st.kind==='تلاوة' || st.kind==='تفسير') return;
     const first = st.tracks[0];
     const sh = shuffledCopy(st.tracks);
     if (sh[0] === first){ const k = 1 + Math.floor(Math.random()*(sh.length-1)); [sh[0],sh[k]]=[sh[k],sh[0]]; }
@@ -1957,6 +1959,19 @@ function quranItems(){
   if(!isReligiousStation()) return null;
   const mode = Math.max(0, Math.min(2, infoMode));
   const tracks = STATIONS[station].tracks;
+  /* محطات السور: الفهرس الكامل ٣٠ جزء / ٦٠ حزب / ١١٤ سورة بلا فراغات */
+  const rows = [];
+  tracks.forEach((t, ti)=>{ const q = quranIndexOf(t.title); if(q.type==='surah') rows.push({ti:ti, r:q.surah}); });
+  if(rows.length === tracks.length && rows.length){
+    if(mode === 2) return rows.map(x=>({key:'s'+x.r[0], label:'سورة '+x.r[1], ti:x.ti}));
+    const n = mode===0 ? 30 : 60, out = [];
+    for(let k=1;k<=n;k++){
+      const jz = mode===0 ? k : Math.ceil(k/2);
+      const hit = rows.find(x=>x.r[3]===jz) || rows.find(x=>x.r[3]<=jz && x.r[4]>=jz) || rows[rows.length-1];
+      out.push({key:(mode===0?'j':'h')+k, label:(mode===0?'الجزء ':'حزب ')+k, ti:hit.ti});
+    }
+    return out;
+  }
   const seen = new Set(), items = [];
   tracks.forEach((t, ti)=>{
     const qi = quranIndexOf(t.title);
@@ -1978,7 +1993,7 @@ function quranItems(){
   return items.length ? items : null;
 }
 function qItemFreq(k, n){ return MIN_F + (k + 0.5) * (MAX_F - MIN_F) / Math.max(1, n); }
-function qSelIndex(items){ let s = 0; items.forEach((it,k)=>{ if(it.ti <= track) s = k; }); return s; }
+function qSelIndex(items){ let s = 0, best = -1; items.forEach((it,k)=>{ if(it.ti<=track && it.ti>best){ best = it.ti; s = k; } }); return s; }
 function scaleCurrent(){ const qi = quranItems(); return qi ? qi[qSelIndex(qi)].ti : station; }
 const INFO_MODE_WORDS = ['مغلق','أجزاء','أحزاب','سور'];
 function isReligiousStation(){ const st = STATIONS[station]; return !!st && (st.kind==='تلاوة' || st.kind==='تفسير'); }
@@ -2006,6 +2021,10 @@ function quranIndexOf(title){
 function arDigits(s){
   const map = {'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
   return String(s).replace(/[٠-٩]/g, c=>map[c]);
+}
+function arNum(n){
+  const d='٠١٢٣٤٥٦٧٨٩';
+  return String(n).replace(/[0-9]/g, c=>d[+c]);
 }
 function quranIndexText(qi, mode){
   if(!qi || qi.type==='none') return 'التسجيل ده مش سورة ولا جزء من المصحف، فمالوش جزء ولا حزب.';
@@ -2111,6 +2130,7 @@ function updateMeta(t){
   const _qi = quranItems();
   freqEl.textContent = _qi ? _qi[qSelIndex(_qi)].label : STATIONS[station].freq.toFixed(1);
   showDetails(t);
+  savePos();
   refreshBand();
   if ('mediaSession' in navigator) {
     try {
@@ -2325,6 +2345,7 @@ function stepTrack(delta){
   } else {
     track = (track + delta + entries.length) % entries.length;
   }
+  try{ savePos(); }catch(e){}
   if (started) playCurrent();
   else {
     dropPreload();
@@ -2437,6 +2458,7 @@ function paintStation(i, preview=false){
 }
 function renderStation(){
   updateMeta(STATIONS[station].tracks[track]);
+  try{ savePos(); }catch(e){}
   paintStation(station);
   if(stKnob && !stKnob.hasAttribute('data-turning'))paintAngle(stKnob,stationAngle(station));
   smallValue(trackKnob,0,trackCount(),0);
@@ -2447,6 +2469,8 @@ function syncInfoControl(){
   if(!infoCtlReady) return;
   const rel = isReligiousStation();
   const lab = el('infoLabel'); if(lab) lab.textContent = rel ? 'الفهرس' : 'الكلمات';
+  const tlab = el('trackLabel'); if(tlab) tlab.textContent = rel ? ['جزء','حزب','سورة'][Math.max(0,Math.min(2,infoMode))] : 'الأغنية';
+  const tk = el('trackKnob'); if(tk) tk.setAttribute('aria-label', rel ? 'التنقل في الفهرس' : 'الأغنية');
   const node = el('infoSlider');
   node.setAttribute('aria-label', rel ? 'فهرس التلاوة: أجزاء وأحزاب وسور' : 'الكلمات وتفاصيل الأغنية');
   if(!rel && infoMode > 1) infoMode = 0;
@@ -2455,6 +2479,11 @@ function syncInfoControl(){
   el('infoPanel').hidden = rel ? false : !infoMode;
   if(rel) showDetails(STATIONS[station].tracks[track]);
   try{ renderScale(); }catch(e){}
+  if(rel){
+    const qi = quranItems();
+    if(qi) freqEl.textContent = qi[qSelIndex(qi)].label;
+    smallValue(trackKnob,0,trackCount(),0);
+  }
 }
 function renderVolume(){
   audio.muted=false;
@@ -2617,7 +2646,10 @@ function twoPosition(node,isOn,apply){
 }
 powerKnob.addEventListener('click',()=>{ togglePower(powerKnob.getAttribute('aria-checked')!=='true'); });
 let trackTurn=0;
-function trackCount(){ const n=STATIONS[station].tracks.length; return (track+1)+'/'+n; }
+function trackCount(){
+  const _qi = quranItems();
+  if(_qi){ const k = qSelIndex(_qi); return arNum(k+1)+'/'+arNum(_qi.length); }
+  const n=STATIONS[station].tracks.length; return (track+1)+'/'+n; }
 function neutralTrack(){smallValue(trackKnob,0,trackCount(),0);}
 connectRotary(trackKnob,{
   min:-70,max:70,
@@ -2754,6 +2786,7 @@ function endDialDrag(e){
       let best=0, bd=1e9;
       qi.forEach((it,k)=>{ const d=Math.abs(qItemFreq(k,qi.length)-f); if(d<bd){bd=d;best=k;} });
       track=qi[best].ti;
+      try{ savePos(); }catch(err){}
     }
     if(started) playCurrent(); else renderStation();
     paintScalePos(qItemFreq(qSelIndex(qi), qi.length), true);
@@ -2768,6 +2801,30 @@ function endDialDrag(e){
 dial.addEventListener('pointerup', endDialDrag);
 dial.addEventListener('pointercancel', ()=>{ if(dialDrag){ dialDrag=null; dial.classList.remove('dragging'); paintScalePos(STATIONS[station].freq, true);} });
 const STORE='tarab-listening';
+const POSKEY='tarab-position';
+function savePos(){
+  if(!posArmed) return;
+  try{
+    const st=STATIONS[station];
+    if(!st || st===mix) return;
+    localStorage.setItem(POSKEY, JSON.stringify({cat:CATS[catIdx], station:st.name, track:track, title:st.tracks[track].title, mode:infoMode}));
+  }catch(e){}
+}
+function loadPos(){ try{ return JSON.parse(localStorage.getItem(POSKEY)||'null'); }catch(e){ return null; } }
+let SAVED_POS = null, posArmed = false;
+function resumePos(p){
+  if(!p) return false;
+  const ci=CATS.indexOf(p.cat); if(ci<0) return false;
+  catIdx=ci; subIdx=0; rebuildPool(); posArmed=true; closeGate();
+  const si=STATIONS.findIndex(s=>s.name===p.station);
+  if(si>=0 && view().indexOf(si)>=0 && si!==station) setStation(si);
+  const st=STATIONS[station];
+  const ti=st.tracks.findIndex(t=>t.title===p.title);
+  track=ti>=0?ti:0;
+  if(typeof p.mode==='number' && p.mode>=0 && p.mode<=2) infoMode=p.mode;
+  renderStation();
+  return true;
+}
 function openGate(){ el('gate').hidden=false; document.body.classList.add('gated'); }
 function closeGate(){ el('gate').hidden=true; document.body.classList.remove('gated'); }
 function chooseCat(name){
@@ -2776,14 +2833,27 @@ function chooseCat(name){
   try{ localStorage.setItem(STORE,name); }catch(e){}
   catIdx=i; subIdx=0;
   rebuildPool();
+  posArmed=true;
   closeGate();
 }
-el('gate').addEventListener('click', e=>{ const b=e.target.closest('[data-cat]'); if(b) chooseCat(b.getAttribute('data-cat')); });
+el('gate').addEventListener('click', e=>{
+  if(e.target.closest('#gateResume')){ resumePos(loadPos()); return; }
+  const b=e.target.closest('[data-cat]'); if(b) chooseCat(b.getAttribute('data-cat'));
+});
 el('gateOpen').addEventListener('click', openGate);
 (function(){
   /* الفتحة بتبدأ دايمًا باختيار النوع، واللينك مايفتحش على نوع معيّن */
   try{ localStorage.removeItem(STORE); }catch(e){}
   catIdx=0; subIdx=0; rebuildPool();
+  SAVED_POS=loadPos();
+  if(SAVED_POS){
+    try{
+      const b=document.createElement('button');
+      b.type='button'; b.id='gateResume';
+      b.textContent='كمّل من حيث وقفت — '+SAVED_POS.title;
+      el('gate').querySelector('.gate-opts').prepend(b);
+    }catch(e){}
+  }
   openGate();
 })();
 
