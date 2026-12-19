@@ -1820,7 +1820,11 @@ function renderScale(){
   const qItems = quranItems();
   if(qItems){
     scaleOrder = qItems.map(it=>it.ti);
-    qItems.forEach((it,k)=>{ html += '<div class="station-tag" data-i="'+k+'" data-x="'+freqX(qItemFreq(k,qItems.length)).toFixed(1)+'">'+it.label+'</div>'; });
+    const many = qItems.length > 12;
+    qItems.forEach((it,k)=>{
+      if(many && !(k===0 || k===qItems.length-1 || k%5===0 || it.ti===track)) return;
+      html += '<div class="station-tag" data-i="'+k+'" data-x="'+freqX(qItemFreq(k,qItems.length)).toFixed(1)+'">'+it.label+'</div>';
+    });
   } else {
     scaleOrder = v;
     v.forEach((idx,i)=>{ html += '<div class="station-tag" data-i="'+i+'" data-x="'+freqX(STATIONS[idx].freq).toFixed(1)+'">'+SHORT[idx]+'</div>'; });
