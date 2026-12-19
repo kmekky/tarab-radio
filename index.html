@@ -410,6 +410,9 @@
       0 0 12px rgba(255,172,72,.60),
       0 1px 2px rgba(0,0,0,.50)}
   .pwr-read{display:inline-flex;align-items:center;justify-content:center;gap:3px}
+  .qlist{list-style:none;display:flex;flex-wrap:wrap;gap:4px;padding:0;margin:5px 0 0}
+  .qlist li{font-size:10.5px;line-height:1.6;padding:1px 7px;border-radius:9px;background:rgba(74,49,21,.10);color:#4a3115;white-space:nowrap}
+  .qlist li.now{background:#b3140b;color:#fff8ec;font-weight:700}
   .dial-cell .dial-read.pwr-read{overflow:visible}
   .pwr-lamp{display:none}
   .speaker .cone{
@@ -546,13 +549,12 @@
 
     <div class="dials-row" aria-label="مقابض الراديو">
       <div class="dial-cell switch-cell"><div class="knob-label">التشغيل</div><button class="pwr" id="powerKnob" type="button" role="switch" aria-checked="false" aria-label="التشغيل"><span class="pwr-plate" aria-hidden="true"></span><span class="pwr-key" aria-hidden="true"></span></button><output class="dial-read pwr-read" id="powerKnobOut"><span id="powerKnobRead">لا يعمل</span></output></div>
-      <div class="dial-cell"><div class="knob-label">المحطات</div><div class="knob" id="stKnob" role="slider" tabindex="0" aria-label="مقبض المحطات" aria-valuemin="1" aria-valuemax="16" aria-valuenow="1"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="stKnobRead">94.9</output></div>
-      <div class="dial-cell"><div class="knob-label">السابقة</div><div class="knob" id="prevKnob" role="slider" tabindex="0" aria-label="الأغنية السابقة" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="prevKnobRead">السابقة</output></div>
-      <div class="dial-cell"><div class="knob-label">التالية</div><div class="knob" id="nextKnob" role="slider" tabindex="0" aria-label="الأغنية التالية" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="nextKnobRead">التالية</output></div>
+      <div class="dial-cell"><div class="knob-label">السابق</div><div class="knob" id="prevKnob" role="slider" tabindex="0" aria-label="السابق" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="prevKnobRead">السابق</output></div>
+      <div class="dial-cell"><div class="knob-label">التالي</div><div class="knob" id="nextKnob" role="slider" tabindex="0" aria-label="التالي" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="nextKnobRead">التالي</output></div>
       <div class="dial-cell knob-track"><div class="knob-label">الأغنية</div><div class="knob" id="trackKnob" role="slider" tabindex="0" aria-label="الأغنية" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="trackKnobRead">وسط</output></div>
-      <div class="dial-cell slider-cell"><div class="knob-label">الكلمات</div><div class="vslider" id="infoSlider" role="slider" aria-orientation="vertical" tabindex="0" aria-label="الكلمات وتفاصيل الأغنية" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" aria-valuetext="مغلق" aria-controls="infoPanel"><span class="vs-ticks" aria-hidden="true"></span><span class="vs-track" aria-hidden="true"></span><span class="vs-thumb" aria-hidden="true"></span></div><output class="dial-read cat-read" id="infoSliderRead">مغلق</output></div>
+      <div class="dial-cell slider-cell"><div class="knob-label" id="infoLabel">الكلمات</div><div class="vslider" id="infoSlider" role="slider" aria-orientation="vertical" tabindex="0" aria-label="الكلمات وتفاصيل الأغنية" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" aria-valuetext="مغلق" aria-controls="infoPanel"><span class="vs-ticks" aria-hidden="true"></span><span class="vs-track" aria-hidden="true"></span><span class="vs-thumb" aria-hidden="true"></span></div><output class="dial-read cat-read" id="infoSliderRead">مغلق</output></div>
     </div>
-    <section id="infoPanel" class="radio-details" hidden aria-labelledby="factsHeading"><h2 id="factsHeading">معلومات التسجيل</h2><dl id="factsList"></dl><p id="factsCredits"></p><h2 id="lyricsHeading">الكلمات</h2><p id="lyricsText"></p><a id="lyricsLink" target="_blank" rel="noopener" hidden></a></section>
+    <section id="infoPanel" class="radio-details" hidden aria-labelledby="factsHeading"><h2 id="factsHeading">معلومات التسجيل</h2><dl id="factsList"></dl><p id="factsCredits"></p><h2 id="lyricsHeading">الكلمات</h2><p id="lyricsText"></p><ol id="quranList" class="qlist" hidden></ol><a id="lyricsLink" target="_blank" rel="noopener" hidden></a></section>
     <div class="signature">مصنوع من أجل كريم مكي</div>
   </div>
   <button class="gate-open" id="gateOpen" type="button">تغيير نوع الاستماع</button>
@@ -1309,7 +1311,81 @@ function setState(text, cls){
   if (stateEl.className !== name) stateEl.className = name;
 }
 
+const SURAH=[[1,"الفاتحة",7,1,1],[2,"البقرة",286,1,3],[3,"آل عمران",200,3,4],[4,"النساء",176,4,6],[5,"المائـدة",120,6,7],[6,"الأنعام",165,7,8],[7,"الأعراف",206,8,9],[8,"الأنفال",75,9,10],[9,"التوبة",129,10,11],[10,"يونس",109,11,11],[11,"هود",123,11,12],[12,"يوسف",111,12,13],[13,"الرعد",43,13,13],[14,"إبراهيم",52,13,13],[15,"الحجر",99,14,14],[16,"النحل",128,14,14],[17,"الإسراء",111,15,15],[18,"الكهف",110,15,16],[19,"مريم",98,16,16],[20,"طه",135,16,16],[21,"الأنبياء",112,17,17],[22,"الحج",78,17,17],[23,"المؤمنون",118,18,18],[24,"النور",64,18,18],[25,"الفرقان",77,18,19],[26,"الشعراء",227,19,19],[27,"النمل",93,19,20],[28,"القصص",88,20,20],[29,"العنكبوت",69,20,21],[30,"الروم",60,21,21],[31,"لقمان",34,21,21],[32,"السجدة",30,21,21],[33,"الأحزاب",73,21,22],[34,"سبإ",54,22,22],[35,"فاطر",45,22,22],[36,"يس",83,22,23],[37,"الصافات",182,23,23],[38,"ص",88,23,23],[39,"الزمر",75,23,24],[40,"غافر",85,24,24],[41,"فصلت",54,24,25],[42,"الشورى",53,25,25],[43,"الزخرف",89,25,25],[44,"الدخان",59,25,25],[45,"الجاثية",37,25,25],[46,"الأحقاف",35,26,26],[47,"محمد",38,26,26],[48,"الفتح",29,26,26],[49,"الحجرات",18,26,26],[50,"ق",45,26,26],[51,"الذاريات",60,26,27],[52,"الطور",49,27,27],[53,"النجم",62,27,27],[54,"القمر",55,27,27],[55,"الرحمن",78,27,27],[56,"الواقعة",96,27,27],[57,"الحديد",29,27,27],[58,"المجادلة",22,28,28],[59,"الحشر",24,28,28],[60,"الممتحنة",13,28,28],[61,"الصف",14,28,28],[62,"الجمعة",11,28,28],[63,"المنافقون",11,28,28],[64,"التغابن",18,28,28],[65,"الطلاق",12,28,28],[66,"التحريم",12,28,28],[67,"الملك",30,29,29],[68,"القلم",52,29,29],[69,"الحاقة",52,29,29],[70,"المعارج",44,29,29],[71,"نوح",28,29,29],[72,"الجن",28,29,29],[73,"المزمل",20,29,29],[74,"المدثر",56,29,29],[75,"القيامة",40,29,29],[76,"الإنسان",31,29,29],[77,"المرسلات",50,29,29],[78,"النبإ",40,30,30],[79,"النازعات",46,30,30],[80,"عبس",42,30,30],[81,"التكوير",29,30,30],[82,"الانفطار",19,30,30],[83,"المطففين",36,30,30],[84,"الانشقاق",25,30,30],[85,"البروج",22,30,30],[86,"الطارق",17,30,30],[87,"الأعلى",19,30,30],[88,"الغاشية",26,30,30],[89,"الفجر",30,30,30],[90,"البلد",20,30,30],[91,"الشمس",15,30,30],[92,"الليل",21,30,30],[93,"الضحى",11,30,30],[94,"الشرح",8,30,30],[95,"التين",8,30,30],[96,"العلق",19,30,30],[97,"القدر",5,30,30],[98,"البينة",8,30,30],[99,"الزلزلة",8,30,30],[100,"العاديات",11,30,30],[101,"القارعة",11,30,30],[102,"التكاثر",8,30,30],[103,"العصر",3,30,30],[104,"الهمزة",9,30,30],[105,"الفيل",5,30,30],[106,"قريش",4,30,30],[107,"الماعون",7,30,30],[108,"الكوثر",3,30,30],[109,"الكافرون",6,30,30],[110,"النصر",3,30,30],[111,"المسد",5,30,30],[112,"الإخلاص",4,30,30],[113,"الفلق",5,30,30],[114,"الناس",6,30,30]];
 const recordFacts = {"يا دي النعيم": {"writer": "أحمد رامي", "composer": "محمد عبد الوهاب", "workYear": "١٩٣٨، فيلم يحيا الحب", "fact": "https://x.tarab.ai/s/L0017", "lyric": "https://x.tarab.ai/s/L0017"}, "تراعيني قيراط": {"writer": "حسين السيد", "composer": "محمد عبد الوهاب", "workYear": "١٩٥٣، أقدم سنة موثّقة في المرجع", "fact": "https://x.tarab.ai/s/W0300", "excerpt": "تراعينى قيراط أراعيك قيراطين", "lyric": "https://klmat.com/lyrics/%D8%AA%D8%B1%D8%A7%D8%B9%D9%8A%D9%86%D9%8A-%D9%82%D9%8A%D8%B1%D8%A7%D8%B7-%D9%85%D8%AD%D9%85%D8%AF-%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8", "lyricLabel": "كلمات"}, "إلا إنت": {"writer": "مأمون الشناوي", "composer": "محمد عبد الوهاب", "workYear": "١٩٦٩، ظهور العمل في فيلم", "fact": "https://x.tarab.ai/s/E0191", "excerpt": "إلا إنت", "lyric": "https://kalimat.anghami.com/lyrics/99165102", "lyricLabel": "أنغامي"}, "الليلة النور هل علينا": {"writer": "بيرم التونسي", "composer": "فريد الأطرش", "year": "١٩٥٨", "version": "حفل نادي الضباط بمناسبة عيد الجلاء، ١٧ أبريل", "fact": "https://x.tarab.ai/s/F0257", "excerpt": "الليلة النور هل علينا ونعيم الدنيا حوالينا", "lyric": "https://fnanen.com/klmat/alaghany/f/fryd-ala6rsh/allylh-alnor-hl.html?arabic=%D8%A7%D9%84%D9%84%D9%8A%D9%84%D9%87+%D8%A7%D9%84%D9%86%D9%88%D8%B1+%D9%87%D9%84", "lyricLabel": "فنانين"}, "أشتقت لك (حفلة ١٩٦٤)": {"writer": "عبد الجليل وهبي", "year": "١٩٦٤", "version": "حفل نقابة المهن الزراعية، ١٤ فبراير", "fact": "https://x.tarab.ai/s/F0296", "factLabel": "أعلام الطرب", "composer": "فريد الأطرش", "workYear": "١٩٦٢، العرض السينمائي"}, "الربيع (تسجيل إذاعي مطوّل)": {"version": "تسجيل إذاعي مطوّل؛ تاريخ التسجيل غير مؤكد", "fact": "https://x.tarab.ai/s/F0123", "factLabel": "أعلام الطرب", "writer": "مأمون الشناوي", "composer": "فريد الأطرش", "workYear": "١٩٤٧، تاريخ التلحين بحسب المرجع"}, "أول مرة": {"writer": "إسماعيل الحبروك", "composer": "منير مراد", "workYear": "١٩٥٧، فيلم الوسادة الخالية", "fact": "https://x.tarab.ai/s/H0110", "lyric": "https://x.tarab.ai/s/H0110", "excerpt": "اول مره تحب يا قلبى و أول يوم أتهنا"}, "الأطلال": {"writer": "إبراهيم ناجي", "composer": "رياض السنباطي", "workYear": "١٩٦٦، أول أداء موثّق في المرجع", "fact": "https://x.tarab.ai/s/U0300", "lyric": "https://x.tarab.ai/s/U0300", "excerpt": "يا فؤادى لا تسل أين الهوى"}, "كل اللي حب اتنصف": {"writer": "إبراهيم عبد الله", "composer": "محمد عبد الوهاب", "fact": "https://x.tarab.ai/s/W0074", "factLabel": "أعلام الطرب", "workYear": "١٩٣١"}, "الظلم ده كان ليه": {"writer": "أحمد رامي", "composer": "محمد عبد الوهاب", "fact": "https://x.tarab.ai/s/W0629", "factLabel": "أعلام الطرب"}, "أشكي لمين الهوى": {"writer": "حسين النحاس", "composer": "محمد عبد الوهاب", "fact": "https://x.tarab.ai/s/W0068", "factLabel": "أعلام الطرب", "workYear": "١٩٣١"}, "بلبل حيران": {"writer": "أحمد شوقي", "composer": "محمد عبد الوهاب", "fact": "https://x.tarab.ai/s/W0064", "factLabel": "أعلام الطرب", "workYear": "١٩٣٠", "excerpt": "بلبل حيران بلبل حيران على الغصون", "lyric": "https://song.nu/lyrics/%D9%83%D9%84%D9%85%D8%A7%D8%AA-%D8%A7%D8%BA%D9%86%D9%8A%D8%A9-%D8%A8%D9%84%D8%A8%D9%84-%D8%AD%D9%8A%D8%B1%D8%A7%D9%86-%D9%85%D8%AD%D9%85%D8%AF-%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8", "lyricLabel": "كلمات أغاني"}, "طول عمري عايش لوحدي": {"writer": "أحمد رامي", "composer": "محمد عبد الوهاب", "fact": "https://x.tarab.ai/s/W0155", "factLabel": "أعلام الطرب", "workYear": "١٩٣٩", "excerpt": "طول عمري عايش لوحدي وحيد وراضي بحالي", "lyric": "https://xpredo.com/lyric/5454/%D8%B7%D9%88%D9%84-%D8%B9%D9%85%D8%B1%D9%8A-%D8%B9%D8%A7%D9%8A%D8%B4-%D9%84%D9%88%D8%AD%D8%AF%D9%8A", "lyricLabel": "إكس بريدو"}, "الطير المسافر": {"writer": "محمد حمزة", "composer": "بليغ حمدي", "fact": "https://x.tarab.ai/s/E0188", "factLabel": "أعلام الطرب", "workYear": "١٩٦٩، إصدار الأسطوانة", "excerpt": "الطير المسافر", "lyric": "https://x.tarab.ai/s/E0188", "lyricLabel": "أعلام الطرب"}, "القريب منك بعيد": {"writer": "حسين السيد", "composer": "محمد عبد الوهاب", "fact": "https://x.tarab.ai/s/E0184", "factLabel": "أعلام الطرب", "workYear": "١٩٦٧، العرض السينمائي"}, "ارحمني وطمني": {"writer": "حسين السيد", "composer": "فريد الأطرش", "fact": "https://x.tarab.ai/s/F0270", "factLabel": "أعلام الطرب", "workYear": "١٩٦١، العرض السينمائي", "excerpt": "ارحمنى وطمنى وافتح لى باب قلبك", "lyric": "https://kalimat.anghami.com/lyrics/101251", "lyricLabel": "أنغامي"}, "كفاية يا عين": {"writer": "يوسف بدروس", "composer": "فريد الأطرش", "fact": "https://x.tarab.ai/s/F0233", "factLabel": "أعلام الطرب", "workYear": "١٩٥٦، العرض السينمائي", "excerpt": "بتبكى يا عين على الغايبين", "lyric": "https://qasaied.net/song/14689", "lyricLabel": "قصايد"}, "من يوم جفاكي": {"writer": "يوسف بدروس", "composer": "فريد الأطرش", "fact": "https://x.tarab.ai/s/F0033", "factLabel": "أعلام الطرب", "workYear": "١٩٣٧، أقدم أداء موثَّق في المرجع", "excerpt": "من يوم جفاكِ حيران معاكِ", "lyric": "https://qasaied.net/song/14704", "lyricLabel": "قصايد"}, "وحياة قلبي": {"writer": "فتحي قورة", "composer": "منير مراد", "fact": "https://x.tarab.ai/s/H0158", "factLabel": "أعلام الطرب", "workYear": "١٩٦٢، العرض السينمائي", "excerpt": "وحياة قلبى وأفراحه", "lyric": "https://kalimat.anghami.com/lyrics/100328", "lyricLabel": "أنغامي"}, "أسمر يا أسمراني": {"writer": "إسماعيل الحبروك", "composer": "كمال الطويل", "fact": "https://x.tarab.ai/s/H0086", "factLabel": "أعلام الطرب", "workYear": "١٩٥٧", "excerpt": "اسمر يا اسمرانى مين قساك عليا", "lyric": "https://x.tarab.ai/s/H0086", "lyricLabel": "أعلام الطرب"}, "ضي القناديل": {"writer": "الأخوان رحباني", "composer": "محمد عبد الوهاب", "fact": "https://x.tarab.ai/s/H0167", "factLabel": "أعلام الطرب", "workYear": "١٩٦٤، إصدار الأسطوانة", "excerpt": "ضى القناديل", "lyric": "https://kalimat.anghami.com/lyrics/100023", "lyricLabel": "أنغامي"}, "يا قلبي يا خالي": {"writer": "حسين السيد", "composer": "محمد عبد الوهاب", "fact": "https://x.tarab.ai/s/H0105", "factLabel": "أعلام الطرب", "workYear": "١٩٥٦، العرض السينمائي", "excerpt": "يا قلبى ياخالى", "lyric": "https://kalimat.anghami.com/lyrics/100891", "lyricLabel": "أنغامي"}, "إنت عمري": {"writer": "أحمد شفيق كامل", "composer": "محمد عبد الوهاب", "fact": "https://x.tarab.ai/s/U0291", "factLabel": "أعلام الطرب", "workYear": "١٩٦٤، أقدم أداء موثَّق في المرجع", "excerpt": "رجعونى عنيك لايامى اللى راحو", "lyric": "https://x.tarab.ai/s/U0291", "lyricLabel": "أعلام الطرب"}, "ألف ليلة وليلة": {"writer": "مرسي جميل عزيز", "composer": "بليغ حمدي", "fact": "https://x.tarab.ai/s/U0312", "factLabel": "أعلام الطرب", "workYear": "١٩٦٩، أقدم أداء موثَّق في المرجع", "excerpt": "يا حبيبى .. يا حبيبى..يا حبيبى", "lyric": "https://x.tarab.ai/s/U0312", "lyricLabel": "أعلام الطرب"}, "الأمل حياتي": {"writer": "أحمد شفيق كامل", "composer": "محمد عبد الوهاب", "fact": "https://x.tarab.ai/s/U0298", "factLabel": "أعلام الطرب", "workYear": "١٩٦٥، أقدم أداء موثَّق في المرجع", "excerpt": "أمل حياتى ياحب غالى ما ينتهيش", "lyric": "https://kalimat.anghami.com/lyrics/13270745", "lyricLabel": "أنغامي"}, "أنا في انتظارك": {"writer": "بيرم التونسي", "composer": "زكريا أحمد", "fact": "https://x.tarab.ai/s/U0187", "factLabel": "أعلام الطرب", "workYear": "١٩٤٣", "excerpt": "أنا فى انتظارك", "lyric": "https://x.tarab.ai/s/U0187", "lyricLabel": "أعلام الطرب"}, "أقولك إيه": {"writer": "عبد الفتاح مصطفى", "composer": "رياض السنباطي", "fact": "https://x.tarab.ai/s/U0286", "factLabel": "أعلام الطرب", "workYear": "١٩٦٣، أقدم أداء موثَّق في المرجع", "excerpt": "أقولك ايه عن الشوق يا حبيبي", "lyric": "https://x.tarab.ai/s/U0286", "lyricLabel": "أعلام الطرب"}, "فاكرة": {"excerpt": "فاكرة؟ انا ناسية وفاكرة", "lyric": "https://kalimat.anghami.com/lyrics/1644956", "lyricLabel": "أنغامي"}, "آه لو تعرف": {"excerpt": "آه لو تعرف يا حبيب قلبي", "lyric": "https://kalimat.anghami.com/lyrics/102545", "lyricLabel": "أنغامي"}, "أنا بعشق البحر": {"excerpt": "انا بعشق البحر", "lyric": "https://kalimat.anghami.com/lyrics/102905", "lyricLabel": "أنغامي"}, "جلّ شأن الإله": {"excerpt": "جل شأن الاله رب البرايا خالق الخلق دائم", "lyric": "https://www.al-kalemaat.com/2020/05/lyrics-jalla-shaan-alelah.html", "lyricLabel": "الكلمات"}, "يا نور كل شيء": {"excerpt": "يا نور كل شيء وهداه يا رب كل", "lyric": "https://www.al-kalemaat.com/2018/08/lyrics-noor-kol-shay.html", "lyricLabel": "الكلمات"}};
+let infoMode = 0, infoCtlReady = false;
+const INFO_MODE_WORDS = ['مغلق','أجزاء','أحزاب','سور'];
+function isReligiousStation(){ const st = STATIONS[station]; return !!st && (st.kind==='تلاوة' || st.kind==='تفسير'); }
+function normAr(x){
+  return String(x||'')
+    .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u08D3-\u08E1]/g,'')
+    .replace(/[أإآٱ]/g,'ا')
+    .replace(/سورة/g,'')
+    .replace(/\s+/g,'')
+    .trim();
+}
+const SURAH_BY = (()=>{ const m={}; for(const r of SURAH) m[normAr(r[1])]=r; return m; })();
+function quranIndexOf(title){
+  const t = String(title||'');
+  const jm = t.match(/الجزء\s*([0-9٠-٩]+)/);
+  if(jm){
+    const rm = t.match(/الربع\s*([0-9٠-٩]+)/);
+    return {type:'juz', juz:Number(arDigits(jm[1])), rub: rm ? Number(arDigits(rm[1])) : null};
+  }
+  const m = t.match(/سورة\s*(.+)$/);
+  const row = SURAH_BY[normAr(m ? m[1] : t)];
+  if(row) return {type:'surah', surah:row};
+  return {type:'none'};
+}
+function arDigits(s){
+  const map = {'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
+  return String(s).replace(/[٠-٩]/g, c=>map[c]);
+}
+function quranIndexText(qi, mode){
+  if(!qi || qi.type==='none') return 'التسجيل ده مش سورة ولا جزء من المصحف، فمالوش جزء ولا حزب.';
+  if(qi.type==='juz'){
+    const j = qi.juz;
+    if(mode===1) return 'الحزب '+(2*j-1)+'–'+(2*j)+' من 60.';
+    if(mode===2) return 'تسجيل بالجزء مش بسورة محددة: الجزء '+j+' من 30.';
+    return 'الجزء '+j+' من 30' + (qi.rub ? (' — الربع '+qi.rub+' من 240') : '') + '.';
+  }
+  const r = qi.surah, num = r[0], name = r[1], ayat = r[2], j0 = r[3], j1 = r[4];
+  if(mode===1) return 'الحزب '+(2*j0-1)+'–'+(2*j1)+' من 60.';
+  if(mode===2) return 'سورة '+name+' — السورة '+num+' من 114 — آياتها '+ayat+' — الجزء '+j0+' من 30.';
+  return (j0===j1 ? ('الجزء '+j0+' من 30.') : ('الأجزاء '+j0+'–'+j1+' من 30.'));
+}
+function quranTag(title, mode){
+  const qi = quranIndexOf(title);
+  if(!qi || qi.type==='none') return 'ابتهال / دعاء';
+  if(qi.type==='juz'){
+    const j = qi.juz;
+    if(mode===1) return 'الحزب '+(2*j-1)+'–'+(2*j);
+    if(mode===2) return 'الجزء '+j;
+    return 'الجزء '+j;
+  }
+  const r = qi.surah;
+  if(mode===1) return 'الحزب '+(2*r[3]-1)+'–'+(2*r[4]);
+  if(mode===2) return 'سورة '+r[1];
+  return r[3]===r[4] ? ('الجزء '+r[3]) : ('الأجزاء '+r[3]+'–'+r[4]);
+}
+function renderQuranList(mode, current){
+  const box = el('quranList');
+  if(!box) return;
+  box.replaceChildren();
+  if(mode < 0){ box.hidden = true; return; }
+  const st = STATIONS[station];
+  const seen = new Set();
+  for(const t of st.tracks){
+    const tag = quranTag(t.title, mode);
+    if(seen.has(tag)) continue;
+    seen.add(tag);
+    const li = document.createElement('li');
+    li.textContent = tag;
+    if(current && t.title === current.title) li.className = 'now';
+    box.appendChild(li);
+  }
+  box.hidden = false;
+}
 function showDetails(t){
   const f=recordFacts[t.title] || {};
   const st=STATIONS[station];
@@ -1317,8 +1393,16 @@ function showDetails(t){
   const spoken = st.kind==='تفسير';
   const music = st.kind==='موسيقى';
   const material = !!st.kind;
+  const religious = st.kind==='تلاوة' || st.kind==='تفسير';
+  const qi = religious ? quranIndexOf(t.title) : null;
+  const qmode = religious ? Math.max(0, Math.min(2, infoMode)) : 0;
+  if(religious){
+    el('lyricsHeading').textContent = ['الأجزاء','الأحزاب','السور'][qmode] + ' — ' + artist;
+    el('lyricsText').textContent = quranIndexText(qi, qmode);
+    renderQuranList(qmode, t);
+  } else {
+    renderQuranList(-1, t);
   el('lyricsHeading').textContent = spoken ? 'الموضوع: '+t.title : music ? 'المقطوعة: '+t.title : 'الكلمات: '+t.title;
-  el('factsHeading').textContent = spoken ? 'معلومات المادة: '+t.title : 'معلومات التسجيل: '+t.title;
   el('lyricsText').textContent = spoken
     ? 'هذه مادة تفسير منطوقة لا أغنية، ولا نص مكتوب مرفق بها هنا.'
     : music
@@ -1326,6 +1410,8 @@ function showDetails(t){
       : material
       ? 'تلاوة مسموعة؛ نص السورة ليس مرفقًا بهذه الصفحة.'
       : (f.excerpt || (f.lyric ? 'يتوفر نص العمل في المصدر؛ لم نتحقق من مطلع هذا التسجيل.' : 'لم نتحقق من الكلمات لهذا التسجيل.'));
+  }
+  el('factsHeading').textContent = spoken ? 'معلومات المادة: '+t.title : 'معلومات التسجيل: '+t.title;
   const lyric=el('lyricsLink');
   lyric.hidden=!f.lyric;
   if(f.lyric){lyric.href=f.lyric;lyric.textContent='قراءة النص لدى '+(f.lyricLabel||'أعلام الطرب');}
@@ -1665,11 +1751,13 @@ function paintAngle(node, angle){ node.firstElementChild.style.transform = `rota
 function paintStation(i, preview=false){
   markScaleCurrent();
   const st = STATIONS[i];
-  el('stKnobRead').textContent = (view().indexOf(i)+1)+'/'+view().length;
+  const stRead = el('stKnobRead'); if(stRead) stRead.textContent = (view().indexOf(i)+1)+'/'+view().length;
   if(!dialDrag) paintScalePos(st.freq);
-  stKnob.setAttribute('aria-valuenow',String(view().indexOf(i) + 1));
-  stKnob.setAttribute('aria-valuemax',String(Math.max(1,view().length)));
-  stKnob.setAttribute('aria-valuetext',st.name);
+  if(stKnob){
+    stKnob.setAttribute('aria-valuenow',String(view().indexOf(i) + 1));
+    stKnob.setAttribute('aria-valuemax',String(Math.max(1,view().length)));
+    stKnob.setAttribute('aria-valuetext',st.name);
+  }
   if (preview){
     el('mixTag').hidden = st !== mix;
     previewBand(st);
@@ -1679,9 +1767,22 @@ function paintStation(i, preview=false){
 function renderStation(){
   updateMeta(STATIONS[station].tracks[track]);
   paintStation(station);
-  if(!stKnob.hasAttribute('data-turning'))paintAngle(stKnob,stationAngle(station));
+  if(stKnob && !stKnob.hasAttribute('data-turning'))paintAngle(stKnob,stationAngle(station));
   smallValue(trackKnob,0,trackCount(),0);
   if(bar)bar.style.width='0%';
+  syncInfoControl();
+}
+function syncInfoControl(){
+  if(!infoCtlReady) return;
+  const rel = isReligiousStation();
+  const lab = el('infoLabel'); if(lab) lab.textContent = rel ? 'الفهرس' : 'الكلمات';
+  const node = el('infoSlider');
+  node.setAttribute('aria-label', rel ? 'فهرس التلاوة: أجزاء وأحزاب وسور' : 'الكلمات وتفاصيل الأغنية');
+  if(!rel && infoMode > 1) infoMode = 0;
+  if(rel && infoMode > 2) infoMode = 0;
+  infoSliderCtl.set(rel ? infoMode : (infoMode ? 1 : 0));
+  el('infoPanel').hidden = rel ? false : !infoMode;
+  if(rel) showDetails(STATIONS[station].tracks[track]);
 }
 function renderVolume(){
   audio.muted=false;
@@ -1764,7 +1865,7 @@ function connectRotary(node, handlers){
   });
 }
 let detent=0;
-connectRotary(stKnob,{
+if(stKnob) connectRotary(stKnob,{
   start(){detent=station;return stationAngle(station);},
   turn(angle){
     if(!view().length) return;
@@ -1791,13 +1892,13 @@ function wireStepDial(node, dir, idleLabel){
     min:-70,max:70,
     start(){ turned=0; return 0; },
     turn(angle){ paintAngle(node,angle); turned = angle>=26?1:angle<=-26?-1:0;
-      smallValue(node,turned, turned ? (dir>0?'التالية':'السابقة') : idleLabel, 0); },
+      smallValue(node,turned, turned ? (dir>0?'التالي':'السابق') : idleLabel, 0); },
     finish(cancelled){ const which=turned; smallValue(node,0,idleLabel,0); if(!cancelled && which) stepTrack(dir); },
     key(key){ if(key==='Enter'||key===' ') return; stepTrack(dir); }
   });
 }
-wireStepDial(prevKnob,-1,'السابقة');
-wireStepDial(nextKnob,1,'التالية');
+wireStepDial(prevKnob,-1,'السابق');
+wireStepDial(nextKnob,1,'التالي');
 
 const SWITCH_ANGLE=58;
 function smallValue(node, value, label, angle){
@@ -1897,9 +1998,9 @@ function emptyCategory(){
   emptyBand('لا توجد محطات في تصنيف «'+CATS[catIdx]+'» بعد.');
   freqEl.textContent='—';
   infoSliderCtl.set(0); el('infoPanel').hidden=true;
-  stKnob.setAttribute('aria-valuenow','0');
-  stKnob.setAttribute('aria-valuetext','لا محطات في هذا التصنيف');
-  paintAngle(stKnob,0);
+  stKnob && stKnob.setAttribute('aria-valuenow','0');
+  stKnob && stKnob.setAttribute('aria-valuetext','لا محطات في هذا التصنيف');
+  if(stKnob) paintAngle(stKnob,0);
   if(bar)bar.style.width='0%';
 }
 function rebuildPool(){
@@ -1924,7 +2025,8 @@ function applyCategory(next){
   catIdx=next; subIdx=0;
   rebuildPool();
 }
-const infoSliderCtl=sliderInit(el('infoSlider'), el('infoSliderRead'), ()=>2, i=>i?'مفتوح':'مغلق', i=>{ el('infoPanel').hidden=!i; if(i) showDetails(STATIONS[station].tracks[track]); });
+const infoSliderCtl=sliderInit(el('infoSlider'), el('infoSliderRead'), ()=>isReligiousStation()?3:2, i=>isReligiousStation()?['أجزاء','أحزاب','سور'][i]:(i?'مفتوح':'مغلق'), i=>{ infoMode=i; el('infoPanel').hidden=isReligiousStation()?false:!i; showDetails(STATIONS[station].tracks[track]); });
+infoCtlReady=true;
 infoSliderCtl.set(0);
 window.addEventListener('load',()=>{ setTimeout(()=>{ try{ settleLayout(); }catch(e){} }, 800); });
 window.addEventListener('resize',()=>{ try{ layoutScale(); bowKick(60); }catch(e){} try{ bandKey=''; refreshBand(); }catch(e){} });
