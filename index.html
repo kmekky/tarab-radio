@@ -1189,6 +1189,7 @@ function renderScale(){
    is a small hop; the font only shrinks when even the top row has no room. */
 function settleLayout(){
   if(!scaleTrackEl || !scale) return;
+  if(performance.now() < bowStop) return;
   const tags=[...scale.querySelectorAll('.station-tag')];
   if(tags.length<2) return;
   const lensEl=document.getElementById('needle');
@@ -1914,6 +1915,7 @@ function applyCategory(next){
 }
 const infoSliderCtl=sliderInit(el('infoSlider'), el('infoSliderRead'), ()=>2, i=>i?'مفتوح':'مغلق', i=>{ el('infoPanel').hidden=!i; if(i) showDetails(STATIONS[station].tracks[track]); });
 infoSliderCtl.set(0);
+window.addEventListener('load',()=>{ setTimeout(()=>{ try{ settleLayout(); }catch(e){} }, 800); });
 window.addEventListener('resize',()=>{ try{ layoutScale(); bowKick(60); }catch(e){} try{ bandKey=''; refreshBand(); }catch(e){} });
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ try{ layoutScale(); bowKick(60); }catch(e){} });
 function nearestStation(f){
