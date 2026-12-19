@@ -113,11 +113,11 @@
   }
   .dial{
     position:relative;
-    flex:0 0 108px;
+    flex:0 0 126px;
     perspective:560px;
     touch-action:pan-y;
     cursor:grab;
-    height:108px;
+    height:126px;
     border-radius:0;
     background:none;
     border:0;
@@ -166,7 +166,7 @@
   }
   .station-tag{
     position:absolute; bottom:7px; transform:translateX(-50%);
-    font-size:clamp(9.6px,2.62vw,10.6px); line-height:1.15;
+    font-size:clamp(8.8px,2.4vw,9.8px); line-height:1.15;
     color:#1d0f03; white-space:nowrap; font-weight:600;
     font-family:'Amiri',serif;
     text-shadow:0 1px 0 rgba(255,251,238,.85), 0 0 1px rgba(255,251,238,.6);
@@ -175,43 +175,37 @@
   .station-tag.row1{bottom:37px}
   .station-tag.row2{bottom:53px}
   .station-tag.row3{bottom:69px}
-  .station-tag.on{color:#2b190a;font-weight:700;text-shadow:0 1px 0 rgba(255,250,235,.8)}
-  .station-tag.on::after{background:rgba(74,49,21,.85);width:2px;height:9px;top:-11px}
+  .station-tag.on{color:#b3140b;font-weight:700;font-size:clamp(15.5px,4.5vw,18px);letter-spacing:0;text-shadow:0 1px 0 rgba(255,248,236,.95),0 0 8px rgba(255,90,60,.30)}
+  .station-tag.on::after{display:none}
   .station-tag::after{
     content:""; position:absolute; left:50%; top:-9px; width:1px; height:7px;
     background:rgba(74,49,21,.42); transform:translateX(-50%);
   }
-  .needle{
-    position:absolute; top:4px; bottom:36px; width:7px;
+  .needle.lens{
+    position:absolute; left:50%; bottom:10px; width:clamp(96px,25vw,112px); height:clamp(50px,13.6vw,58px);
+    transform:translateX(-50%); border-radius:13px; opacity:1; z-index:5; pointer-events:none;
     background:
-      linear-gradient(90deg,
-        rgba(54,8,4,.96) 0%, rgba(146,24,16,.96) 15%,
-        rgba(255,104,82,.42) 29%, rgba(255,232,222,.52) 38%,
-        rgba(222,56,40,.82) 52%, rgba(156,26,16,.96) 82%, rgba(46,6,3,.96) 100%),
-      linear-gradient(180deg,#ff6b55 0%,#d63a29 32%,#b02517 64%,#7d150d 100%);
-    border-radius:2px 2px 3px 3px;
+      linear-gradient(158deg, rgba(255,255,255,.40) 0%, rgba(255,255,255,.13) 16%, rgba(255,255,255,0) 44%),
+      radial-gradient(120% 175% at 13% 2%, rgba(255,255,255,.55), rgba(255,255,255,0) 48%),
+      radial-gradient(95% 130% at 88% 108%, rgba(255,255,255,.20), rgba(255,255,255,0) 60%),
+      linear-gradient(180deg, rgba(255,252,240,.05), rgba(110,82,36,.05));
     box-shadow:
-      inset 0 0 0 .5px rgba(255,226,216,.30),
-      inset 1px 0 2px rgba(0,0,0,.45),
-      inset -1px 0 2px rgba(255,255,255,.28),
-      0 2px 4px rgba(0,0,0,.45),
-      0 0 10px rgba(255,86,64,.50),
-      0 0 3px rgba(255,200,180,.45);
-    transform:translateX(-50%);
-    z-index:5;
-    opacity:0;
-    transition:left .55s cubic-bezier(.22,.9,.25,1), opacity .45s ease;
+      0 0 0 3.5px #bb9155,
+      0 0 0 4.5px #6f5024,
+      0 0 0 6px rgba(243,218,166,.55),
+      inset 0 0 0 1.5px rgba(255,255,255,.80),
+      inset 0 2px 5px rgba(255,255,255,.55),
+      inset 0 -9px 16px rgba(86,58,20,.24),
+      0 6px 16px rgba(0,0,0,.45);
+    backdrop-filter:brightness(1.28) contrast(1.10) saturate(1.08);
+    -webkit-backdrop-filter:brightness(1.28) contrast(1.10) saturate(1.08);
   }
-  .needle::before{ /* narrow specular down the acrylic */
-    content:""; position:absolute; left:2px; top:3px; bottom:9px; width:1.5px; border-radius:1px;
-    background:linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.35) 55%, rgba(255,255,255,.70));
-    opacity:.85;
+  .needle.lens::after{
+    content:""; position:absolute; left:8%; top:9%; width:42%; height:26%; border-radius:50%;
+    background:linear-gradient(120deg, rgba(255,255,255,.95), rgba(255,255,255,.18));
+    filter:blur(1.8px); transform:rotate(-9deg);
   }
-  .needle::after{ /* weighted foot */
-    content:""; position:absolute; left:-4px; right:-4px; bottom:-3px; height:8px; border-radius:4px;
-    background:linear-gradient(180deg,#ff8772 0%,#cf3527 55%,#7d1710 100%);
-    box-shadow:0 2px 4px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 1px rgba(0,0,0,.45);
-  }
+  .screen.lit .needle.lens{opacity:1}
   .dial-lamp{
     position:absolute; inset:0; pointer-events:none;
     background:radial-gradient(70% 130% at 50% 118%, rgba(255,168,60,.42), rgba(255,168,60,0) 72%);
@@ -397,16 +391,18 @@
   .dial-cell{display:grid;grid-template-rows:13px var(--ctlH) 14px;justify-items:center;align-items:center;min-width:0;flex:1 1 0;padding:0 1px}
   .dial-cell .knob{width:clamp(34px,9.8vw,44px);height:clamp(34px,9.8vw,44px);margin:1px 0}
   .dial-cell .knob-face{width:clamp(26px,7.4vw,33px);height:clamp(26px,7.4vw,33px)}
-  .switch-cell .pwr{position:relative;display:block;width:clamp(30px,8.6vw,38px);height:clamp(36px,10.2vw,46px);margin:1px 0;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .switch-cell .pwr{position:relative;display:block;width:clamp(30px,8.6vw,38px);height:clamp(34px,9.6vw,42px);margin:1px 0;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   .switch-cell .pwr:focus-visible{outline:2px solid #efc988;outline-offset:2px;border-radius:6px}
-  .pwr-plate{position:absolute;inset:0;border-radius:6px;background:linear-gradient(180deg,#e9dfc8,#ddd2b6);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 3px rgba(0,0,0,.4)}
-  .pwr-body{position:absolute;left:1.5px;right:1.5px;top:6px;height:22px;border-radius:4px;background:linear-gradient(180deg,#f9f3e3,#f0e7d2 62%,#e4d9be);box-shadow:inset 0 1px 0 #ffffff,inset 0 -2px 3px rgba(150,132,98,.35),0 1px 2px rgba(0,0,0,.28);direction:ltr;display:flex;align-items:flex-end;justify-content:center;gap:1.5px;padding:0 1px 4px}
-  .pwr-k{position:relative;flex:0 0 auto;width:7px;height:6px;border-radius:2px 2px 1px 1px;background:linear-gradient(180deg,#fffefa,#f8f2e2 52%,#ece2ca);box-shadow:inset 0 1px 0 #ffffff,inset 1px 0 0 rgba(255,255,255,.7),inset -1px 0 0 rgba(150,132,98,.4),0 2px 2px rgba(0,0,0,.3);transition:transform .1s ease,box-shadow .1s ease,background .1s ease}
-  .pwr-k::after{content:"";position:absolute;left:0;right:0;bottom:-2.5px;height:2.5px;border-radius:0 0 1px 1px;background:linear-gradient(180deg,#ded3b7,#c6b995);box-shadow:0 1px 1px rgba(0,0,0,.25)}
-  .pwr-lamp{position:relative;flex:0 0 auto;margin-left:1px;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#5a2018,#2a0d07 78%);box-shadow:0 0 0 1.5px #e6dfcc,0 0 0 2.4px rgba(140,122,88,.55),inset 0 0 1px rgba(0,0,0,.9);transition:background .16s,box-shadow .16s}
-  .pwr.on .pwr-kp{transform:translateY(2.5px);background:linear-gradient(180deg,#e3d8bd,#d6c9a6 55%,#c8ba95);box-shadow:inset 0 2px 3px rgba(0,0,0,.38),inset 0 -1px 0 rgba(255,255,255,.35),0 1px 1px rgba(0,0,0,.25),0 0 5px 1.5px rgba(60,45,20,.28)}
-  .pwr.on .pwr-kp::after{height:1px;bottom:-1px;background:#cdc1a0}
-  .pwr.on .pwr-lamp{background:radial-gradient(circle at 40% 35%,#ffd6bc,#ff4a20 55%,#bd1a06);box-shadow:0 0 0 1.5px #eee7d4,0 0 0 2.4px rgba(140,122,88,.55),0 0 8px rgba(255,70,30,.95)}
+  .pwr-plate{position:absolute;inset:0;border-radius:5px;background:linear-gradient(180deg,#4b341c,#2b1c0d);box-shadow:inset 0 1px 0 rgba(255,232,196,.28),inset 0 -2px 4px rgba(0,0,0,.65),0 1px 3px rgba(0,0,0,.5)}
+  .pwr-key{position:absolute;left:4px;right:4px;top:5px;bottom:5px;border-radius:4px;
+    background:linear-gradient(180deg,#8d6031 0%,#714a24 42%,#523318 100%);
+    box-shadow:inset 0 1px 0 rgba(255,228,186,.5),inset 0 -2px 3px rgba(0,0,0,.45),0 2px 3px rgba(0,0,0,.55);
+    transition:transform .1s ease, box-shadow .1s ease, background .1s ease}
+  .pwr-key::after{content:"";position:absolute;left:5px;right:5px;top:46%;height:1px;background:rgba(255,222,175,.35);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+  .pwr.on .pwr-key{transform:translateY(1.6px);background:linear-gradient(180deg,#5f3f20 0%,#4a3016 50%,#33200e 100%);box-shadow:inset 0 2px 4px rgba(0,0,0,.62),0 1px 0 rgba(255,228,186,.22)}
+  .pwr-read{display:inline-flex;align-items:center;justify-content:center;gap:3px}
+  .pwr-lamp{width:5px;height:5px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#5a2018,#2a0d07 78%);box-shadow:0 0 0 1.5px #e6dfcc,0 0 0 2.4px rgba(140,122,88,.55),inset 0 0 1px rgba(0,0,0,.9);transition:background .16s,box-shadow .16s}
+  .pwr-read.on .pwr-lamp{background:radial-gradient(circle at 40% 35%,#ffd6bc,#ff4a20 55%,#bd1a06);box-shadow:0 0 0 1.5px #eee7d4,0 0 0 2.4px rgba(140,122,88,.55),0 0 8px rgba(255,70,30,.95)}
   .speaker .cone{
     position:absolute; left:50%; top:50%; width:clamp(24px,7vw,30px); height:clamp(24px,7vw,30px); border-radius:50%; z-index:2;
     transform:translate(-50%,-50%) scale(calc(.74 + var(--pulse,0) * .28));
@@ -523,7 +519,7 @@
     <div class="dial" id="dial">
       <div class="scale" id="scale"></div>
       <div class="dial-lamp"></div>
-      <div class="needle" id="needle" style="left:50%"></div>
+      <div class="needle lens" id="needle" aria-hidden="true"></div>
     </div>
 
     <div class="panel">
@@ -540,7 +536,7 @@
     </div>
 
     <div class="dials-row" aria-label="مقابض الراديو">
-      <div class="dial-cell switch-cell"><div class="knob-label">التشغيل</div><button class="pwr" id="powerKnob" type="button" role="switch" aria-checked="false" aria-label="التشغيل"><span class="pwr-plate" aria-hidden="true"></span><span class="pwr-body" aria-hidden="true"><span class="pwr-k"></span><span class="pwr-k pwr-kp"></span><span class="pwr-k"></span><span class="pwr-lamp"></span></span></button><output class="dial-read" id="powerKnobRead">متوقف</output></div>
+      <div class="dial-cell switch-cell"><div class="knob-label">التشغيل</div><button class="pwr" id="powerKnob" type="button" role="switch" aria-checked="false" aria-label="التشغيل"><span class="pwr-plate" aria-hidden="true"></span><span class="pwr-key" aria-hidden="true"></span></button><output class="dial-read pwr-read" id="powerKnobOut"><span class="pwr-lamp" aria-hidden="true"></span><span id="powerKnobRead">لا يعمل</span></output></div>
       <div class="dial-cell"><div class="knob-label">المحطات</div><div class="knob" id="stKnob" role="slider" tabindex="0" aria-label="مقبض المحطات" aria-valuemin="1" aria-valuemax="16" aria-valuenow="1"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="stKnobRead">94.9</output></div>
       <div class="dial-cell"><div class="knob-label">السابقة</div><div class="knob" id="prevKnob" role="slider" tabindex="0" aria-label="الأغنية السابقة" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="prevKnobRead">السابقة</output></div>
       <div class="dial-cell"><div class="knob-label">التالية</div><div class="knob" id="nextKnob" role="slider" tabindex="0" aria-label="الأغنية التالية" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><span class="knob-face" aria-hidden="true"></span><span class="knob-ref" aria-hidden="true"></span></div><output class="dial-read" id="nextKnobRead">التالية</output></div>
@@ -583,7 +579,7 @@ const STATIONS = [
     {title:"الهوان وياك معزة", dur:343, url:"https://archive.org/download/elhawen-tessgilette-zemene/%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8%20%D9%80%20%D8%A7%D9%84%D9%87%D9%88%D8%A7%D9%86%20%D9%88%D9%8A%D8%A7%D9%83%20%D9%85%D8%B9%D8%B2%D8%A9.mp3", mirrors:["https://dn601303.us.archive.org/0/items/elhawen-tessgilette-zemene/%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8%20%D9%80%20%D8%A7%D9%84%D9%87%D9%88%D8%A7%D9%86%20%D9%88%D9%8A%D8%A7%D9%83%20%D9%85%D8%B9%D8%B2%D8%A9.mp3"]},
     {title:"حبيب القلب", dur:491, url:"https://archive.org/download/habib-el9alb-tessgilette-zemene_201511/%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8%20%D9%80%20%D8%AD%D8%A8%D9%8A%D8%A8%20%D8%A7%D9%84%D9%82%D9%84%D8%A8.mp3", mirrors:["https://dn801305.us.archive.org/0/items/habib-el9alb-tessgilette-zemene_201511/%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8%20%D9%80%20%D8%AD%D8%A8%D9%8A%D8%A8%20%D8%A7%D9%84%D9%82%D9%84%D8%A8.mp3"]},
     {title:"إمتى الزمان", dur:351, url:"https://archive.org/download/emtazzamen-tessgilette-zemene/%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8%20%D9%80%20%D8%A5%D9%85%D8%AA%D9%89%20%D8%A7%D9%84%D8%B2%D9%85%D8%A7%D9%86.mp3", mirrors:["https://dn601307.us.archive.org/0/items/emtazzamen-tessgilette-zemene/%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8%20%D9%80%20%D8%A5%D9%85%D8%AA%D9%89%20%D8%A7%D9%84%D8%B2%D9%85%D8%A7%D9%86.mp3"]},
-    {title:"فين طريقك فين تسجيل مطول بالمقدمة الموسيقية - محمد عبد الوهاب", dur:531, url:"https://archive.org/download/14FinTariquak-tessgilette-zemene/14%20fin%20tariquak.mp3", mirrors:["https://dn601209.us.archive.org/0/items/14FinTariquak-tessgilette-zemene/14%20fin%20tariquak.mp3"]},
+    {title:"فين طريقك (تسجيل مطول بالمقدمة الموسيقية)", dur:531, url:"https://archive.org/download/14FinTariquak-tessgilette-zemene/14%20fin%20tariquak.mp3", mirrors:["https://dn601209.us.archive.org/0/items/14FinTariquak-tessgilette-zemene/14%20fin%20tariquak.mp3"]},
   ]},
   {name:"نجاة الصغيرة",cat:"عربي",short:"نجاة",tracks:[
     {title:"فاكرة", dur:603, url:"https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20-%20Fakra%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D9%81%D8%A7%D9%83%D8%B1%D8%A9.mp3", mirrors:["https://ia801803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20-%20Fakra%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D9%81%D8%A7%D9%83%D8%B1%D8%A9.mp3", "https://ia601803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20-%20Fakra%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D9%81%D8%A7%D9%83%D8%B1%D8%A9.mp3"]},
@@ -593,8 +589,7 @@ const STATIONS = [
     {title:"أنا بعشق البحر", dur:338, url:"https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A7%D9%86%D8%A7%20%D8%A8%D8%B9%D8%B4%D9%82%20%D8%A7%D9%84%D8%A8%D8%AD%D8%B1.mp3", mirrors:["https://ia801803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A7%D9%86%D8%A7%20%D8%A8%D8%B9%D8%B4%D9%82%20%D8%A7%D9%84%D8%A8%D8%AD%D8%B1.mp3", "https://ia601803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A7%D9%86%D8%A7%20%D8%A8%D8%B9%D8%B4%D9%82%20%D8%A7%D9%84%D8%A8%D8%AD%D8%B1.mp3"]},
     {title:"الطير المسافر", dur:587, url:"https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20songs%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A7%D9%84%D8%B7%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1.mp3", mirrors:["https://ia801803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20songs%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A7%D9%84%D8%B7%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1.mp3", "https://ia601803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20songs%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D8%A7%D9%84%D8%B7%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1.mp3"]},
     {title:"القريب منك بعيد", dur:701, url:"https://archive.org/download/najat-al-saghira/%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%B1%D9%8A%D8%A8%20%D9%85%D9%86%D9%83%20%D8%A8%D8%B9%D9%8A%D8%AF%20Najat%20Al%20Saghira.mp3", mirrors:["https://ia801803.us.archive.org/18/items/najat-al-saghira/%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%B1%D9%8A%D8%A8%20%D9%85%D9%86%D9%83%20%D8%A8%D8%B9%D9%8A%D8%AF%20Najat%20Al%20Saghira.mp3", "https://ia601803.us.archive.org/18/items/najat-al-saghira/%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%B1%D9%8A%D8%A8%20%D9%85%D9%86%D9%83%20%D8%A8%D8%B9%D9%8A%D8%AF%20Najat%20Al%20Saghira.mp3"]},
-    {title:"Najat Al Saghira - نجاة الصغيرة - قريبة منسية", dur:440, url:"https://archive.org/download/najat-al-saghira/Najat%20Al%20Saghira%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D9%82%D8%B1%D9%8A%D8%A8%D8%A9%20%D9%85%D9%86%D8%B3%D9%8A%D8%A9.mp3", mirrors:["https://ia801803.us.archive.org/18/items/najat-al-saghira/Najat%20Al%20Saghira%20-%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20-%20%D9%82%D8%B1%D9%8A%D8%A8%D8%A9%20%D9%85%D9%86%D8%B3%D9%8A%D8%A9.mp3"]},
-    {title:"أجمل أغنية من نجاة الصغيرة الطير المسافر Najat Al Saghira - El ter El Mesafer", dur:581, url:"https://archive.org/download/najat-al-saghira/%D8%A3%D8%AC%D9%85%D9%84%20%D8%A3%D8%BA%D9%86%D9%8A%D8%A9%20%D9%85%D9%86%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B7%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1%20Najat%20Al%20Saghira%20-%20El%20ter%20El%20Mesafer.mp3", mirrors:["https://ia801803.us.archive.org/18/items/najat-al-saghira/%D8%A3%D8%AC%D9%85%D9%84%20%D8%A3%D8%BA%D9%86%D9%8A%D8%A9%20%D9%85%D9%86%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B7%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1%20Najat%20Al%20Saghira%20-%20El%20ter%20El%20Mesafer.mp3"]},
+    {title:"الطير المسافر (تسجيل آخر)", dur:581, url:"https://archive.org/download/najat-al-saghira/%D8%A3%D8%AC%D9%85%D9%84%20%D8%A3%D8%BA%D9%86%D9%8A%D8%A9%20%D9%85%D9%86%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B7%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1%20Najat%20Al%20Saghira%20-%20El%20ter%20El%20Mesafer.mp3", mirrors:["https://ia801803.us.archive.org/18/items/najat-al-saghira/%D8%A3%D8%AC%D9%85%D9%84%20%D8%A3%D8%BA%D9%86%D9%8A%D8%A9%20%D9%85%D9%86%20%D9%86%D8%AC%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B7%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1%20Najat%20Al%20Saghira%20-%20El%20ter%20El%20Mesafer.mp3"]},
   ]},
   {name:"فريد الأطرش",cat:"عربي",short:"فريد",lic:"CC0 1.0",tracks:[
     {title:"الليلة النور هل علينا", dur:483, url:"https://archive.org/download/EllilaEnnourhall-TessgiletteZemene/%D8%A7%D9%84%D9%8A%D9%84%D9%87%20%D8%A7%D9%84%D9%86%D9%88%D8%B1%20%D9%87%D9%84%20%D8%B9%D9%84%D9%8A%D9%86%D8%A7.mp3", mirrors:["https://dn801205.us.archive.org/0/items/EllilaEnnourhall-TessgiletteZemene/%D8%A7%D9%84%D9%8A%D9%84%D9%87%20%D8%A7%D9%84%D9%86%D9%88%D8%B1%20%D9%87%D9%84%20%D8%B9%D9%84%D9%8A%D9%86%D8%A7.mp3"]},
@@ -604,28 +599,27 @@ const STATIONS = [
     {title:"الربيع (تسجيل إذاعي مطوّل)", dur:1474, url:"https://archive.org/download/aderabe3-tessgilette-zemene/%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20%D9%80%20%D8%A7%D9%84%D8%B1%D8%A8%D9%8A%D8%B9%20%28%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D8%A5%D8%B0%D8%A7%D8%B9%D9%8A%20%D9%85%D8%B7%D9%88%D9%84%29.mp3", mirrors:["https://dn801301.us.archive.org/0/items/aderabe3-tessgilette-zemene/%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20%D9%80%20%D8%A7%D9%84%D8%B1%D8%A8%D9%8A%D8%B9%20%28%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D8%A5%D8%B0%D8%A7%D8%B9%D9%8A%20%D9%85%D8%B7%D9%88%D9%84%29.mp3"]},
     {title:"من يوم جفاكي", dur:390, url:"https://archive.org/download/farid_alatrach_min_youm_jafaki_vinyl_lp/%D9%85%D9%86%20%D9%8A%D9%88%D9%85%20%D8%AC%D9%81%D8%A7%D9%83%D9%89.mp3", mirrors:["https://ia801502.us.archive.org/28/items/farid_alatrach_min_youm_jafaki_vinyl_lp/%D9%85%D9%86%20%D9%8A%D9%88%D9%85%20%D8%AC%D9%81%D8%A7%D9%83%D9%89.mp3", "https://ia601502.us.archive.org/28/items/farid_alatrach_min_youm_jafaki_vinyl_lp/%D9%85%D9%86%20%D9%8A%D9%88%D9%85%20%D8%AC%D9%81%D8%A7%D9%83%D9%89.mp3"]},
     {title:"أوبريت الشرق والغرب", dur:876, url:"https://archive.org/download/chark-gharb-tessgilette-zemene_202307/%D8%A7%D9%88%D8%A8%D8%B1%D9%8A%D8%AA%20-%20%D8%A7%D9%84%D8%B4%D8%B1%D9%82%20%D9%88%D8%A7%D9%84%D8%BA%D8%B1%D8%A8%20-%20%D9%83%D9%84%D9%85%D8%A7%D8%AA%20%D8%B5%D8%A7%D9%84%D8%AD%20%D8%AC%D9%88%D8%AF%D8%AA%20-%20%20%D9%81%D8%B1%D9%8A%D8%AF%D8%A7%D9%84%D8%A7%D8%B7%D8%B1%D8%B4%20%40%20%D8%B4%D8%A7%D9%81%D9%8A%D8%A9%20%D8%A7%D8%AD%D9%85%D8%AF%20%201949.mp3", mirrors:["https://dn801307.us.archive.org/0/items/chark-gharb-tessgilette-zemene_202307/%D8%A7%D9%88%D8%A8%D8%B1%D9%8A%D8%AA%20-%20%D8%A7%D9%84%D8%B4%D8%B1%D9%82%20%D9%88%D8%A7%D9%84%D8%BA%D8%B1%D8%A8%20-%20%D9%83%D9%84%D9%85%D8%A7%D8%AA%20%D8%B5%D8%A7%D9%84%D8%AD%20%D8%AC%D9%88%D8%AF%D8%AA%20-%20%20%D9%81%D8%B1%D9%8A%D8%AF%D8%A7%D9%84%D8%A7%D8%B7%D8%B1%D8%B4%20%40%20%D8%B4%D8%A7%D9%81%D9%8A%D8%A9%20%D8%A7%D8%AD%D9%85%D8%AF%20%201949.mp3"]},
-    {title:"فريد الأطرش فريد غصن يحيى اللبابيدى حفل 31 5 1959 م", dur:420, url:"https://archive.org/download/yaretni-teer-tessgilette-zemene/%D9%8A%D8%A7%D8%B1%D9%8A%D8%AA%D9%86%D9%89%20%D8%B7%D9%8A%D8%B1%20-%20%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20-%20%D9%81%D8%B1%D9%8A%D8%AF%20%D8%BA%D8%B5%D9%86%20-%20%20%D9%8A%D8%AD%D9%8A%D9%89%20%D8%A7%D9%84%D9%84%D8%A8%D8%A7%D8%A8%D9%8A%D8%AF%D9%89%20%D8%AD%D9%81%D9%84%2031-5-1959%20%D9%858.mp3", mirrors:["https://dn601709.us.archive.org/0/items/yaretni-teer-tessgilette-zemene/%D9%8A%D8%A7%D8%B1%D9%8A%D8%AA%D9%86%D9%89%20%D8%B7%D9%8A%D8%B1%20-%20%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20-%20%D9%81%D8%B1%D9%8A%D8%AF%20%D8%BA%D8%B5%D9%86%20-%20%20%D9%8A%D8%AD%D9%8A%D9%89%20%D8%A7%D9%84%D9%84%D8%A8%D8%A7%D8%A8%D9%8A%D8%AF%D9%89%20%D8%AD%D9%81%D9%84%2031-5-1959%20%D9%858.mp3"]},
-    {title:"(اشتقتلك و حبيب حياتنا كلنا) ح عيد النصر من بور سعيد 23 12 1963 م", dur:2002, url:"https://archive.org/download/farid-tessgilette-zemene_202209/%D9%88%D8%B5%D9%84%D8%A9%20%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%20%28%D8%A7%D8%B4%D8%AA%D9%82%D8%AA%D9%84%D9%83%20%D9%88%20%D8%AD%D8%A8%D9%8A%D8%A8%20%D8%AD%D9%8A%D8%A7%D8%AA%D9%86%D8%A7%20%D9%83%D9%84%D9%86%D8%A7%29%20%D8%AD%20%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D9%86%D8%B5%D8%B1%20%D9%85%D9%86%20%D8%A8%D9%88%D8%B1%20%D8%B3%D8%B9%D9%8A%D8%AF%2023-12-1963%20%D9%85134.mp3", mirrors:["https://dn601302.us.archive.org/0/items/farid-tessgilette-zemene_202209/%D9%88%D8%B5%D9%84%D8%A9%20%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%20%28%D8%A7%D8%B4%D8%AA%D9%82%D8%AA%D9%84%D9%83%20%D9%88%20%D8%AD%D8%A8%D9%8A%D8%A8%20%D8%AD%D9%8A%D8%A7%D8%AA%D9%86%D8%A7%20%D9%83%D9%84%D9%86%D8%A7%29%20%D8%AD%20%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D9%86%D8%B5%D8%B1%20%D9%85%D9%86%20%D8%A8%D9%88%D8%B1%20%D8%B3%D8%B9%D9%8A%D8%AF%2023-12-1963%20%D9%85134.mp3"]},
-    {title:"(حكاية غرامى) مأمون الشناوي ح س ريفولي 23 04 1960 لمنكوبي أغادير م", dur:2989, url:"https://archive.org/download/farid-tessgilette-zemene_20220929/%D9%88%D8%B5%D9%84%D8%A9%20%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%20%28%D8%AD%D9%83%D8%A7%D9%8A%D8%A9%20%D8%BA%D8%B1%D8%A7%D9%85%D9%89%29%20-%20%D9%85%D8%A3%D9%85%D9%88%D9%86%20%D8%A7%D9%84%D8%B4%D9%86%D8%A7%D9%88%D9%8A%20%D8%AD%20%D8%B3%20%D8%B1%D9%8A%D9%81%D9%88%D9%84%D9%8A%2023-04-1960%20%D9%84%D9%85%D9%86%D9%83%D9%88%D8%A8%D9%8A%20%D8%A3%D8%BA%D8%A7%D8%AF%D9%8A%D8%B1%20%D9%85134.mp3", mirrors:["https://dn801305.us.archive.org/0/items/farid-tessgilette-zemene_20220929/%D9%88%D8%B5%D9%84%D8%A9%20%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%20%28%D8%AD%D9%83%D8%A7%D9%8A%D8%A9%20%D8%BA%D8%B1%D8%A7%D9%85%D9%89%29%20-%20%D9%85%D8%A3%D9%85%D9%88%D9%86%20%D8%A7%D9%84%D8%B4%D9%86%D8%A7%D9%88%D9%8A%20%D8%AD%20%D8%B3%20%D8%B1%D9%8A%D9%81%D9%88%D9%84%D9%8A%2023-04-1960%20%D9%84%D9%85%D9%86%D9%83%D9%88%D8%A8%D9%8A%20%D8%A3%D8%BA%D8%A7%D8%AF%D9%8A%D8%B1%20%D9%85134.mp3"]},
-    {title:"إسماعيل الحبروك فريد الأطرش ح نادي الضباط 17 04 1958 ف", dur:658, url:"https://archive.org/download/farid-tessgilette-zemene_20230801/%D9%88%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%B9%D9%86%D9%8A%D9%83%D9%8A%20-%20%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20-%20%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84%20%D8%A7%D9%84%D8%AD%D8%A8%D8%B1%D9%88%D9%83%20-%20%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20%D8%AD%20%D9%86%D8%A7%D8%AF%D9%8A%20%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%B7%2017-04-1958%20%D9%81163.mp3", mirrors:["https://dn801705.us.archive.org/0/items/farid-tessgilette-zemene_20230801/%D9%88%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%B9%D9%86%D9%8A%D9%83%D9%8A%20-%20%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20-%20%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84%20%D8%A7%D9%84%D8%AD%D8%A8%D8%B1%D9%88%D9%83%20-%20%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20%D8%AD%20%D9%86%D8%A7%D8%AF%D9%8A%20%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%B7%2017-04-1958%20%D9%81163.mp3"]},
+    {title:"ياريتني طير (حفلة 31-5-1959)", dur:420, url:"https://archive.org/download/yaretni-teer-tessgilette-zemene/%D9%8A%D8%A7%D8%B1%D9%8A%D8%AA%D9%86%D9%89%20%D8%B7%D9%8A%D8%B1%20-%20%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20-%20%D9%81%D8%B1%D9%8A%D8%AF%20%D8%BA%D8%B5%D9%86%20-%20%20%D9%8A%D8%AD%D9%8A%D9%89%20%D8%A7%D9%84%D9%84%D8%A8%D8%A7%D8%A8%D9%8A%D8%AF%D9%89%20%D8%AD%D9%81%D9%84%2031-5-1959%20%D9%858.mp3", mirrors:["https://dn601709.us.archive.org/0/items/yaretni-teer-tessgilette-zemene/%D9%8A%D8%A7%D8%B1%D9%8A%D8%AA%D9%86%D9%89%20%D8%B7%D9%8A%D8%B1%20-%20%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20-%20%D9%81%D8%B1%D9%8A%D8%AF%20%D8%BA%D8%B5%D9%86%20-%20%20%D9%8A%D8%AD%D9%8A%D9%89%20%D8%A7%D9%84%D9%84%D8%A8%D8%A7%D8%A8%D9%8A%D8%AF%D9%89%20%D8%AD%D9%81%D9%84%2031-5-1959%20%D9%858.mp3"]},
+    {title:"اشتقتلك (حفلة بور سعيد 23-12-1963)", dur:2002, url:"https://archive.org/download/farid-tessgilette-zemene_202209/%D9%88%D8%B5%D9%84%D8%A9%20%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%20%28%D8%A7%D8%B4%D8%AA%D9%82%D8%AA%D9%84%D9%83%20%D9%88%20%D8%AD%D8%A8%D9%8A%D8%A8%20%D8%AD%D9%8A%D8%A7%D8%AA%D9%86%D8%A7%20%D9%83%D9%84%D9%86%D8%A7%29%20%D8%AD%20%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D9%86%D8%B5%D8%B1%20%D9%85%D9%86%20%D8%A8%D9%88%D8%B1%20%D8%B3%D8%B9%D9%8A%D8%AF%2023-12-1963%20%D9%85134.mp3", mirrors:["https://dn601302.us.archive.org/0/items/farid-tessgilette-zemene_202209/%D9%88%D8%B5%D9%84%D8%A9%20%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%20%28%D8%A7%D8%B4%D8%AA%D9%82%D8%AA%D9%84%D9%83%20%D9%88%20%D8%AD%D8%A8%D9%8A%D8%A8%20%D8%AD%D9%8A%D8%A7%D8%AA%D9%86%D8%A7%20%D9%83%D9%84%D9%86%D8%A7%29%20%D8%AD%20%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D9%86%D8%B5%D8%B1%20%D9%85%D9%86%20%D8%A8%D9%88%D8%B1%20%D8%B3%D8%B9%D9%8A%D8%AF%2023-12-1963%20%D9%85134.mp3"]},
+    {title:"حكاية غرامي (حفلة ريفولي 23-4-1960)", dur:2989, url:"https://archive.org/download/farid-tessgilette-zemene_20220929/%D9%88%D8%B5%D9%84%D8%A9%20%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%20%28%D8%AD%D9%83%D8%A7%D9%8A%D8%A9%20%D8%BA%D8%B1%D8%A7%D9%85%D9%89%29%20-%20%D9%85%D8%A3%D9%85%D9%88%D9%86%20%D8%A7%D9%84%D8%B4%D9%86%D8%A7%D9%88%D9%8A%20%D8%AD%20%D8%B3%20%D8%B1%D9%8A%D9%81%D9%88%D9%84%D9%8A%2023-04-1960%20%D9%84%D9%85%D9%86%D9%83%D9%88%D8%A8%D9%8A%20%D8%A3%D8%BA%D8%A7%D8%AF%D9%8A%D8%B1%20%D9%85134.mp3", mirrors:["https://dn801305.us.archive.org/0/items/farid-tessgilette-zemene_20220929/%D9%88%D8%B5%D9%84%D8%A9%20%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%20%28%D8%AD%D9%83%D8%A7%D9%8A%D8%A9%20%D8%BA%D8%B1%D8%A7%D9%85%D9%89%29%20-%20%D9%85%D8%A3%D9%85%D9%88%D9%86%20%D8%A7%D9%84%D8%B4%D9%86%D8%A7%D9%88%D9%8A%20%D8%AD%20%D8%B3%20%D8%B1%D9%8A%D9%81%D9%88%D9%84%D9%8A%2023-04-1960%20%D9%84%D9%85%D9%86%D9%83%D9%88%D8%A8%D9%8A%20%D8%A3%D8%BA%D8%A7%D8%AF%D9%8A%D8%B1%20%D9%85134.mp3"]},
+    {title:"وحياة عنيكي (حفلة نادي الضباط 17-4-1958)", dur:658, url:"https://archive.org/download/farid-tessgilette-zemene_20230801/%D9%88%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%B9%D9%86%D9%8A%D9%83%D9%8A%20-%20%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20-%20%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84%20%D8%A7%D9%84%D8%AD%D8%A8%D8%B1%D9%88%D9%83%20-%20%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20%D8%AD%20%D9%86%D8%A7%D8%AF%D9%8A%20%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%B7%2017-04-1958%20%D9%81163.mp3", mirrors:["https://dn801705.us.archive.org/0/items/farid-tessgilette-zemene_20230801/%D9%88%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%B9%D9%86%D9%8A%D9%83%D9%8A%20-%20%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20-%20%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84%20%D8%A7%D9%84%D8%AD%D8%A8%D8%B1%D9%88%D9%83%20-%20%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20%D8%AD%20%D9%86%D8%A7%D8%AF%D9%8A%20%D8%A7%D9%84%D8%B6%D8%A8%D8%A7%D8%B7%2017-04-1958%20%D9%81163.mp3"]},
     {title:"عش انت ابريل 1972", dur:3060, url:"https://archive.org/download/farid-tessgilette-zemene_20230801_1630/%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20-%20%D8%B9%D8%B4%20%D8%A7%D9%86%D8%AA%20-%20%D8%A7%D8%A8%D8%B1%D9%8A%D9%84%201972.mp3", mirrors:["https://dn801300.us.archive.org/0/items/farid-tessgilette-zemene_20230801_1630/%D9%81%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%B4%20-%20%D8%B9%D8%B4%20%D8%A7%D9%86%D8%AA%20-%20%D8%A7%D8%A8%D8%B1%D9%8A%D9%84%201972.mp3"]},
   ]},
   {name:"عبد الحليم حافظ",cat:"عربي",short:"عبد الحليم",tracks:[
-    {title:"أول مرة", dur:196, url:"https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A2%20Awel%20Marra%20%D8%A3%D9%88%D9%84%20%D9%85%D8%B1%D8%A9%20.mp3", mirrors:["https://ia601509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A2%20Awel%20Marra%20%D8%A3%D9%88%D9%84%20%D9%85%D8%B1%D8%A9%20.mp3", "https://ia801509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A2%20Awel%20Marra%20%D8%A3%D9%88%D9%84%20%D9%85%D8%B1%D8%A9%20.mp3"]},
-    {title:"وحياة قلبي", dur:270, url:"https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A3%20%20Wehyat%20qalby%20%D9%88%D8%AD%D9%8A%D8%A7%D8%A9%20%D9%82%D9%84%D8%A8%D9%8A.mp3", mirrors:["https://ia601509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A3%20%20Wehyat%20qalby%20%D9%88%D8%AD%D9%8A%D8%A7%D8%A9%20%D9%82%D9%84%D8%A8%D9%8A.mp3", "https://ia801509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A3%20%20Wehyat%20qalby%20%D9%88%D8%AD%D9%8A%D8%A7%D8%A9%20%D9%82%D9%84%D8%A8%D9%8A.mp3"]},
-    {title:"أسمر يا أسمراني", dur:268, url:"https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A4%20Asmar%20Ya%20Asmarani%20%20%D8%A3%D8%B3%D9%85%D8%B1%20%D9%8A%D8%A7%20%D8%A7%D8%B3%D9%85%D8%B1%D8%A7%D9%86%D9%8A%20.mp3", mirrors:["https://ia601509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A4%20Asmar%20Ya%20Asmarani%20%20%D8%A3%D8%B3%D9%85%D8%B1%20%D9%8A%D8%A7%20%D8%A7%D8%B3%D9%85%D8%B1%D8%A7%D9%86%D9%8A%20.mp3", "https://ia801509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A4%20Asmar%20Ya%20Asmarani%20%20%D8%A3%D8%B3%D9%85%D8%B1%20%D9%8A%D8%A7%20%D8%A7%D8%B3%D9%85%D8%B1%D8%A7%D9%86%D9%8A%20.mp3"]},
-    {title:"توبة", dur:315, url:"https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/B1%20Toba%20%D8%AA%D9%88%D8%A8%D8%A9.mp3", mirrors:["https://ia601509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/B1%20Toba%20%D8%AA%D9%88%D8%A8%D8%A9.mp3", "https://ia801509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/B1%20Toba%20%D8%AA%D9%88%D8%A8%D8%A9.mp3"]},
-    {title:"ضي القناديل", dur:445, url:"https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A1%20Day%20El%20Kanadil%20%20%D8%B6%D9%8A%20%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%AF%D9%8A%D9%84.mp3", mirrors:["https://ia601509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A1%20Day%20El%20Kanadil%20%20%D8%B6%D9%8A%20%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%AF%D9%8A%D9%84.mp3", "https://ia801509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/A1%20Day%20El%20Kanadil%20%20%D8%B6%D9%8A%20%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%AF%D9%8A%D9%84.mp3"]},
-    {title:"يا قلبي يا خالي", dur:209, url:"https://archive.org/download/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/B2%20Ya%20qalby%20Ya%20Khaly%20%D9%8A%D8%A7%20%D9%82%D9%84%D8%A8%D9%8A%20%D9%8A%D8%A7%20%D8%AE%D8%A7%D9%84%D9%8A%20.mp3", mirrors:["https://ia601509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/B2%20Ya%20qalby%20Ya%20Khaly%20%D9%8A%D8%A7%20%D9%82%D9%84%D8%A8%D9%8A%20%D9%8A%D8%A7%20%D8%AE%D8%A7%D9%84%D9%8A%20.mp3", "https://ia801509.us.archive.org/0/items/ammar-el-shariyi-abdel-halim-hafez-maana-dayman-dayman-d/B2%20Ya%20qalby%20Ya%20Khaly%20%D9%8A%D8%A7%20%D9%82%D9%84%D8%A8%D9%8A%20%D9%8A%D8%A7%20%D8%AE%D8%A7%D9%84%D9%8A%20.mp3"]},
     {title:"Markeb El Ahlam", dur:345, url:"https://archive.org/download/halim-tessgilette-zemene_201508/Markeb%20El%20Ahlam.mp3", mirrors:["https://dn801708.us.archive.org/0/items/halim-tessgilette-zemene_201508/Markeb%20El%20Ahlam.mp3"]},
-    {title:"عبد الحليم حافظ احنا الشعب.تسجيل حفلة.سماعي", dur:510, url:"https://archive.org/download/halim-tessgilette-zemene_201508/%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D8%AD%D9%84%D9%8A%D9%85%20%D8%AD%D8%A7%D9%81%D8%B8%20%D8%A7%D8%AD%D9%86%D8%A7%20%D8%A7%D9%84%D8%B4%D8%B9%D8%A8.%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D8%AD%D9%81%D9%84%D8%A9.%D8%B3%D9%85%D8%A7%D8%B9%D9%8A.MP3", mirrors:["https://dn801708.us.archive.org/0/items/halim-tessgilette-zemene_201508/%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D8%AD%D9%84%D9%8A%D9%85%20%D8%AD%D8%A7%D9%81%D8%B8%20%D8%A7%D8%AD%D9%86%D8%A7%20%D8%A7%D9%84%D8%B4%D8%B9%D8%A8.%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D8%AD%D9%81%D9%84%D8%A9.%D8%B3%D9%85%D8%A7%D8%B9%D9%8A.MP3"]},
+    {title:"أحنا الشعب (تسجيل حفلة)", dur:510, url:"https://archive.org/download/halim-tessgilette-zemene_201508/%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D8%AD%D9%84%D9%8A%D9%85%20%D8%AD%D8%A7%D9%81%D8%B8%20%D8%A7%D8%AD%D9%86%D8%A7%20%D8%A7%D9%84%D8%B4%D8%B9%D8%A8.%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D8%AD%D9%81%D9%84%D8%A9.%D8%B3%D9%85%D8%A7%D8%B9%D9%8A.MP3", mirrors:["https://dn801708.us.archive.org/0/items/halim-tessgilette-zemene_201508/%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D8%AD%D9%84%D9%8A%D9%85%20%D8%AD%D8%A7%D9%81%D8%B8%20%D8%A7%D8%AD%D9%86%D8%A7%20%D8%A7%D9%84%D8%B4%D8%B9%D8%A8.%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D8%AD%D9%81%D9%84%D8%A9.%D8%B3%D9%85%D8%A7%D8%B9%D9%8A.MP3"]},
     {title:"أحبك - حفل 17-1-1966", dur:871, url:"https://archive.org/download/halim-tessgilette-zemene_20150815/%D8%A3%D8%AD%D8%A8%D9%83%20-%20%D8%AD%D9%81%D9%84%2017-1-1966.mp3", mirrors:["https://dn601300.us.archive.org/0/items/halim-tessgilette-zemene_20150815/%D8%A3%D8%AD%D8%A8%D9%83%20-%20%D8%AD%D9%81%D9%84%2017-1-1966.mp3"]},
     {title:"طاير على جناح الحمام", dur:615, url:"https://archive.org/download/halim-tessgilette-zemene_20150815/%D8%B7%D8%A7%D9%8A%D8%B1%20%D8%B9%D9%84%D9%89%20%D8%AC%D9%86%D8%A7%D8%AD%20%D8%A7%D9%84%D8%AD%D9%85%D8%A7%D9%85.mp3", mirrors:["https://dn601300.us.archive.org/0/items/halim-tessgilette-zemene_20150815/%D8%B7%D8%A7%D9%8A%D8%B1%20%D8%B9%D9%84%D9%89%20%D8%AC%D9%86%D8%A7%D8%AD%20%D8%A7%D9%84%D8%AD%D9%85%D8%A7%D9%85.mp3"]},
-    {title:"أبو عيون جريئة .. حليم .. حفلة عام 1958 .. دار الأوبرا", dur:896, url:"https://archive.org/download/halim-tessgilette-zemene_20150817/%D8%A3%D8%A8%D9%88%20%D8%B9%D9%8A%D9%88%D9%86%20%D8%AC%D8%B1%D9%8A%D8%A6%D8%A9%20..%20%D8%AD%D9%84%D9%8A%D9%85%20..%20%D8%AD%D9%81%D9%84%D8%A9%20%D8%B9%D8%A7%D9%85%201958%20..%20%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D8%A3%D9%88%D8%A8%D8%B1%D8%A7.mp3", mirrors:["https://dn801700.us.archive.org/0/items/halim-tessgilette-zemene_20150817/%D8%A3%D8%A8%D9%88%20%D8%B9%D9%8A%D9%88%D9%86%20%D8%AC%D8%B1%D9%8A%D8%A6%D8%A9%20..%20%D8%AD%D9%84%D9%8A%D9%85%20..%20%D8%AD%D9%81%D9%84%D8%A9%20%D8%B9%D8%A7%D9%85%201958%20..%20%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D8%A3%D9%88%D8%A8%D8%B1%D8%A7.mp3"]},
-    {title:"جواب .. حليم .. حفل", dur:501, url:"https://archive.org/download/halim-tessgilette-zemene_20150817/%D8%AC%D9%88%D8%A7%D8%A8%20..%20%D8%AD%D9%84%D9%8A%D9%85%20..%20%D8%AD%D9%81%D9%84.mp3", mirrors:["https://dn801700.us.archive.org/0/items/halim-tessgilette-zemene_20150817/%D8%AC%D9%88%D8%A7%D8%A8%20..%20%D8%AD%D9%84%D9%8A%D9%85%20..%20%D8%AD%D9%81%D9%84.mp3"]},
+    {title:"أبو عيون جريئة (حفلة 1958، دار الأوبرا)", dur:896, url:"https://archive.org/download/halim-tessgilette-zemene_20150817/%D8%A3%D8%A8%D9%88%20%D8%B9%D9%8A%D9%88%D9%86%20%D8%AC%D8%B1%D9%8A%D8%A6%D8%A9%20..%20%D8%AD%D9%84%D9%8A%D9%85%20..%20%D8%AD%D9%81%D9%84%D8%A9%20%D8%B9%D8%A7%D9%85%201958%20..%20%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D8%A3%D9%88%D8%A8%D8%B1%D8%A7.mp3", mirrors:["https://dn801700.us.archive.org/0/items/halim-tessgilette-zemene_20150817/%D8%A3%D8%A8%D9%88%20%D8%B9%D9%8A%D9%88%D9%86%20%D8%AC%D8%B1%D9%8A%D8%A6%D8%A9%20..%20%D8%AD%D9%84%D9%8A%D9%85%20..%20%D8%AD%D9%81%D9%84%D8%A9%20%D8%B9%D8%A7%D9%85%201958%20..%20%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D8%A3%D9%88%D8%A8%D8%B1%D8%A7.mp3"]},
+    {title:"جواب (حفلة)", dur:501, url:"https://archive.org/download/halim-tessgilette-zemene_20150817/%D8%AC%D9%88%D8%A7%D8%A8%20..%20%D8%AD%D9%84%D9%8A%D9%85%20..%20%D8%AD%D9%81%D9%84.mp3", mirrors:["https://dn801700.us.archive.org/0/items/halim-tessgilette-zemene_20150817/%D8%AC%D9%88%D8%A7%D8%A8%20..%20%D8%AD%D9%84%D9%8A%D9%85%20..%20%D8%AD%D9%81%D9%84.mp3"]},
     {title:"أحنا الشعب .. حفلة 20 فبراير 1958 .. دمشق", dur:681, url:"https://archive.org/download/halim-5-tessgilette-zemene/%D8%A3%D8%AD%D9%86%D8%A7%20%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%20..%20%D8%AD%D9%81%D9%84%D8%A9%2020%20%D9%81%D8%A8%D8%B1%D8%A7%D9%8A%D8%B1%201958%20..%20%D8%AF%D9%85%D8%B4%D9%82.mp3", mirrors:["https://dn801703.us.archive.org/0/items/halim-5-tessgilette-zemene/%D8%A3%D8%AD%D9%86%D8%A7%20%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%20..%20%D8%AD%D9%81%D9%84%D8%A9%2020%20%D9%81%D8%A8%D8%B1%D8%A7%D9%8A%D8%B1%201958%20..%20%D8%AF%D9%85%D8%B4%D9%82.mp3"]},
     {title:"حكاية شعب - حفل دمشق 24-2-1960", dur:755, url:"https://archive.org/download/halim-5-tessgilette-zemene/%D8%AD%D9%83%D8%A7%D9%8A%D8%A9%20%D8%B4%D8%B9%D8%A8%20-%20%D8%AD%D9%81%D9%84%20%D8%AF%D9%85%D8%B4%D9%82%2024-2-1960.mp3", mirrors:["https://dn801703.us.archive.org/0/items/halim-5-tessgilette-zemene/%D8%AD%D9%83%D8%A7%D9%8A%D8%A9%20%D8%B4%D8%B9%D8%A8%20-%20%D8%AD%D9%81%D9%84%20%D8%AF%D9%85%D8%B4%D9%82%2024-2-1960.mp3"]},
-    {title:"Ya moula3ine bissahar", dur:707, url:"https://archive.org/download/halim-tessgilette-zemene_202210/%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D8%AD%D9%84%D9%8A%D9%85%20%D8%AD%D8%A7%D9%81%D8%B8-%D9%8A%D8%A7%20%D9%85%D9%88%D9%84%D8%B9%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B3%D9%87%D8%B1%20%28Live%29.mp3", mirrors:["https://dn601706.us.archive.org/0/items/halim-tessgilette-zemene_202210/%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D8%AD%D9%84%D9%8A%D9%85%20%D8%AD%D8%A7%D9%81%D8%B8-%D9%8A%D8%A7%20%D9%85%D9%88%D9%84%D8%B9%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B3%D9%87%D8%B1%20%28Live%29.mp3"]},
+    {title:"يا مولعين بالسهر (حفلة)", dur:707, url:"https://archive.org/download/halim-tessgilette-zemene_202210/%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D8%AD%D9%84%D9%8A%D9%85%20%D8%AD%D8%A7%D9%81%D8%B8-%D9%8A%D8%A7%20%D9%85%D9%88%D9%84%D8%B9%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B3%D9%87%D8%B1%20%28Live%29.mp3", mirrors:["https://dn601706.us.archive.org/0/items/halim-tessgilette-zemene_202210/%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D8%AD%D9%84%D9%8A%D9%85%20%D8%AD%D8%A7%D9%81%D8%B8-%D9%8A%D8%A7%20%D9%85%D9%88%D9%84%D8%B9%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D8%B3%D9%87%D8%B1%20%28Live%29.mp3"]},
+    {title:"أنا وإلا أنت", dur:339, url:"https://archive.org/download/halim-tessgilette-zemene_201508/%D8%A3%D9%86%D8%A7%20%D9%88%D8%A7%D9%84%D8%A7%20%D8%A3%D9%86%D8%AA%20.mp3"},
+    {title:"عدى النهار", dur:344, url:"https://archive.org/download/halim-tessgilette-zemene_201508/%D8%B9%D8%AF%D9%89%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%B1.mp3"},
+    {title:"سواح (حفلة لندن)", dur:888, url:"https://archive.org/download/halim-tessgilette-zemene_201508/%D8%B3%D9%88%D8%A7%D8%AD.....%D8%AD%D9%81%D9%84%D8%A9%20%D9%81%D9%89%20%D8%B1%D9%88%D9%8A%D8%A7%D9%84%20%D8%A7%D9%84%D8%A8%D8%B1%D8%AA%20%D9%87%D9%88%D9%84%20%D9%84%D9%86%D8%AF%D9%86.mp3"},
+    {title:"أهواك (حفلة بورسعيد 1961)", dur:377, url:"https://archive.org/download/halim-5-tessgilette-zemene/%D8%A3%D9%87%D9%88%D8%A7%D9%83%20..%20%D8%AD%D9%81%D9%84%D8%A9%20%D8%A8%D9%88%D8%B1%D8%B3%D8%B9%D9%8A%D8%AF%20..%20%D8%B9%D8%A7%D9%85%201961.mp3"},
+    {title:"على قد الشوق (حفلة 1954)", dur:819, url:"https://archive.org/download/halim-tessgilette-zemene_20150817/%D8%B9%D9%84%D9%89%20%D9%82%D8%AF%20%D8%A7%D9%84%D8%B4%D9%88%D9%82%20..%20%D8%AD%D9%84%D9%8A%D9%85%20..%20%D8%AD%D9%81%D9%84%D8%A9%2025%20%D9%8A%D9%88%D9%84%D9%8A%D8%A9%201954%20..%20%D8%AD%D8%AF%D9%8A%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D9%86%D8%AF%D9%84%D8%B3.mp3"},
   ]},
   {name:"أم كلثوم",cat:"عربي",short:"أم كلثوم",lic:"CC0 1.0",tracks:[
     {title:"الأطلال", dur:2401, url:"https://archive.org/download/oumkalthoum/Al_Atlal.mp3", mirrors:["https://ia903105.us.archive.org/9/items/oumkalthoum/Al_Atlal.mp3", "https://ia803105.us.archive.org/9/items/oumkalthoum/Al_Atlal.mp3"]},
@@ -647,13 +641,11 @@ const STATIONS = [
     {title:"العالم الله", dur:244, url:"https://archive.org/download/Album_AmrDiab_Tamally_Maak_Original_Quality/Al%20Alem%20Alla.ogg", mirrors:["https://ia903209.us.archive.org/4/items/Album_AmrDiab_Tamally_Maak_Original_Quality/Al%20Alem%20Alla.ogg", "https://archive.org/download/Album_AmrDiab_Tamally_Maak_Original_Quality/Al%20Alem%20Alla.mp3"]},
     {title:"سنين", dur:269, url:"https://archive.org/download/Album_AmrDiab_Tamally_Maak_Original_Quality/Senean.ogg", mirrors:["https://ia903209.us.archive.org/4/items/Album_AmrDiab_Tamally_Maak_Original_Quality/Senean.ogg", "https://archive.org/download/Album_AmrDiab_Tamally_Maak_Original_Quality/Senean.mp3"]},
     {title:"أعمل ايه", dur:271, url:"https://archive.org/download/Album_AmrDiab_Tamally_Maak_Original_Quality/Aamal%20Aeh.mp3", mirrors:["https://ia803209.us.archive.org/4/items/Album_AmrDiab_Tamally_Maak_Original_Quality/Aamal%20Aeh.mp3"]},
-    {title:"العالم الله", dur:244, url:"https://archive.org/download/Album_AmrDiab_Tamally_Maak_Original_Quality/Al%20Alem%20Alla.mp3", mirrors:["https://ia803209.us.archive.org/4/items/Album_AmrDiab_Tamally_Maak_Original_Quality/Al%20Alem%20Alla.mp3"]},
     {title:"بعترف", dur:250, url:"https://archive.org/download/Album_AmrDiab_Tamally_Maak_Original_Quality/Baataref.mp3", mirrors:["https://ia803209.us.archive.org/4/items/Album_AmrDiab_Tamally_Maak_Original_Quality/Baataref.mp3"]},
     {title:"كده عيني عينك", dur:253, url:"https://archive.org/download/Album_AmrDiab_Tamally_Maak_Original_Quality/Keda%20Eny%20Einak.mp3", mirrors:["https://ia803209.us.archive.org/4/items/Album_AmrDiab_Tamally_Maak_Original_Quality/Keda%20Eny%20Einak.mp3"]},
     {title:"لو كان يرضيك", dur:264, url:"https://archive.org/download/Album_AmrDiab_Tamally_Maak_Original_Quality/Low%20Can%20Yerdeak.mp3", mirrors:["https://ia803209.us.archive.org/4/items/Album_AmrDiab_Tamally_Maak_Original_Quality/Low%20Can%20Yerdeak.mp3"]},
     {title:"Qalby Ekhtarak", dur:250, url:"https://archive.org/download/Album_AmrDiab_Tamally_Maak_Original_Quality/QalbyEkhtarak.mp3", mirrors:["https://ia803209.us.archive.org/4/items/Album_AmrDiab_Tamally_Maak_Original_Quality/QalbyEkhtarak.mp3"]},
     {title:"Saaban Alaya", dur:222, url:"https://archive.org/download/Album_AmrDiab_Tamally_Maak_Original_Quality/SaabanAlaya.mp3", mirrors:["https://ia803209.us.archive.org/4/items/Album_AmrDiab_Tamally_Maak_Original_Quality/SaabanAlaya.mp3"]},
-    {title:"سنين", dur:269, url:"https://archive.org/download/Album_AmrDiab_Tamally_Maak_Original_Quality/Senean.mp3", mirrors:["https://ia803209.us.archive.org/4/items/Album_AmrDiab_Tamally_Maak_Original_Quality/Senean.mp3"]},
     {title:"Tamally Maak", dur:269, url:"https://archive.org/download/Album_AmrDiab_Tamally_Maak_Original_Quality/TamallyMaak.mp3", mirrors:["https://ia803209.us.archive.org/4/items/Album_AmrDiab_Tamally_Maak_Original_Quality/TamallyMaak.mp3"]},
     {title:"We Heya Amla Aeh Delwat", dur:281, url:"https://archive.org/download/Album_AmrDiab_Tamally_Maak_Original_Quality/WeHeyaAmlaAehDelwat.mp3", mirrors:["https://ia803209.us.archive.org/4/items/Album_AmrDiab_Tamally_Maak_Original_Quality/WeHeyaAmlaAehDelwat.mp3"]},
   ]},
@@ -661,37 +653,33 @@ const STATIONS = [
     {title:"سحراني", dur:257, url:"https://archive.org/download/Album_EhabTawfik_S7rany_Original_Quality/09.S7rany.ogg", mirrors:["https://ia601501.us.archive.org/13/items/Album_EhabTawfik_S7rany_Original_Quality/09.S7rany.ogg", "https://archive.org/download/Album_EhabTawfik_S7rany_Original_Quality/09.S7rany.mp3"]},
     {title:"كلموه", dur:228, url:"https://archive.org/download/Album_EhabTawfik_S7rany_Original_Quality/08.Klmoh.ogg", mirrors:["https://ia601501.us.archive.org/13/items/Album_EhabTawfik_S7rany_Original_Quality/08.Klmoh.ogg", "https://archive.org/download/Album_EhabTawfik_S7rany_Original_Quality/08.Klmoh.mp3"]},
     {title:"قمر الليالي", dur:353, url:"https://archive.org/download/Album_EhabTawfik_S7rany_Original_Quality/01.2mr.Ellyaly.ogg", mirrors:["https://ia601501.us.archive.org/13/items/Album_EhabTawfik_S7rany_Original_Quality/01.2mr.Ellyaly.ogg", "https://archive.org/download/Album_EhabTawfik_S7rany_Original_Quality/01.2mr.Ellyaly.mp3"]},
-    {title:"قمر الليالي", dur:353, url:"https://archive.org/download/Album_EhabTawfik_S7rany_Original_Quality/01.2mr.Ellyaly.mp3", mirrors:["https://ia801501.us.archive.org/13/items/Album_EhabTawfik_S7rany_Original_Quality/01.2mr.Ellyaly.mp3"]},
     {title:"اجمل حب", dur:304, url:"https://archive.org/download/Album_EhabTawfik_S7rany_Original_Quality/02.Agml.7ob.mp3", mirrors:["https://ia801501.us.archive.org/13/items/Album_EhabTawfik_S7rany_Original_Quality/02.Agml.7ob.mp3"]},
     {title:"بحبه", dur:281, url:"https://archive.org/download/Album_EhabTawfik_S7rany_Original_Quality/03.B7bo.mp3", mirrors:["https://ia801501.us.archive.org/13/items/Album_EhabTawfik_S7rany_Original_Quality/03.B7bo.mp3"]},
     {title:"العالم ما انتهاش", dur:367, url:"https://archive.org/download/Album_EhabTawfik_S7rany_Original_Quality/04.El3alm.Mnthash.mp3", mirrors:["https://ia801501.us.archive.org/13/items/Album_EhabTawfik_S7rany_Original_Quality/04.El3alm.Mnthash.mp3"]},
     {title:"الحلو حلو", dur:253, url:"https://archive.org/download/Album_EhabTawfik_S7rany_Original_Quality/05.El7lw.7lw.mp3", mirrors:["https://ia801501.us.archive.org/13/items/Album_EhabTawfik_S7rany_Original_Quality/05.El7lw.7lw.mp3"]},
     {title:"الايام الحلوه", dur:224, url:"https://archive.org/download/Album_EhabTawfik_S7rany_Original_Quality/06.Elayam.El7lwa.mp3", mirrors:["https://ia801501.us.archive.org/13/items/Album_EhabTawfik_S7rany_Original_Quality/06.Elayam.El7lwa.mp3"]},
     {title:"اشمعنى يا قلبي", dur:318, url:"https://archive.org/download/Album_EhabTawfik_S7rany_Original_Quality/07.Eshm3ny.Ya.Alby.mp3", mirrors:["https://ia801501.us.archive.org/13/items/Album_EhabTawfik_S7rany_Original_Quality/07.Eshm3ny.Ya.Alby.mp3"]},
-    {title:"كلموه", dur:228, url:"https://archive.org/download/Album_EhabTawfik_S7rany_Original_Quality/08.Klmoh.mp3", mirrors:["https://ia801501.us.archive.org/13/items/Album_EhabTawfik_S7rany_Original_Quality/08.Klmoh.mp3"]},
-    {title:"سحراني", dur:257, url:"https://archive.org/download/Album_EhabTawfik_S7rany_Original_Quality/09.S7rany.mp3", mirrors:["https://ia801501.us.archive.org/13/items/Album_EhabTawfik_S7rany_Original_Quality/09.S7rany.mp3"]},
   ]},
   {name:"أنغام",cat:"عربي",short:"أنغام",tracks:[
     {title:"أجمل مكان", dur:243, url:"https://archive.org/download/angham_520/angam-ajmal-mkan.ogg", mirrors:["https://ia902808.us.archive.org/33/items/angham_520/angam-ajmal-mkan.ogg", "https://archive.org/download/angham_520/angam-ajmal-mkan.mp3"]},
     {title:"قلبي معي", dur:257, url:"https://archive.org/download/AnghamQalby.Ma3y/Angham_Qalby.Ma3y.ogg", mirrors:["https://ia801501.us.archive.org/30/items/AnghamQalby.Ma3y/Angham_Qalby.Ma3y.ogg", "https://archive.org/download/AnghamQalby.Ma3y/Angham_Qalby.Ma3y.mp3"]},
     {title:"قلبك", dur:456, url:"https://archive.org/download/angham_313/mawaly_angham_albak.ogg", mirrors:["https://ia600805.us.archive.org/2/items/angham_313/mawaly_angham_albak.ogg", "https://archive.org/download/angham_313/mawaly_angham_albak.mp3"]},
     {title:"Astna Aeh", dur:412, url:"https://archive.org/download/aghani-angham-semya-chedly/01.mp3", mirrors:["https://ia801807.us.archive.org/25/items/aghani-angham-semya-chedly/01.mp3"]},
-    {title:"ط§ظظظظط¨", dur:100, url:"https://archive.org/download/aghani-angham-semya-chedly/04.mp3", mirrors:["https://ia801807.us.archive.org/25/items/aghani-angham-semya-chedly/04.mp3"]},
+    {title:"القلوب", dur:100, url:"https://archive.org/download/aghani-angham-semya-chedly/04.mp3", mirrors:["https://ia801807.us.archive.org/25/items/aghani-angham-semya-chedly/04.mp3"]},
     {title:"Ana Aaeshh 7alh", dur:267, url:"https://archive.org/download/aghani-angham-semya-chedly/07.mp3", mirrors:["https://ia801807.us.archive.org/25/items/aghani-angham-semya-chedly/07.mp3"]},
-    {title:"ط§ظطھ ظظظ", dur:91, url:"https://archive.org/download/aghani-angham-semya-chedly/09.mp3", mirrors:["https://ia801807.us.archive.org/25/items/aghani-angham-semya-chedly/09.mp3"]},
+    {title:"انت مين", dur:91, url:"https://archive.org/download/aghani-angham-semya-chedly/09.mp3", mirrors:["https://ia801807.us.archive.org/25/items/aghani-angham-semya-chedly/09.mp3"]},
     {title:"B7bk O7shtena - Remks", dur:258, url:"https://archive.org/download/aghani-angham-semya-chedly/12-.mp3", mirrors:["https://ia801807.us.archive.org/25/items/aghani-angham-semya-chedly/12-.mp3"]},
-    {title:"طھط£ظط± ظط§ ط­ط¨", dur:142, url:"https://archive.org/download/aghani-angham-semya-chedly/17.mp3", mirrors:["https://ia801807.us.archive.org/25/items/aghani-angham-semya-chedly/17.mp3"]},
-    {title:"ط­ط§ظظ", dur:269, url:"https://archive.org/download/aghani-angham-semya-chedly/22.mp3", mirrors:["https://ia801807.us.archive.org/25/items/aghani-angham-semya-chedly/22.mp3"]},
-    {title:"ظظط¨ظ", dur:456, url:"https://archive.org/download/aghani-angham-semya-chedly/36.mp3", mirrors:["https://ia801807.us.archive.org/25/items/aghani-angham-semya-chedly/36.mp3"]},
+    {title:"تأمر يا حب", dur:142, url:"https://archive.org/download/aghani-angham-semya-chedly/17.mp3", mirrors:["https://ia801807.us.archive.org/25/items/aghani-angham-semya-chedly/17.mp3"]},
+    {title:"حالك", dur:269, url:"https://archive.org/download/aghani-angham-semya-chedly/22.mp3", mirrors:["https://ia801807.us.archive.org/25/items/aghani-angham-semya-chedly/22.mp3"]},
     {title:"Leale - Radeo", dur:282, url:"https://archive.org/download/aghani-angham-semya-chedly/40-.mp3", mirrors:["https://ia801807.us.archive.org/25/items/aghani-angham-semya-chedly/40-.mp3"]},
     {title:"M7dsh E7asbne", dur:243, url:"https://archive.org/download/aghani-angham-semya-chedly/43.mp3", mirrors:["https://ia801807.us.archive.org/25/items/aghani-angham-semya-chedly/43.mp3"]},
     {title:"Men Gherk", dur:293, url:"https://archive.org/download/aghani-angham-semya-chedly/46.mp3", mirrors:["https://ia801807.us.archive.org/25/items/aghani-angham-semya-chedly/46.mp3"]},
-    {title:"ظط¹ظظ ط§ظظظ", dur:110, url:"https://archive.org/download/aghani-angham-semya-chedly/49.mp3", mirrors:["https://ia801807.us.archive.org/25/items/aghani-angham-semya-chedly/49.mp3"]},
-    {title:"ط¥طھظط§ط¨ظظط§", dur:261, url:"https://archive.org/download/aghani-angham-semya-chedly/51.mp3", mirrors:["https://ia801807.us.archive.org/25/items/aghani-angham-semya-chedly/51.mp3"]},
-    {title:"ط£ظط§ ظظط­ط¯ظ - ط­ظپظظ", dur:240, url:"https://archive.org/download/aghani-angham-semya-chedly/54.mp3", mirrors:["https://ia801807.us.archive.org/25/items/aghani-angham-semya-chedly/54.mp3"]},
-    {title:"ظظ ط؛ظط±ظ", dur:591, url:"https://archive.org/download/aghani-angham-semya-chedly/57.mp3", mirrors:["https://ia801807.us.archive.org/25/items/aghani-angham-semya-chedly/57.mp3"]},
-    {title:"ط¥ظظط§ظظ ط­ط¯", dur:93, url:"https://archive.org/download/aghani-angham-semya-chedly/62.mp3", mirrors:["https://ia801807.us.archive.org/25/items/aghani-angham-semya-chedly/62.mp3"]},
-    {title:"ط³ظط¯ظ ظطµط§ظظ", dur:317, url:"https://archive.org/download/aghani-angham-semya-chedly/68.mp3", mirrors:["https://ia801807.us.archive.org/25/items/aghani-angham-semya-chedly/68.mp3"]},
+    {title:"يعلم الله", dur:110, url:"https://archive.org/download/aghani-angham-semya-chedly/49.mp3", mirrors:["https://ia801807.us.archive.org/25/items/aghani-angham-semya-chedly/49.mp3"]},
+    {title:"إتقابلنا", dur:261, url:"https://archive.org/download/aghani-angham-semya-chedly/51.mp3", mirrors:["https://ia801807.us.archive.org/25/items/aghani-angham-semya-chedly/51.mp3"]},
+    {title:"أنا لوحدي (حفلة)", dur:240, url:"https://archive.org/download/aghani-angham-semya-chedly/54.mp3", mirrors:["https://ia801807.us.archive.org/25/items/aghani-angham-semya-chedly/54.mp3"]},
+    {title:"من غيرك", dur:591, url:"https://archive.org/download/aghani-angham-semya-chedly/57.mp3", mirrors:["https://ia801807.us.archive.org/25/items/aghani-angham-semya-chedly/57.mp3"]},
+    {title:"إلقالك حد", dur:93, url:"https://archive.org/download/aghani-angham-semya-chedly/62.mp3", mirrors:["https://ia801807.us.archive.org/25/items/aghani-angham-semya-chedly/62.mp3"]},
+    {title:"سيدي وصالك", dur:317, url:"https://archive.org/download/aghani-angham-semya-chedly/68.mp3", mirrors:["https://ia801807.us.archive.org/25/items/aghani-angham-semya-chedly/68.mp3"]},
   ]},
   {name:"شيرين عبد الوهاب",cat:"عربي",short:"شيرين",tracks:[
     {title:"مشاعر", dur:292, url:"https://archive.org/download/SherineMasha3er/Sherine%20-%20Masha3er%20%20%D8%B4%D9%8A%D8%B1%D9%8A%D9%86%20-%20%D9%85%D8%B4%D8%A7%D8%B9%D8%B1.ogg", mirrors:["https://ia601506.us.archive.org/32/items/SherineMasha3er/Sherine%20-%20Masha3er%20%20%D8%B4%D9%8A%D8%B1%D9%8A%D9%86%20-%20%D9%85%D8%B4%D8%A7%D8%B9%D8%B1.ogg", "https://archive.org/download/SherineMasha3er/Sherine%20-%20Masha3er%20%20%D8%B4%D9%8A%D8%B1%D9%8A%D9%86%20-%20%D9%85%D8%B4%D8%A7%D8%B9%D8%B1.mp3"]},
@@ -699,7 +687,6 @@ const STATIONS = [
     {title:"هتروح", dur:300, url:"https://archive.org/download/Sherine_201302/04.Hatrooh.ogg", mirrors:["https://ia601503.us.archive.org/8/items/Sherine_201302/04.Hatrooh.ogg", "https://archive.org/download/Sherine_201302/04.Hatrooh.mp3"]},
     {title:"والنبي لو جاني", dur:254, url:"https://archive.org/download/Album_Sherine_Esal_Alia_Original_Quality/02.Wenaby.Law.Gany.mp3", mirrors:["https://ia802801.us.archive.org/19/items/Album_Sherine_Esal_Alia_Original_Quality/02.Wenaby.Law.Gany.mp3"]},
     {title:"نفسي افهم لية", dur:290, url:"https://archive.org/download/Album_Sherine_Esal_Alia_Original_Quality/03.Nefsy.Afham.Leah.mp3", mirrors:["https://ia802801.us.archive.org/19/items/Album_Sherine_Esal_Alia_Original_Quality/03.Nefsy.Afham.Leah.mp3"]},
-    {title:"هتروح", dur:296, url:"https://archive.org/download/Album_Sherine_Esal_Alia_Original_Quality/04.Hatro7.mp3", mirrors:["https://ia802801.us.archive.org/19/items/Album_Sherine_Esal_Alia_Original_Quality/04.Hatro7.mp3"]},
     {title:"اعصابة تلاجة", dur:197, url:"https://archive.org/download/Album_Sherine_Esal_Alia_Original_Quality/05.Asabo.Talaga.mp3", mirrors:["https://ia802801.us.archive.org/19/items/Album_Sherine_Esal_Alia_Original_Quality/05.Asabo.Talaga.mp3"]},
     {title:"واحدة بواحدة", dur:255, url:"https://archive.org/download/Album_Sherine_Esal_Alia_Original_Quality/06.Wahda.Be.Wahda.mp3", mirrors:["https://ia802801.us.archive.org/19/items/Album_Sherine_Esal_Alia_Original_Quality/06.Wahda.Be.Wahda.mp3"]},
     {title:"مسئولة منك", dur:252, url:"https://archive.org/download/Album_Sherine_Esal_Alia_Original_Quality/07.Masola.Menak.mp3", mirrors:["https://ia802801.us.archive.org/19/items/Album_Sherine_Esal_Alia_Original_Quality/07.Masola.Menak.mp3"]},
@@ -727,43 +714,43 @@ const STATIONS = [
   ]},
   {name:"نجاح سلام",cat:"عربي",short:"نجاح",tracks:[
     {title:"انا بدعي", dur:167, url:"https://archive.org/download/NajehSellem/01.mp3", mirrors:["https://ia800507.us.archive.org/14/items/NajehSellem/01.mp3"]},
-    {title:"عشره على عشره - نجاح سلام", dur:248, url:"https://archive.org/download/NajehSellem/09-.mp3", mirrors:["https://ia800507.us.archive.org/14/items/NajehSellem/09-.mp3"]},
+    {title:"عشرة على عشرة", dur:248, url:"https://archive.org/download/NajehSellem/09-.mp3", mirrors:["https://ia800507.us.archive.org/14/items/NajehSellem/09-.mp3"]},
     {title:"بالسلامة يا حبيبى", dur:388, url:"https://archive.org/download/NajehSellem/16.mp3", mirrors:["https://ia800507.us.archive.org/14/items/NajehSellem/16.mp3"]},
     {title:"حلوة وسنيوره", dur:234, url:"https://archive.org/download/NajehSellem/23.mp3", mirrors:["https://ia800507.us.archive.org/14/items/NajehSellem/23.mp3"]},
     {title:"شــاب الأسمر", dur:418, url:"https://archive.org/download/NajehSellem/30.mp3", mirrors:["https://ia800507.us.archive.org/14/items/NajehSellem/30.mp3"]},
     {title:"على كيفك", dur:162, url:"https://archive.org/download/NajehSellem/37.mp3", mirrors:["https://ia800507.us.archive.org/14/items/NajehSellem/37.mp3"]},
-    {title:"قصيد عدت والأشواق في قلبي تنادي لنجاح سلاّم", dur:387, url:"https://archive.org/download/NajehSellem/43.mp3", mirrors:["https://ia800507.us.archive.org/14/items/NajehSellem/43.mp3"]},
+    {title:"قصيد عدت والأشواق في قلبي تنادي", dur:387, url:"https://archive.org/download/NajehSellem/43.mp3", mirrors:["https://ia800507.us.archive.org/14/items/NajehSellem/43.mp3"]},
     {title:"متنا وعشنا", dur:201, url:"https://archive.org/download/NajehSellem/50.mp3", mirrors:["https://ia800507.us.archive.org/14/items/NajehSellem/50.mp3"]},
-    {title:"محبوبي كتير حليوه_", dur:253, url:"https://archive.org/download/NajehSellem/58_.mp3", mirrors:["https://ia800507.us.archive.org/14/items/NajehSellem/58_.mp3"]},
-    {title:"نجاح - اليوم اليوم النصر_", dur:170, url:"https://archive.org/download/NajehSellem/65-_.mp3", mirrors:["https://ia800507.us.archive.org/14/items/NajehSellem/65-_.mp3"]},
-    {title:"و حياة عينو الاسمر - عبد المنعم فقيه و محمد محسن", dur:248, url:"https://archive.org/download/NajehSellem/72-.mp3", mirrors:["https://ia800507.us.archive.org/14/items/NajehSellem/72-.mp3"]},
+    {title:"محبوبي كتير حليوة", dur:253, url:"https://archive.org/download/NajehSellem/58_.mp3", mirrors:["https://ia800507.us.archive.org/14/items/NajehSellem/58_.mp3"]},
+    {title:"اليوم اليوم النصر", dur:170, url:"https://archive.org/download/NajehSellem/65-_.mp3", mirrors:["https://ia800507.us.archive.org/14/items/NajehSellem/65-_.mp3"]},
+    {title:"و حياة عينو الأسمر (مع عبد المنعم فقيه ومحمد محسن)", dur:248, url:"https://archive.org/download/NajehSellem/72-.mp3", mirrors:["https://ia800507.us.archive.org/14/items/NajehSellem/72-.mp3"]},
     {title:"يا سيدى ما اشطرك", dur:792, url:"https://archive.org/download/NajehSellem/79.mp3", mirrors:["https://ia800507.us.archive.org/14/items/NajehSellem/79.mp3"]},
-    {title:"ياريم وادي -نجاح سلام - الغرامافون", dur:363, url:"https://archive.org/download/NajehSellem/85--.mp3", mirrors:["https://ia800507.us.archive.org/14/items/NajehSellem/85--.mp3"]},
+    {title:"ياريم وادي", dur:363, url:"https://archive.org/download/NajehSellem/85--.mp3", mirrors:["https://ia800507.us.archive.org/14/items/NajehSellem/85--.mp3"]},
     {title:"Bellah 3aleik Ya Mwazza3", dur:244, url:"https://archive.org/download/NajehSellem/Bellah3aleikYaMwazza3.mp3", mirrors:["https://ia800507.us.archive.org/14/items/NajehSellem/Bellah3aleikYaMwazza3.mp3"]},
-    {title:"Muhammad Selman - 7ewar", dur:427, url:"https://archive.org/download/NajehSellem/MuhammadSelman-7ewar.mp3", mirrors:["https://ia800507.us.archive.org/14/items/NajehSellem/MuhammadSelman-7ewar.mp3"]},
+    {title:"حوار (مع محمد سلمان)", dur:427, url:"https://archive.org/download/NajehSellem/MuhammadSelman-7ewar.mp3", mirrors:["https://ia800507.us.archive.org/14/items/NajehSellem/MuhammadSelman-7ewar.mp3"]},
   ]},
   {name:"عادل مأمون",cat:"عربي",short:"عادل",tracks:[
     {title:"ابعد عن الحب", dur:389, url:"https://archive.org/download/3adelMaamoun/01.mp3", mirrors:["https://ia800603.us.archive.org/22/items/3adelMaamoun/01.mp3"]},
     {title:"ابو قلب حنين", dur:472, url:"https://archive.org/download/3adelMaamoun/02.mp3", mirrors:["https://ia800603.us.archive.org/22/items/3adelMaamoun/02.mp3"]},
     {title:"الشمس طلعت فى يوم جديد", dur:296, url:"https://archive.org/download/3adelMaamoun/04.mp3", mirrors:["https://ia800603.us.archive.org/22/items/3adelMaamoun/04.mp3"]},
-    {title:"مكتبة محمود دمراني للطرب", dur:862, url:"https://archive.org/download/3adelMaamoun/06.mp3", mirrors:["https://ia800603.us.archive.org/22/items/3adelMaamoun/06.mp3"]},
+    {title:"تسجيل 6 (الاسم غير معروف)", dur:862, url:"https://archive.org/download/3adelMaamoun/06.mp3", mirrors:["https://ia800603.us.archive.org/22/items/3adelMaamoun/06.mp3"]},
     {title:"جايز يكون", dur:655, url:"https://archive.org/download/3adelMaamoun/08.mp3", mirrors:["https://ia800603.us.archive.org/22/items/3adelMaamoun/08.mp3"]},
     {title:"Aaachet il assaami", dur:333, url:"https://archive.org/download/3adelMaamoun/10.mp3", mirrors:["https://ia800603.us.archive.org/22/items/3adelMaamoun/10.mp3"]},
     {title:"غنى يا مصر", dur:142, url:"https://archive.org/download/3adelMaamoun/12.mp3", mirrors:["https://ia800603.us.archive.org/22/items/3adelMaamoun/12.mp3"]},
     {title:"كــــنــز الهــنا", dur:241, url:"https://archive.org/download/3adelMaamoun/13.mp3", mirrors:["https://ia800603.us.archive.org/22/items/3adelMaamoun/13.mp3"]},
     {title:"لو كان فؤادك", dur:872, url:"https://archive.org/download/3adelMaamoun/15.mp3", mirrors:["https://ia800603.us.archive.org/22/items/3adelMaamoun/15.mp3"]},
-    {title:"17", dur:564, url:"https://archive.org/download/3adelMaamoun/17.mp3", mirrors:["https://ia800603.us.archive.org/22/items/3adelMaamoun/17.mp3"]},
+    {title:"تسجيل 17 (الاسم غير معروف)", dur:564, url:"https://archive.org/download/3adelMaamoun/17.mp3", mirrors:["https://ia800603.us.archive.org/22/items/3adelMaamoun/17.mp3"]},
     {title:"يا للى طول الليل", dur:270, url:"https://archive.org/download/3adelMaamoun/20.mp3", mirrors:["https://ia800603.us.archive.org/22/items/3adelMaamoun/20.mp3"]},
   ]},
   {name:"وردة الجزائرية",cat:"عربي",short:"وردة",tracks:[
-    {title:"اوقاتي بحلو", dur:5717, url:"https://archive.org/download/aokat-btehlou-tessgilette-zemene/%D8%A3%D9%88%D9%82%D8%A7%D8%AA%D9%89%20%20%D8%A8%D8%AA%D8%AD%D9%84%D9%88%20%D9%85%D8%B9%D8%A7%D9%83%20-%20%D9%85%D9%86%20%D8%AD%D9%81%D9%84%2031-12-1976.mp3", mirrors:["https://dn601309.us.archive.org/0/items/aokat-btehlou-tessgilette-zemene/%D8%A3%D9%88%D9%82%D8%A7%D8%AA%D9%89%20%20%D8%A8%D8%AA%D8%AD%D9%84%D9%88%20%D9%85%D8%B9%D8%A7%D9%83%20-%20%D9%85%D9%86%20%D8%AD%D9%81%D9%84%2031-12-1976.mp3"]},
+    {title:"أوقاتي بتحلو معاك (حفلة 31-12-1976)", dur:5717, url:"https://archive.org/download/aokat-btehlou-tessgilette-zemene/%D8%A3%D9%88%D9%82%D8%A7%D8%AA%D9%89%20%20%D8%A8%D8%AA%D8%AD%D9%84%D9%88%20%D9%85%D8%B9%D8%A7%D9%83%20-%20%D9%85%D9%86%20%D8%AD%D9%81%D9%84%2031-12-1976.mp3", mirrors:["https://dn601309.us.archive.org/0/items/aokat-btehlou-tessgilette-zemene/%D8%A3%D9%88%D9%82%D8%A7%D8%AA%D9%89%20%20%D8%A8%D8%AA%D8%AD%D9%84%D9%88%20%D9%85%D8%B9%D8%A7%D9%83%20-%20%D9%85%D9%86%20%D8%AD%D9%81%D9%84%2031-12-1976.mp3"]},
     {title:"لامش كده", dur:2537, url:"https://archive.org/download/lemouchkeda-tessgilette-zemene/%D9%88%D8%B1%D8%AF%D8%A9.%D9%84%D8%A7%D9%85%D8%B4%20%D9%83%D8%AF%D9%87.mp3", mirrors:["https://dn601308.us.archive.org/0/items/lemouchkeda-tessgilette-zemene/%D9%88%D8%B1%D8%AF%D8%A9.%D9%84%D8%A7%D9%85%D8%B4%20%D9%83%D8%AF%D9%87.mp3"]},
     {title:"دق الحبيب دقه في منتهى الرقة", dur:380, url:"https://archive.org/download/da99-elhabib-tessgilette-zemene/%D8%AF%D9%82%20%D8%A7%D9%84%D8%AD%D8%A8%D9%8A%D8%A8%20%D8%AF%D9%82%D9%87%20%D9%81%D9%8A%20%D9%85%D9%86%D8%AA%D9%87%D9%89%20%D8%A7%D9%84%D8%B1%D9%82%D8%A9.mp3", mirrors:["https://dn801300.us.archive.org/0/items/da99-elhabib-tessgilette-zemene/%D8%AF%D9%82%20%D8%A7%D9%84%D8%AD%D8%A8%D9%8A%D8%A8%20%D8%AF%D9%82%D9%87%20%D9%81%D9%8A%20%D9%85%D9%86%D8%AA%D9%87%D9%89%20%D8%A7%D9%84%D8%B1%D9%82%D8%A9.mp3"]},
     {title:"اّه ياني من الهنا", dur:235, url:"https://archive.org/download/ahyeni-tessgilette-zemene/%D8%A7%D9%91%D9%87%20%D9%8A%D8%A7%D9%86%D9%8A%20%D9%85%D9%86%20%D8%A7%D9%84%D9%87%D9%86%D8%A7.mp3", mirrors:["https://dn801703.us.archive.org/0/items/ahyeni-tessgilette-zemene/%D8%A7%D9%91%D9%87%20%D9%8A%D8%A7%D9%86%D9%8A%20%D9%85%D9%86%20%D8%A7%D9%84%D9%87%D9%86%D8%A7.mp3"]},
-    {title:"وردة", dur:701, url:"https://archive.org/download/hanin-tessgilette-zemene/%D8%AD%D9%86%D9%8A%D9%86.mp3", mirrors:["https://dn801707.us.archive.org/0/items/hanin-tessgilette-zemene/%D8%AD%D9%86%D9%8A%D9%86.mp3"]},
-    {title:"وردة", dur:772, url:"https://archive.org/download/letoidda3ni-tessgilette-zemene/%D9%84%D8%A7%20%D8%AA%D9%88%D8%AF%D8%B9%D9%86%D9%8A%20%D8%AD%D8%A8%D9%8A%D8%A8%D9%8A.mp3", mirrors:["https://dn801300.us.archive.org/0/items/letoidda3ni-tessgilette-zemene/%D9%84%D8%A7%20%D8%AA%D9%88%D8%AF%D8%B9%D9%86%D9%8A%20%D8%AD%D8%A8%D9%8A%D8%A8%D9%8A.mp3"]},
-    {title:"وردة", dur:354, url:"https://archive.org/download/3alamafrak-tessgilette-zemene/%D8%B9%D9%84%D9%89%20%D9%85%D9%81%D8%B1%D9%82%20%D8%AF%D8%B1%D8%A8%20%D8%A7%D9%84%D8%AD%D8%A8%D8%A7%D9%8A%D8%A8.mp3", mirrors:["https://dn601200.us.archive.org/0/items/3alamafrak-tessgilette-zemene/%D8%B9%D9%84%D9%89%20%D9%85%D9%81%D8%B1%D9%82%20%D8%AF%D8%B1%D8%A8%20%D8%A7%D9%84%D8%AD%D8%A8%D8%A7%D9%8A%D8%A8.mp3"]},
-    {title:"وردة", dur:402, url:"https://archive.org/download/esal-doumou3-tessgilette-zemene/%D8%A7%D8%B3%D8%A3%D9%84%20%D8%AF%D9%85%D9%88%D8%B9%20%D8%B9%D9%8A%D9%86%D9%8A%D9%87%20.mp3", mirrors:["https://dn801302.us.archive.org/0/items/esal-doumou3-tessgilette-zemene/%D8%A7%D8%B3%D8%A3%D9%84%20%D8%AF%D9%85%D9%88%D8%B9%20%D8%B9%D9%8A%D9%86%D9%8A%D9%87%20.mp3"]},
+    {title:"حنين", dur:701, url:"https://archive.org/download/hanin-tessgilette-zemene/%D8%AD%D9%86%D9%8A%D9%86.mp3", mirrors:["https://dn801707.us.archive.org/0/items/hanin-tessgilette-zemene/%D8%AD%D9%86%D9%8A%D9%86.mp3"]},
+    {title:"لا تودعني حبيبي", dur:772, url:"https://archive.org/download/letoidda3ni-tessgilette-zemene/%D9%84%D8%A7%20%D8%AA%D9%88%D8%AF%D8%B9%D9%86%D9%8A%20%D8%AD%D8%A8%D9%8A%D8%A8%D9%8A.mp3", mirrors:["https://dn801300.us.archive.org/0/items/letoidda3ni-tessgilette-zemene/%D9%84%D8%A7%20%D8%AA%D9%88%D8%AF%D8%B9%D9%86%D9%8A%20%D8%AD%D8%A8%D9%8A%D8%A8%D9%8A.mp3"]},
+    {title:"على مفرق درب الحبايب", dur:354, url:"https://archive.org/download/3alamafrak-tessgilette-zemene/%D8%B9%D9%84%D9%89%20%D9%85%D9%81%D8%B1%D9%82%20%D8%AF%D8%B1%D8%A8%20%D8%A7%D9%84%D8%AD%D8%A8%D8%A7%D9%8A%D8%A8.mp3", mirrors:["https://dn601200.us.archive.org/0/items/3alamafrak-tessgilette-zemene/%D8%B9%D9%84%D9%89%20%D9%85%D9%81%D8%B1%D9%82%20%D8%AF%D8%B1%D8%A8%20%D8%A7%D9%84%D8%AD%D8%A8%D8%A7%D9%8A%D8%A8.mp3"]},
+    {title:"اسأل دموع عينيه", dur:402, url:"https://archive.org/download/esal-doumou3-tessgilette-zemene/%D8%A7%D8%B3%D8%A3%D9%84%20%D8%AF%D9%85%D9%88%D8%B9%20%D8%B9%D9%8A%D9%86%D9%8A%D9%87%20.mp3", mirrors:["https://dn801302.us.archive.org/0/items/esal-doumou3-tessgilette-zemene/%D8%A7%D8%B3%D8%A3%D9%84%20%D8%AF%D9%85%D9%88%D8%B9%20%D8%B9%D9%8A%D9%86%D9%8A%D9%87%20.mp3"]},
     {title:"ولوانك ياحبيبي بعيد", dur:2804, url:"https://archive.org/download/wlawnnek-tessgilette-zemene/%D9%88%D9%84%D9%88%D8%A7%D9%86%D9%83%20%D9%8A%D8%A7%D8%AD%D8%A8%D9%8A%D8%A8%D9%8A%20%D8%A8%D8%B9%D9%8A%D8%AF%20-%20%D9%88%D8%B1%D8%AF%D8%A9%20%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1%D9%8A%D8%A9.MP3", mirrors:["https://dn601707.us.archive.org/0/items/wlawnnek-tessgilette-zemene/%D9%88%D9%84%D9%88%D8%A7%D9%86%D9%83%20%D9%8A%D8%A7%D8%AD%D8%A8%D9%8A%D8%A8%D9%8A%20%D8%A8%D8%B9%D9%8A%D8%AF%20-%20%D9%88%D8%B1%D8%AF%D8%A9%20%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1%D9%8A%D8%A9.MP3"]},
     {title:"الله يقدرني عليك", dur:462, url:"https://archive.org/download/allahekaddarni-tessgilette-zemene/%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D9%82%D8%AF%D8%B1%D9%86%D9%8A%20%D8%B9%D9%84%D9%8A%D9%83.mp3", mirrors:["https://dn801300.us.archive.org/0/items/allahekaddarni-tessgilette-zemene/%D8%A7%D9%84%D9%84%D9%87%20%D9%8A%D9%82%D8%AF%D8%B1%D9%86%D9%8A%20%D8%B9%D9%84%D9%8A%D9%83.mp3"]},
     {title:"بسمه قدر", dur:713, url:"https://archive.org/download/besmetkadar-tessgilette-zemene_201512/%D8%A8%D8%B3%D9%85%D9%87%20%D9%82%D8%AF%D8%B1.mp3", mirrors:["https://dn601700.us.archive.org/0/items/besmetkadar-tessgilette-zemene_201512/%D8%A8%D8%B3%D9%85%D9%87%20%D9%82%D8%AF%D8%B1.mp3"]},
@@ -783,154 +770,151 @@ const STATIONS = [
     {title:"تل الزعتر - MEA", dur:260, url:"https://archive.org/download/Album_Fairuz_Eh_Fi_Amal_Original_Quality/12.Tal.El.Zaatar..MEA.mp3", mirrors:["https://ia600804.us.archive.org/24/items/Album_Fairuz_Eh_Fi_Amal_Original_Quality/12.Tal.El.Zaatar..MEA.mp3"]},
   ]},
   {name:"عبد الباسط عبد الصمد",cat:"ديني",short:"عبد الباسط",kind:"تلاوة",tracks:[
-    {title:"سورة النبأ", dur:280, url:"https://archive.org/download/TvQuran.com__basit/078.ogg", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/078.ogg", "https://ia902807.us.archive.org/2/items/TvQuran.com__basit/078.ogg", "https://archive.org/download/TvQuran.com__basit/078.mp3"], subject:"سورة النبأ"},
-    {title:"سورة يس", dur:871, url:"https://archive.org/download/TvQuran.com__basit/036.ogg", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/036.ogg", "https://ia902807.us.archive.org/2/items/TvQuran.com__basit/036.ogg", "https://archive.org/download/TvQuran.com__basit/036.mp3"], subject:"سورة يس"},
+    {title:"سورة الحج", dur:1870, url:"https://archive.org/download/TvQuran.com__basit/022.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/022.mp3"], subject:"سورة الحج"},
+    {title:"سورة الشورى", dur:1296, url:"https://archive.org/download/TvQuran.com__basit/042.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/042.mp3"], subject:"سورة الشورى"},
+    {title:"سورة الطور", dur:464, url:"https://archive.org/download/TvQuran.com__basit/052.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/052.mp3"], subject:"سورة الطور"},
+    {title:"سورة السجدة", dur:450, url:"https://archive.org/download/TvQuran.com__basit/032.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/032.mp3"], subject:"سورة السجدة"},
+    {title:"سورة الإسراء", dur:2226, url:"https://archive.org/download/TvQuran.com__basit/017.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/017.mp3"], subject:"سورة الإسراء"},
     {title:"سورة الرحمن", dur:618, url:"https://archive.org/download/TvQuran.com__basit/055.ogg", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/055.ogg", "https://ia902807.us.archive.org/2/items/TvQuran.com__basit/055.ogg", "https://archive.org/download/TvQuran.com__basit/055.mp3"], subject:"سورة الرحمن"},
+    {title:"سورة الحديد", dur:804, url:"https://archive.org/download/TvQuran.com__basit/057.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/057.mp3"], subject:"سورة الحديد"},
+    {title:"سورة يس", dur:871, url:"https://archive.org/download/TvQuran.com__basit/036.ogg", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/036.ogg", "https://ia902807.us.archive.org/2/items/TvQuran.com__basit/036.ogg", "https://archive.org/download/TvQuran.com__basit/036.mp3"], subject:"سورة يس"},
+    {title:"سورة الملك", dur:494, url:"https://archive.org/download/TvQuran.com__basit/067.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/067.mp3"], subject:"سورة الملك"},
+    {title:"سورة الجمعة", dur:253, url:"https://archive.org/download/TvQuran.com__basit/062.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/062.mp3"], subject:"سورة الجمعة"},
     {title:"سورة البقرة", dur:9691, url:"https://archive.org/download/TvQuran.com__basit/002.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/002.mp3"], subject:"سورة البقرة"},
+    {title:"سورة النمل", dur:1871, url:"https://archive.org/download/TvQuran.com__basit/027.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/027.mp3"], subject:"سورة النمل"},
+    {title:"سورة المطففين", dur:255, url:"https://archive.org/download/TvQuran.com__basit/083.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/083.mp3"], subject:"سورة المطففين"},
+    {title:"سورة محمد", dur:845, url:"https://archive.org/download/TvQuran.com__basit/047.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/047.mp3"], subject:"سورة محمد"},
+    {title:"سورة المرسلات", dur:287, url:"https://archive.org/download/TvQuran.com__basit/077.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/077.mp3"], subject:"سورة المرسلات"},
+    {title:"سورة الجن", dur:416, url:"https://archive.org/download/TvQuran.com__basit/072.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/072.mp3"], subject:"سورة الجن"},
+    {title:"سورة النبأ", dur:280, url:"https://archive.org/download/TvQuran.com__basit/078.ogg", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/078.ogg", "https://ia902807.us.archive.org/2/items/TvQuran.com__basit/078.ogg", "https://archive.org/download/TvQuran.com__basit/078.mp3"], subject:"سورة النبأ"},
+    {title:"سورة الصافات", dur:1142, url:"https://archive.org/download/TvQuran.com__basit/037.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/037.mp3"], subject:"سورة الصافات"},
     {title:"سورة الأعراف", dur:5704, url:"https://archive.org/download/TvQuran.com__basit/007.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/007.mp3"], subject:"سورة الأعراف"},
     {title:"سورة يوسف", dur:2207, url:"https://archive.org/download/TvQuran.com__basit/012.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/012.mp3"], subject:"سورة يوسف"},
-    {title:"سورة الإسراء", dur:2226, url:"https://archive.org/download/TvQuran.com__basit/017.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/017.mp3"], subject:"سورة الإسراء"},
-    {title:"سورة الحج", dur:1870, url:"https://archive.org/download/TvQuran.com__basit/022.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/022.mp3"], subject:"سورة الحج"},
-    {title:"سورة النمل", dur:1871, url:"https://archive.org/download/TvQuran.com__basit/027.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/027.mp3"], subject:"سورة النمل"},
-    {title:"سورة السجدة", dur:450, url:"https://archive.org/download/TvQuran.com__basit/032.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/032.mp3"], subject:"سورة السجدة"},
-    {title:"سورة الصافات", dur:1142, url:"https://archive.org/download/TvQuran.com__basit/037.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/037.mp3"], subject:"سورة الصافات"},
-    {title:"سورة الزخرف", dur:1296, url:"https://archive.org/download/TvQuran.com__basit/042.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/042.mp3"], subject:"سورة الزخرف"},
-    {title:"سورة الفتح", dur:845, url:"https://archive.org/download/TvQuran.com__basit/047.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/047.mp3"], subject:"سورة الفتح"},
-    {title:"سورة النجم", dur:464, url:"https://archive.org/download/TvQuran.com__basit/052.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/052.mp3"], subject:"سورة النجم"},
-    {title:"سورة المجادلة", dur:804, url:"https://archive.org/download/TvQuran.com__basit/057.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/057.mp3"], subject:"سورة المجادلة"},
-    {title:"سورة المنافقون", dur:253, url:"https://archive.org/download/TvQuran.com__basit/062.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/062.mp3"], subject:"سورة المنافقون"},
-    {title:"سورة القلم", dur:494, url:"https://archive.org/download/TvQuran.com__basit/067.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/067.mp3"], subject:"سورة القلم"},
-    {title:"سورة المزمل", dur:416, url:"https://archive.org/download/TvQuran.com__basit/072.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/072.mp3"], subject:"سورة المزمل"},
-    {title:"سورة النبأ", dur:287, url:"https://archive.org/download/TvQuran.com__basit/077.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/077.mp3"], subject:"سورة النبأ"},
-    {title:"سورة الانشقاق", dur:255, url:"https://archive.org/download/TvQuran.com__basit/083.mp3", mirrors:["https://ia802807.us.archive.org/2/items/TvQuran.com__basit/083.mp3"], subject:"سورة الانشقاق"},
   ]},
   {name:"الشيخ محمد رفعت",cat:"ديني",short:"رفعت",kind:"تلاوة",tracks:[
-    {title:"المصحف المرتل — الجزء الأول", dur:1758, url:"https://archive.org/download/Muhammad_Refat/01a_M.Refat.ogg", mirrors:["https://ia601405.us.archive.org/7/items/Muhammad_Refat/01a_M.Refat.ogg", "https://ia801405.us.archive.org/7/items/Muhammad_Refat/01a_M.Refat.ogg", "https://archive.org/download/Muhammad_Refat/01a_M.Refat.mp3"]},
-    {title:"المصحف المرتل — الجزء الثاني", dur:2663, url:"https://archive.org/download/Muhammad_Refat/02a_M.Refat.ogg", mirrors:["https://ia601405.us.archive.org/7/items/Muhammad_Refat/02a_M.Refat.ogg", "https://ia801405.us.archive.org/7/items/Muhammad_Refat/02a_M.Refat.ogg", "https://archive.org/download/Muhammad_Refat/02a_M.Refat.mp3"]},
     {title:"المصحف المرتل — الجزء 1 (أ)", dur:1759, url:"https://archive.org/download/Muhammad_Refat/01a_M.Refat.mp3", mirrors:["https://ia601405.us.archive.org/7/items/Muhammad_Refat/01a_M.Refat.mp3"]},
-    {title:"المصحف المرتل — الجزء 4 (أ)", dur:1761, url:"https://archive.org/download/Muhammad_Refat/04a_M.Refat.mp3", mirrors:["https://ia601405.us.archive.org/7/items/Muhammad_Refat/04a_M.Refat.mp3"]},
+    {title:"المصحف المرتل — الجزء 40 (ب)", dur:1726, url:"https://archive.org/download/Muhammad_Refat/40b_M.Refat.mp3", mirrors:["https://ia601405.us.archive.org/7/items/Muhammad_Refat/40b_M.Refat.mp3"]},
     {title:"المصحف المرتل — الجزء 7 (ب)", dur:1150, url:"https://archive.org/download/Muhammad_Refat/07b_M.Refat.mp3", mirrors:["https://ia601405.us.archive.org/7/items/Muhammad_Refat/07b_M.Refat.mp3"]},
-    {title:"المصحف المرتل — الجزء 10 (ب)", dur:1260, url:"https://archive.org/download/Muhammad_Refat/10b_M.Refat.mp3", mirrors:["https://ia601405.us.archive.org/7/items/Muhammad_Refat/10b_M.Refat.mp3"]},
-    {title:"المصحف المرتل — الجزء 14 (أ)", dur:1635, url:"https://archive.org/download/Muhammad_Refat/14a_M.Refat.mp3", mirrors:["https://ia601405.us.archive.org/7/items/Muhammad_Refat/14a_M.Refat.mp3"]},
-    {title:"المصحف المرتل — الجزء 17 (ب)", dur:2726, url:"https://archive.org/download/Muhammad_Refat/17b_M.Refat.mp3", mirrors:["https://ia601405.us.archive.org/7/items/Muhammad_Refat/17b_M.Refat.mp3"]},
-    {title:"المصحف المرتل — الجزء 20 (ب)", dur:2677, url:"https://archive.org/download/Muhammad_Refat/20b_M.Refat.mp3", mirrors:["https://ia601405.us.archive.org/7/items/Muhammad_Refat/20b_M.Refat.mp3"]},
-    {title:"المصحف المرتل — الجزء 24 (أ)", dur:1826, url:"https://archive.org/download/Muhammad_Refat/24a_M.Refat.mp3", mirrors:["https://ia601405.us.archive.org/7/items/Muhammad_Refat/24a_M.Refat.mp3"]},
-    {title:"المصحف المرتل — الجزء 27 (أ)", dur:1125, url:"https://archive.org/download/Muhammad_Refat/27a_M.Refat.mp3", mirrors:["https://ia601405.us.archive.org/7/items/Muhammad_Refat/27a_M.Refat.mp3"]},
     {title:"المصحف المرتل — الجزء 30 (ب)", dur:1796, url:"https://archive.org/download/Muhammad_Refat/30b_M.Refat.mp3", mirrors:["https://ia601405.us.archive.org/7/items/Muhammad_Refat/30b_M.Refat.mp3"]},
     {title:"المصحف المرتل — الجزء 34 (أ)", dur:958, url:"https://archive.org/download/Muhammad_Refat/34a_M.Refat.mp3", mirrors:["https://ia601405.us.archive.org/7/items/Muhammad_Refat/34a_M.Refat.mp3"]},
+    {title:"المصحف المرتل — الجزء 4 (أ)", dur:1761, url:"https://archive.org/download/Muhammad_Refat/04a_M.Refat.mp3", mirrors:["https://ia601405.us.archive.org/7/items/Muhammad_Refat/04a_M.Refat.mp3"]},
+    {title:"المصحف المرتل — الجزء 17 (ب)", dur:2726, url:"https://archive.org/download/Muhammad_Refat/17b_M.Refat.mp3", mirrors:["https://ia601405.us.archive.org/7/items/Muhammad_Refat/17b_M.Refat.mp3"]},
+    {title:"المصحف المرتل — الجزء 2 (أ)", dur:2663, url:"https://archive.org/download/Muhammad_Refat/02a_M.Refat.ogg", mirrors:["https://ia601405.us.archive.org/7/items/Muhammad_Refat/02a_M.Refat.ogg", "https://ia801405.us.archive.org/7/items/Muhammad_Refat/02a_M.Refat.ogg", "https://archive.org/download/Muhammad_Refat/02a_M.Refat.mp3"]},
+    {title:"المصحف المرتل — الجزء 10 (ب)", dur:1260, url:"https://archive.org/download/Muhammad_Refat/10b_M.Refat.mp3", mirrors:["https://ia601405.us.archive.org/7/items/Muhammad_Refat/10b_M.Refat.mp3"]},
+    {title:"المصحف المرتل — الجزء 27 (أ)", dur:1125, url:"https://archive.org/download/Muhammad_Refat/27a_M.Refat.mp3", mirrors:["https://ia601405.us.archive.org/7/items/Muhammad_Refat/27a_M.Refat.mp3"]},
     {title:"المصحف المرتل — الجزء 37 (أ)", dur:1386, url:"https://archive.org/download/Muhammad_Refat/37a_M.Refat.mp3", mirrors:["https://ia601405.us.archive.org/7/items/Muhammad_Refat/37a_M.Refat.mp3"]},
-    {title:"المصحف المرتل — الجزء 40 (ب)", dur:1726, url:"https://archive.org/download/Muhammad_Refat/40b_M.Refat.mp3", mirrors:["https://ia601405.us.archive.org/7/items/Muhammad_Refat/40b_M.Refat.mp3"]},
+    {title:"المصحف المرتل — الجزء 24 (أ)", dur:1826, url:"https://archive.org/download/Muhammad_Refat/24a_M.Refat.mp3", mirrors:["https://ia601405.us.archive.org/7/items/Muhammad_Refat/24a_M.Refat.mp3"]},
+    {title:"المصحف المرتل — الجزء 14 (أ)", dur:1635, url:"https://archive.org/download/Muhammad_Refat/14a_M.Refat.mp3", mirrors:["https://ia601405.us.archive.org/7/items/Muhammad_Refat/14a_M.Refat.mp3"]},
+    {title:"المصحف المرتل — الجزء 20 (ب)", dur:2677, url:"https://archive.org/download/Muhammad_Refat/20b_M.Refat.mp3", mirrors:["https://ia601405.us.archive.org/7/items/Muhammad_Refat/20b_M.Refat.mp3"]},
   ]},
   {name:"الشيخ سيد النقشبندي",cat:"ديني",short:"النقشبندي",kind:"تلاوة",tracks:[
-    {title:"يا نور كل شيء", dur:243, url:"https://archive.org/download/ibtihalat-na9shbandi/%D9%8A%D8%A7%20%D9%86%D9%88%D8%B1%20%D9%83%D9%84%20%D8%B4%D9%8A%D8%A1.ogg", mirrors:["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D9%8A%D8%A7%20%D9%86%D9%88%D8%B1%20%D9%83%D9%84%20%D8%B4%D9%8A%D8%A1.ogg", "https://archive.org/download/ibtihalat-na9shbandi/%D9%8A%D8%A7%20%D9%86%D9%88%D8%B1%20%D9%83%D9%84%20%D8%B4%D9%8A%D8%A1.mp3", "https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D9%8A%D8%A7%20%D9%86%D9%88%D8%B1%20%D9%83%D9%84%20%D8%B4%D9%8A%D8%A1.mp3", "https://ia600108.us.archive.org/17/items/ibtihalat-na9shbandi/%D9%8A%D8%A7%20%D9%86%D9%88%D8%B1%20%D9%83%D9%84%20%D8%B4%D9%8A%D8%A1.mp3"]},
-    {title:"هو ذو اللطائف لا يغيب", dur:196, url:"https://archive.org/download/ibtihalat-na9shbandi/%D9%87%D9%88%20%D8%B0%D9%88%20%D8%A7%D9%84%D9%84%D8%B7%D8%A7%D8%A6%D9%81%20%D9%84%D8%A7%20%D9%8A%D8%BA%D9%8A%D8%A8.ogg", mirrors:["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D9%87%D9%88%20%D8%B0%D9%88%20%D8%A7%D9%84%D9%84%D8%B7%D8%A7%D8%A6%D9%81%20%D9%84%D8%A7%20%D9%8A%D8%BA%D9%8A%D8%A8.ogg", "https://archive.org/download/ibtihalat-na9shbandi/%D9%87%D9%88%20%D8%B0%D9%88%20%D8%A7%D9%84%D9%84%D8%B7%D8%A7%D8%A6%D9%81%20%D9%84%D8%A7%20%D9%8A%D8%BA%D9%8A%D8%A8.mp3", "https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D9%87%D9%88%20%D8%B0%D9%88%20%D8%A7%D9%84%D9%84%D8%B7%D8%A7%D8%A6%D9%81%20%D9%84%D8%A7%20%D9%8A%D8%BA%D9%8A%D8%A8.mp3", "https://ia600108.us.archive.org/17/items/ibtihalat-na9shbandi/%D9%87%D9%88%20%D8%B0%D9%88%20%D8%A7%D9%84%D9%84%D8%B7%D8%A7%D8%A6%D9%81%20%D9%84%D8%A7%20%D9%8A%D8%BA%D9%8A%D8%A8.mp3"]},
-    {title:"تبتلت مشتاقًا", dur:234, url:"https://archive.org/download/ibtihalat-na9shbandi/%D8%AA%D8%A8%D8%AA%D9%84%D8%AA%20%D9%85%D8%B4%D8%AA%D8%A7%D9%82%D8%A7.ogg", mirrors:["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D8%AA%D8%A8%D8%AA%D9%84%D8%AA%20%D9%85%D8%B4%D8%AA%D8%A7%D9%82%D8%A7.ogg", "https://archive.org/download/ibtihalat-na9shbandi/%D8%AA%D8%A8%D8%AA%D9%84%D8%AA%20%D9%85%D8%B4%D8%AA%D8%A7%D9%82%D8%A7.mp3", "https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D8%AA%D8%A8%D8%AA%D9%84%D8%AA%20%D9%85%D8%B4%D8%AA%D8%A7%D9%82%D8%A7.mp3", "https://ia600108.us.archive.org/17/items/ibtihalat-na9shbandi/%D8%AA%D8%A8%D8%AA%D9%84%D8%AA%20%D9%85%D8%B4%D8%AA%D8%A7%D9%82%D8%A7.mp3"]},
     {title:"جلّ شأن الإله", dur:243, url:"https://archive.org/download/ibtihalat-na9shbandi/%D8%AC%D9%84%20%D8%B4%D8%A3%D9%86%20%D8%A7%D9%84%D8%A7%D9%84%D9%87.ogg", mirrors:["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D8%AC%D9%84%20%D8%B4%D8%A3%D9%86%20%D8%A7%D9%84%D8%A7%D9%84%D9%87.ogg", "https://archive.org/download/ibtihalat-na9shbandi/%D8%AC%D9%84%20%D8%B4%D8%A3%D9%86%20%D8%A7%D9%84%D8%A7%D9%84%D9%87.mp3", "https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D8%AC%D9%84%20%D8%B4%D8%A3%D9%86%20%D8%A7%D9%84%D8%A7%D9%84%D9%87.mp3", "https://ia600108.us.archive.org/17/items/ibtihalat-na9shbandi/%D8%AC%D9%84%20%D8%B4%D8%A3%D9%86%20%D8%A7%D9%84%D8%A7%D9%84%D9%87.mp3"]},
-    {title:"اسماء الله الحسنى", dur:203, url:"https://archive.org/download/ibtihalat-na9shbandi/36%20%D8%A7%D8%B3%D9%85%D8%A7%D8%A1%20%D8%A7%D9%84%D9%84%D9%87%20%D8%A7%D9%84%D8%AD%D8%B3%D9%86%D9%89.mp3", mirrors:["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/36%20%D8%A7%D8%B3%D9%85%D8%A7%D8%A1%20%D8%A7%D9%84%D9%84%D9%87%20%D8%A7%D9%84%D8%AD%D8%B3%D9%86%D9%89.mp3"]},
-    {title:"eeأغيب", dur:197, url:"https://archive.org/download/ibtihalat-na9shbandi/ee%D8%A3%D8%BA%D9%8A%D8%A8.mp3", mirrors:["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/ee%D8%A3%D8%BA%D9%8A%D8%A8.mp3"]},
-    {title:"الاذان", dur:159, url:"https://archive.org/download/ibtihalat-na9shbandi/%D8%A7%D9%84%D8%A7%D8%B0%D8%A7%D9%86.mp3", mirrors:["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D8%A7%D9%84%D8%A7%D8%B0%D8%A7%D9%86.mp3"]},
-    {title:"البديع", dur:251, url:"https://archive.org/download/ibtihalat-na9shbandi/%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D8%B9.mp3", mirrors:["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D8%B9.mp3"]},
-    {title:"ايها الناس", dur:210, url:"https://archive.org/download/ibtihalat-na9shbandi/%D8%A7%D9%8A%D9%87%D8%A7%20%D8%A7%D9%84%D9%86%D8%A7%D8%B3.mp3", mirrors:["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D8%A7%D9%8A%D9%87%D8%A7%20%D8%A7%D9%84%D9%86%D8%A7%D8%B3.mp3"]},
-    {title:"تبتلت مشتاقا", dur:234, url:"https://archive.org/download/ibtihalat-na9shbandi/%D8%AA%D8%A8%D8%AA%D9%84%D8%AA%20%D9%85%D8%B4%D8%AA%D8%A7%D9%82%D8%A7.mp3", mirrors:["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D8%AA%D8%A8%D8%AA%D9%84%D8%AA%20%D9%85%D8%B4%D8%AA%D8%A7%D9%82%D8%A7.mp3"]},
-    {title:"جل شأن الاله", dur:243, url:"https://archive.org/download/ibtihalat-na9shbandi/%D8%AC%D9%84%20%D8%B4%D8%A3%D9%86%20%D8%A7%D9%84%D8%A7%D9%84%D9%87.mp3", mirrors:["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D8%AC%D9%84%20%D8%B4%D8%A3%D9%86%20%D8%A7%D9%84%D8%A7%D9%84%D9%87.mp3"]},
-    {title:"سورة الفجر", dur:436, url:"https://archive.org/download/ibtihalat-na9shbandi/%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%81%D8%AC%D8%B1.mp3", mirrors:["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%81%D8%AC%D8%B1.mp3"], subject:"سورة الفجر"},
+    {title:"ما يشاء", dur:206, url:"https://archive.org/download/ibtihalat-na9shbandi/%D9%85%D8%A7%D9%8A%D8%B4%D8%A7%D8%A1.mp3", mirrors:["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D9%85%D8%A7%D9%8A%D8%B4%D8%A7%D8%A1.mp3"]},
+    {title:"يا نور كل شيء", dur:243, url:"https://archive.org/download/ibtihalat-na9shbandi/%D9%8A%D8%A7%20%D9%86%D9%88%D8%B1%20%D9%83%D9%84%20%D8%B4%D9%8A%D8%A1.ogg", mirrors:["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D9%8A%D8%A7%20%D9%86%D9%88%D8%B1%20%D9%83%D9%84%20%D8%B4%D9%8A%D8%A1.ogg", "https://archive.org/download/ibtihalat-na9shbandi/%D9%8A%D8%A7%20%D9%86%D9%88%D8%B1%20%D9%83%D9%84%20%D8%B4%D9%8A%D8%A1.mp3", "https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D9%8A%D8%A7%20%D9%86%D9%88%D8%B1%20%D9%83%D9%84%20%D8%B4%D9%8A%D8%A1.mp3", "https://ia600108.us.archive.org/17/items/ibtihalat-na9shbandi/%D9%8A%D8%A7%20%D9%86%D9%88%D8%B1%20%D9%83%D9%84%20%D8%B4%D9%8A%D8%A1.mp3"]},
+    {title:"تبتلت مشتاقًا", dur:234, url:"https://archive.org/download/ibtihalat-na9shbandi/%D8%AA%D8%A8%D8%AA%D9%84%D8%AA%20%D9%85%D8%B4%D8%AA%D8%A7%D9%82%D8%A7.ogg", mirrors:["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D8%AA%D8%A8%D8%AA%D9%84%D8%AA%20%D9%85%D8%B4%D8%AA%D8%A7%D9%82%D8%A7.ogg", "https://archive.org/download/ibtihalat-na9shbandi/%D8%AA%D8%A8%D8%AA%D9%84%D8%AA%20%D9%85%D8%B4%D8%AA%D8%A7%D9%82%D8%A7.mp3", "https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D8%AA%D8%A8%D8%AA%D9%84%D8%AA%20%D9%85%D8%B4%D8%AA%D8%A7%D9%82%D8%A7.mp3", "https://ia600108.us.archive.org/17/items/ibtihalat-na9shbandi/%D8%AA%D8%A8%D8%AA%D9%84%D8%AA%20%D9%85%D8%B4%D8%AA%D8%A7%D9%82%D8%A7.mp3"]},
     {title:"عثمان", dur:226, url:"https://archive.org/download/ibtihalat-na9shbandi/%D8%B9%D8%AB%D9%85%D8%A7%D9%86.MP3", mirrors:["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D8%B9%D8%AB%D9%85%D8%A7%D9%86.MP3"]},
+    {title:"أغيب", dur:197, url:"https://archive.org/download/ibtihalat-na9shbandi/ee%D8%A3%D8%BA%D9%8A%D8%A8.mp3", mirrors:["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/ee%D8%A3%D8%BA%D9%8A%D8%A8.mp3"]},
+    {title:"البديع", dur:251, url:"https://archive.org/download/ibtihalat-na9shbandi/%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D8%B9.mp3", mirrors:["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D8%B9.mp3"]},
     {title:"قبضة الله", dur:251, url:"https://archive.org/download/ibtihalat-na9shbandi/%D9%82%D8%A8%D8%B6%D8%A9%20%D8%A7%D9%84%D9%84%D9%87.mp3", mirrors:["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D9%82%D8%A8%D8%B6%D8%A9%20%D8%A7%D9%84%D9%84%D9%87.mp3"]},
-    {title:"مايشاء", dur:206, url:"https://archive.org/download/ibtihalat-na9shbandi/%D9%85%D8%A7%D9%8A%D8%B4%D8%A7%D8%A1.mp3", mirrors:["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D9%85%D8%A7%D9%8A%D8%B4%D8%A7%D8%A1.mp3"]},
+    {title:"هو ذو اللطائف لا يغيب", dur:196, url:"https://archive.org/download/ibtihalat-na9shbandi/%D9%87%D9%88%20%D8%B0%D9%88%20%D8%A7%D9%84%D9%84%D8%B7%D8%A7%D8%A6%D9%81%20%D9%84%D8%A7%20%D9%8A%D8%BA%D9%8A%D8%A8.ogg", mirrors:["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D9%87%D9%88%20%D8%B0%D9%88%20%D8%A7%D9%84%D9%84%D8%B7%D8%A7%D8%A6%D9%81%20%D9%84%D8%A7%20%D9%8A%D8%BA%D9%8A%D8%A8.ogg", "https://archive.org/download/ibtihalat-na9shbandi/%D9%87%D9%88%20%D8%B0%D9%88%20%D8%A7%D9%84%D9%84%D8%B7%D8%A7%D8%A6%D9%81%20%D9%84%D8%A7%20%D9%8A%D8%BA%D9%8A%D8%A8.mp3", "https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D9%87%D9%88%20%D8%B0%D9%88%20%D8%A7%D9%84%D9%84%D8%B7%D8%A7%D8%A6%D9%81%20%D9%84%D8%A7%20%D9%8A%D8%BA%D9%8A%D8%A8.mp3", "https://ia600108.us.archive.org/17/items/ibtihalat-na9shbandi/%D9%87%D9%88%20%D8%B0%D9%88%20%D8%A7%D9%84%D9%84%D8%B7%D8%A7%D8%A6%D9%81%20%D9%84%D8%A7%20%D9%8A%D8%BA%D9%8A%D8%A8.mp3"]},
+    {title:"أيها الناس", dur:210, url:"https://archive.org/download/ibtihalat-na9shbandi/%D8%A7%D9%8A%D9%87%D8%A7%20%D8%A7%D9%84%D9%86%D8%A7%D8%B3.mp3", mirrors:["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D8%A7%D9%8A%D9%87%D8%A7%20%D8%A7%D9%84%D9%86%D8%A7%D8%B3.mp3"]},
+    {title:"أسماء الله الحسنى", dur:203, url:"https://archive.org/download/ibtihalat-na9shbandi/36%20%D8%A7%D8%B3%D9%85%D8%A7%D8%A1%20%D8%A7%D9%84%D9%84%D9%87%20%D8%A7%D9%84%D8%AD%D8%B3%D9%86%D9%89.mp3", mirrors:["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/36%20%D8%A7%D8%B3%D9%85%D8%A7%D8%A1%20%D8%A7%D9%84%D9%84%D9%87%20%D8%A7%D9%84%D8%AD%D8%B3%D9%86%D9%89.mp3"]},
+    {title:"الاذان", dur:159, url:"https://archive.org/download/ibtihalat-na9shbandi/%D8%A7%D9%84%D8%A7%D8%B0%D8%A7%D9%86.mp3", mirrors:["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D8%A7%D9%84%D8%A7%D8%B0%D8%A7%D9%86.mp3"]},
+    {title:"سورة الفجر", dur:436, url:"https://archive.org/download/ibtihalat-na9shbandi/%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%81%D8%AC%D8%B1.mp3", mirrors:["https://ia800108.us.archive.org/17/items/ibtihalat-na9shbandi/%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%81%D8%AC%D8%B1.mp3"], subject:"سورة الفجر"},
   ]},
   {name:"الشيخ محمد متولي الشعراوي",cat:"ديني",short:"الشعراوي",kind:"تفسير",tracks:[
+    {title:"خواطر حول سورة فاطر", dur:22887, url:"https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/035_Fatir.mp3", mirrors:["https://ia802800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/035_Fatir.mp3"]},
+    {title:"خواطر حول سورة يوسف", dur:35037, url:"https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/012_Yusuf.mp3", mirrors:["https://ia802800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/012_Yusuf.mp3"]},
+    {title:"خواطر حول سورة محمد", dur:14770, url:"https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/047_Muhammad.mp3", mirrors:["https://ia802800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/047_Muhammad.mp3"]},
+    {title:"خواطر حول سورة الشعراء", dur:28088, url:"https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/026_Ash-Shuara.mp3", mirrors:["https://ia802800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/026_Ash-Shuara.mp3"]},
+    {title:"خواطر حول سورة الحجر", dur:24170, url:"https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/015_Al-Hijr.mp3", mirrors:["https://ia802800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/015_Al-Hijr.mp3"]},
+    {title:"خواطر حول سورة الدخان", dur:18806, url:"https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/044_Ad-Dukhan.mp3", mirrors:["https://ia802800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/044_Ad-Dukhan.mp3"]},
+    {title:"خواطر حول سورة المؤمنون", dur:34559, url:"https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/023_Al-Muminen.mp3", mirrors:["https://ia802800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/023_Al-Muminen.mp3"]},
     {title:"خواطر حول سورة الفاتحة", dur:5765, url:"https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/001_Al-Fatihah.ogg", mirrors:["https://ia802800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/001_Al-Fatihah.ogg", "https://ia902800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/001_Al-Fatihah.ogg", "https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/001_Al-Fatihah.mp3"]},
     {title:"خواطر حول سورة يس", dur:28634, url:"https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/036_Ya-Sen.ogg", mirrors:["https://ia802800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/036_Ya-Sen.ogg", "https://ia902800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/036_Ya-Sen.ogg", "https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/036_Ya-Sen.mp3"]},
-    {title:"مقدمة التفسير", dur:9522, url:"https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/000_Intro.mp3", mirrors:["https://ia802800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/000_Intro.mp3"]},
-    {title:"خواطر حول سورة يوسف", dur:35037, url:"https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/012_Yusuf.mp3", mirrors:["https://ia802800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/012_Yusuf.mp3"]},
-    {title:"خواطر حول سورة الحجر", dur:24170, url:"https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/015_Al-Hijr.mp3", mirrors:["https://ia802800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/015_Al-Hijr.mp3"]},
+    {title:"خواطر حول سورة ص", dur:20189, url:"https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/038_Sad.mp3", mirrors:["https://ia802800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/038_Sad.mp3"]},
     {title:"خواطر حول سورة طه", dur:38447, url:"https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/020_Ta-Ha.mp3", mirrors:["https://ia802800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/020_Ta-Ha.mp3"]},
-    {title:"خواطر حول سورة المؤمنون", dur:34559, url:"https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/023_Al-Muminen.mp3", mirrors:["https://ia802800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/023_Al-Muminen.mp3"]},
-    {title:"خواطر حول سورة الشعراء", dur:28088, url:"https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/026_Ash-Shuara.mp3", mirrors:["https://ia802800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/026_Ash-Shuara.mp3"]},
+    {title:"مقدمة التفسير", dur:9522, url:"https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/000_Intro.mp3", mirrors:["https://ia802800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/000_Intro.mp3"]},
     {title:"خواطر حول سورة لقمان", dur:36008, url:"https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/031_Luqman.mp3", mirrors:["https://ia802800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/031_Luqman.mp3"]},
-    {title:"خواطر حول سورة فاطر", dur:22887, url:"https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/035_Fatir.mp3", mirrors:["https://ia802800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/035_Fatir.mp3"]},
-    {title:"خواطر حول سورة الزمر", dur:20189, url:"https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/038_Sad.mp3", mirrors:["https://ia802800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/038_Sad.mp3"]},
-    {title:"خواطر حول سورة الشورى", dur:27670, url:"https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/041_Fussilat.mp3", mirrors:["https://ia802800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/041_Fussilat.mp3"]},
-    {title:"خواطر حول سورة الجاثية", dur:18806, url:"https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/044_Ad-Dukhan.mp3", mirrors:["https://ia802800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/044_Ad-Dukhan.mp3"]},
-    {title:"خواطر حول سورة الفتح", dur:14770, url:"https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/047_Muhammad.mp3", mirrors:["https://ia802800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/047_Muhammad.mp3"]},
+    {title:"خواطر حول سورة فصلت", dur:27670, url:"https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/041_Fussilat.mp3", mirrors:["https://ia802800.us.archive.org/24/items/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/041_Fussilat.mp3"]},
   ]},
   {name:"الشيخ عبد الرحمن السديس",cat:"ديني",short:"السديس",kind:"تلاوة",tracks:[
-    {title:"سورة الملك", dur:319, url:"https://archive.org/download/www.elahmad.com_15/067.ogg", mirrors:["https://ia601506.us.archive.org/1/items/www.elahmad.com_15/067.ogg", "https://ia801506.us.archive.org/1/items/www.elahmad.com_15/067.ogg", "https://archive.org/download/www.elahmad.com_15/067.mp3"], subject:"سورة الملك"},
-    {title:"دعاء", dur:39, url:"https://archive.org/download/DoaaAl_sudais_6/Al_Sudais_6.ogg", mirrors:["https://ia800505.us.archive.org/11/items/DoaaAl_sudais_6/Al_Sudais_6.ogg", "https://ia600505.us.archive.org/11/items/DoaaAl_sudais_6/Al_Sudais_6.ogg", "https://archive.org/download/DoaaAl_sudais_6/Al_Sudais_6.mp3"]},
-    {title:"سورة يس", dur:794, url:"https://archive.org/download/www.elahmad.com_15/036.ogg", mirrors:["https://ia601506.us.archive.org/1/items/www.elahmad.com_15/036.ogg", "https://ia801506.us.archive.org/1/items/www.elahmad.com_15/036.ogg", "https://archive.org/download/www.elahmad.com_15/036.mp3"], subject:"سورة يس"},
-    {title:"سورة البقرة", dur:5627, url:"https://archive.org/download/Abdulrahman_Alsudaes/002.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/002.mp3"], subject:"سورة البقرة"},
-    {title:"سورة الأنعام", dur:2906, url:"https://archive.org/download/Abdulrahman_Alsudaes/006.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/006.mp3"], subject:"سورة الأنعام"},
-    {title:"سورة هود", dur:1865, url:"https://archive.org/download/Abdulrahman_Alsudaes/011.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/011.mp3"], subject:"سورة هود"},
-    {title:"سورة النحل", dur:1805, url:"https://archive.org/download/Abdulrahman_Alsudaes/016.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/016.mp3"], subject:"سورة النحل"},
-    {title:"سورة الأنبياء", dur:1158, url:"https://archive.org/download/Abdulrahman_Alsudaes/021.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/021.mp3"], subject:"سورة الأنبياء"},
     {title:"سورة الفرقان", dur:823, url:"https://archive.org/download/Abdulrahman_Alsudaes/025.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/025.mp3"], subject:"سورة الفرقان"},
-    {title:"سورة الروم", dur:766, url:"https://archive.org/download/Abdulrahman_Alsudaes/030.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/030.mp3"], subject:"سورة الروم"},
+    {title:"سورة الأنعام", dur:2906, url:"https://archive.org/download/Abdulrahman_Alsudaes/006.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/006.mp3"], subject:"سورة الأنعام"},
+    {title:"سورة الدخان", dur:349, url:"https://archive.org/download/Abdulrahman_Alsudaes/044.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/044.mp3"], subject:"سورة الدخان"},
+    {title:"سورة البقرة", dur:5627, url:"https://archive.org/download/Abdulrahman_Alsudaes/002.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/002.mp3"], subject:"سورة البقرة"},
+    {title:"دعاء", dur:39, url:"https://archive.org/download/DoaaAl_sudais_6/Al_Sudais_6.ogg", mirrors:["https://ia800505.us.archive.org/11/items/DoaaAl_sudais_6/Al_Sudais_6.ogg", "https://ia600505.us.archive.org/11/items/DoaaAl_sudais_6/Al_Sudais_6.ogg", "https://archive.org/download/DoaaAl_sudais_6/Al_Sudais_6.mp3"]},
+    {title:"سورة الحجرات", dur:358, url:"https://archive.org/download/Abdulrahman_Alsudaes/049.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/049.mp3"], subject:"سورة الحجرات"},
+    {title:"سورة الملك", dur:319, url:"https://archive.org/download/www.elahmad.com_15/067.ogg", mirrors:["https://ia601506.us.archive.org/1/items/www.elahmad.com_15/067.ogg", "https://ia801506.us.archive.org/1/items/www.elahmad.com_15/067.ogg", "https://archive.org/download/www.elahmad.com_15/067.mp3"], subject:"سورة الملك"},
+    {title:"سورة القمر", dur:378, url:"https://archive.org/download/Abdulrahman_Alsudaes/054.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/054.mp3"], subject:"سورة القمر"},
+    {title:"سورة الحشر", dur:417, url:"https://archive.org/download/Abdulrahman_Alsudaes/059.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/059.mp3"], subject:"سورة الحشر"},
+    {title:"سورة المنافقون", dur:180, url:"https://archive.org/download/Abdulrahman_Alsudaes/063.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/063.mp3"], subject:"سورة المنافقون"},
+    {title:"سورة غافر", dur:1165, url:"https://archive.org/download/Abdulrahman_Alsudaes/040.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/040.mp3"], subject:"سورة غافر"},
     {title:"سورة فاطر", dur:729, url:"https://archive.org/download/Abdulrahman_Alsudaes/035.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/035.mp3"], subject:"سورة فاطر"},
-    {title:"سورة فصلت", dur:1165, url:"https://archive.org/download/Abdulrahman_Alsudaes/040.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/040.mp3"], subject:"سورة فصلت"},
-    {title:"سورة الجاثية", dur:349, url:"https://archive.org/download/Abdulrahman_Alsudaes/044.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/044.mp3"], subject:"سورة الجاثية"},
-    {title:"سورة ق", dur:358, url:"https://archive.org/download/Abdulrahman_Alsudaes/049.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/049.mp3"], subject:"سورة ق"},
-    {title:"سورة الرحمن", dur:378, url:"https://archive.org/download/Abdulrahman_Alsudaes/054.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/054.mp3"], subject:"سورة الرحمن"},
-    {title:"سورة الممتحنة", dur:417, url:"https://archive.org/download/Abdulrahman_Alsudaes/059.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/059.mp3"], subject:"سورة الممتحنة"},
-    {title:"سورة التغابن", dur:180, url:"https://archive.org/download/Abdulrahman_Alsudaes/063.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/063.mp3"], subject:"سورة التغابن"},
-    {title:"سورة الحاقة", dur:305, url:"https://archive.org/download/Abdulrahman_Alsudaes/068.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/068.mp3"], subject:"سورة الحاقة"},
-    {title:"سورة المدثر", dur:200, url:"https://archive.org/download/Abdulrahman_Alsudaes/073.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/073.mp3"], subject:"سورة المدثر"},
-    {title:"سورة النازعات", dur:214, url:"https://archive.org/download/Abdulrahman_Alsudaes/078.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/078.mp3"], subject:"سورة النازعات"},
+    {title:"سورة القلم", dur:305, url:"https://archive.org/download/Abdulrahman_Alsudaes/068.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/068.mp3"], subject:"سورة القلم"},
+    {title:"سورة النبأ", dur:214, url:"https://archive.org/download/Abdulrahman_Alsudaes/078.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/078.mp3"], subject:"سورة النبأ"},
+    {title:"سورة المزمل", dur:200, url:"https://archive.org/download/Abdulrahman_Alsudaes/073.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/073.mp3"], subject:"سورة المزمل"},
+    {title:"سورة الأنبياء", dur:1158, url:"https://archive.org/download/Abdulrahman_Alsudaes/021.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/021.mp3"], subject:"سورة الأنبياء"},
+    {title:"سورة الروم", dur:766, url:"https://archive.org/download/Abdulrahman_Alsudaes/030.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/030.mp3"], subject:"سورة الروم"},
+    {title:"سورة النحل", dur:1805, url:"https://archive.org/download/Abdulrahman_Alsudaes/016.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/016.mp3"], subject:"سورة النحل"},
+    {title:"سورة يس", dur:794, url:"https://archive.org/download/www.elahmad.com_15/036.ogg", mirrors:["https://ia601506.us.archive.org/1/items/www.elahmad.com_15/036.ogg", "https://ia801506.us.archive.org/1/items/www.elahmad.com_15/036.ogg", "https://archive.org/download/www.elahmad.com_15/036.mp3"], subject:"سورة يس"},
+    {title:"سورة هود", dur:1865, url:"https://archive.org/download/Abdulrahman_Alsudaes/011.mp3", mirrors:["https://dn601309.us.archive.org/0/items/Abdulrahman_Alsudaes/011.mp3"], subject:"سورة هود"},
   ]},
   {name:"الشيخ سعود الشريم",cat:"ديني",short:"الشريم",kind:"تلاوة",tracks:[
-    {title:"سورة يس", dur:617, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/036.ogg", mirrors:["https://ia801605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/036.ogg", "https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/036.ogg", "https://archive.org/download/TvQuran.com__Al-Shuraim/036.mp3"], subject:"سورة يس"},
     {title:"سورة الملك", dur:273, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/067.ogg", mirrors:["https://ia801605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/067.ogg", "https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/067.ogg", "https://archive.org/download/TvQuran.com__Al-Shuraim/067.mp3"], subject:"سورة الملك"},
+    {title:"سورة الواقعة", dur:397, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/056.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/056.mp3"], subject:"سورة الواقعة"},
+    {title:"سورة يس", dur:617, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/036.ogg", mirrors:["https://ia801605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/036.ogg", "https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/036.ogg", "https://archive.org/download/TvQuran.com__Al-Shuraim/036.mp3"], subject:"سورة يس"},
+    {title:"سورة المدثر", dur:223, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/074.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/074.mp3"], subject:"سورة المدثر"},
     {title:"سورة البقرة", dur:5223, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/002.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/002.mp3"], subject:"سورة البقرة"},
-    {title:"سورة الأنعام", dur:2589, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/006.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/006.mp3"], subject:"سورة الأنعام"},
-    {title:"سورة هود", dur:1607, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/011.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/011.mp3"], subject:"سورة هود"},
-    {title:"سورة الحجر", dur:572, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/015.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/015.mp3"], subject:"سورة الحجر"},
-    {title:"سورة طه", dur:1024, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/020.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/020.mp3"], subject:"سورة طه"},
     {title:"سورة النور", dur:1112, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/024.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/024.mp3"], subject:"سورة النور"},
-    {title:"سورة العنكبوت", dur:825, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/029.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/029.mp3"], subject:"سورة العنكبوت"},
+    {title:"سورة طه", dur:1024, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/020.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/020.mp3"], subject:"سورة طه"},
+    {title:"سورة محمد", dur:456, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/047.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/047.mp3"], subject:"سورة محمد"},
+    {title:"سورة الذاريات", dur:304, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/051.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/051.mp3"], subject:"سورة الذاريات"},
     {title:"سورة الأحزاب", dur:1095, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/033.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/033.mp3"], subject:"سورة الأحزاب"},
-    {title:"سورة الزمر", dur:637, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/038.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/038.mp3"], subject:"سورة الزمر"},
-    {title:"سورة الزخرف", dur:687, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/042.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/042.mp3"], subject:"سورة الزخرف"},
-    {title:"سورة الفتح", dur:456, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/047.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/047.mp3"], subject:"سورة الفتح"},
-    {title:"سورة الطور", dur:304, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/051.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/051.mp3"], subject:"سورة الطور"},
-    {title:"سورة الحديد", dur:397, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/056.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/056.mp3"], subject:"سورة الحديد"},
-    {title:"سورة الصف", dur:282, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/060.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/060.mp3"], subject:"سورة الصف"},
-    {title:"سورة التحريم", dur:245, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/065.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/065.mp3"], subject:"سورة التحريم"},
-    {title:"سورة المعارج", dur:268, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/069.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/069.mp3"], subject:"سورة المعارج"},
-    {title:"سورة القيامة", dur:223, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/074.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/074.mp3"], subject:"سورة القيامة"},
-    {title:"سورة النازعات", dur:178, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/078.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/078.mp3"], subject:"سورة النازعات"},
+    {title:"سورة العنكبوت", dur:825, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/029.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/029.mp3"], subject:"سورة العنكبوت"},
+    {title:"سورة هود", dur:1607, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/011.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/011.mp3"], subject:"سورة هود"},
+    {title:"سورة الطلاق", dur:245, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/065.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/065.mp3"], subject:"سورة الطلاق"},
+    {title:"سورة الممتحنة", dur:282, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/060.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/060.mp3"], subject:"سورة الممتحنة"},
+    {title:"سورة الحاقة", dur:268, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/069.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/069.mp3"], subject:"سورة الحاقة"},
+    {title:"سورة الحجر", dur:572, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/015.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/015.mp3"], subject:"سورة الحجر"},
+    {title:"سورة الشورى", dur:687, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/042.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/042.mp3"], subject:"سورة الشورى"},
+    {title:"سورة النبأ", dur:178, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/078.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/078.mp3"], subject:"سورة النبأ"},
+    {title:"سورة ص", dur:637, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/038.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/038.mp3"], subject:"سورة ص"},
+    {title:"سورة الأنعام", dur:2589, url:"https://archive.org/download/TvQuran.com__Al-Shuraim/006.mp3", mirrors:["https://ia601605.us.archive.org/27/items/TvQuran.com__Al-Shuraim/006.mp3"], subject:"سورة الأنعام"},
   ]},
   {name:"الشيخ محمود خليل الحصري",cat:"ديني",short:"الحصري",kind:"تلاوة",tracks:[
     {title:"سورة الأنفال", dur:2313, url:"https://archive.org/download/TvQuran.comAlHussary/008.mp3", mirrors:["https://ia800805.us.archive.org/12/items/TvQuran.comAlHussary/008.mp3"], subject:"سورة الأنفال"},
-    {title:"سورة إبراهيم", dur:1502, url:"https://archive.org/download/TvQuran.comAlHussary/014.mp3", mirrors:["https://ia800805.us.archive.org/12/items/TvQuran.comAlHussary/014.mp3"], subject:"سورة إبراهيم"},
-    {title:"سورة طه", dur:2366, url:"https://archive.org/download/TvQuran.comAlHussary/020.mp3", mirrors:["https://ia800805.us.archive.org/12/items/TvQuran.comAlHussary/020.mp3"], subject:"سورة طه"},
+    {title:"سورة الذاريات", dur:688, url:"https://archive.org/download/TvQuran.comAlHussary/051.mp3", mirrors:["https://ia800805.us.archive.org/12/items/TvQuran.comAlHussary/051.mp3"], subject:"سورة الذاريات"},
+    {title:"سورة الحديد", dur:1110, url:"https://archive.org/download/TvQuran.comAlHussary/057.mp3", mirrors:["https://ia800805.us.archive.org/12/items/TvQuran.comAlHussary/057.mp3"], subject:"سورة الحديد"},
     {title:"سورة الشعراء", dur:2301, url:"https://archive.org/download/TvQuran.comAlHussary/026.mp3", mirrors:["https://ia800805.us.archive.org/12/items/TvQuran.comAlHussary/026.mp3"], subject:"سورة الشعراء"},
+    {title:"سورة القلم", dur:681, url:"https://archive.org/download/TvQuran.comAlHussary/068.mp3", mirrors:["https://ia800805.us.archive.org/12/items/TvQuran.comAlHussary/068.mp3"], subject:"سورة القلم"},
+    {title:"سورة طه", dur:2366, url:"https://archive.org/download/TvQuran.comAlHussary/020.mp3", mirrors:["https://ia800805.us.archive.org/12/items/TvQuran.comAlHussary/020.mp3"], subject:"سورة طه"},
+    {title:"سورة النبأ", dur:405, url:"https://archive.org/download/TvQuran.comAlHussary/078.mp3", mirrors:["https://ia800805.us.archive.org/12/items/TvQuran.comAlHussary/078.mp3"], subject:"سورة النبأ"},
+    {title:"سورة الزمر", dur:2032, url:"https://archive.org/download/TvQuran.comAlHussary/039.mp3", mirrors:["https://ia800805.us.archive.org/12/items/TvQuran.comAlHussary/039.mp3"], subject:"سورة الزمر"},
     {title:"سورة السجدة", dur:684, url:"https://archive.org/download/TvQuran.comAlHussary/032.mp3", mirrors:["https://ia800805.us.archive.org/12/items/TvQuran.comAlHussary/032.mp3"], subject:"سورة السجدة"},
-    {title:"سورة غافر", dur:2032, url:"https://archive.org/download/TvQuran.comAlHussary/039.mp3", mirrors:["https://ia800805.us.archive.org/12/items/TvQuran.comAlHussary/039.mp3"], subject:"سورة غافر"},
-    {title:"سورة محمد", dur:1155, url:"https://archive.org/download/TvQuran.comAlHussary/046.mp3", mirrors:["https://ia800805.us.archive.org/12/items/TvQuran.comAlHussary/046.mp3"], subject:"سورة محمد"},
-    {title:"سورة الطور", dur:688, url:"https://archive.org/download/TvQuran.comAlHussary/051.mp3", mirrors:["https://ia800805.us.archive.org/12/items/TvQuran.comAlHussary/051.mp3"], subject:"سورة الطور"},
-    {title:"سورة المجادلة", dur:1110, url:"https://archive.org/download/TvQuran.comAlHussary/057.mp3", mirrors:["https://ia800805.us.archive.org/12/items/TvQuran.comAlHussary/057.mp3"], subject:"سورة المجادلة"},
-    {title:"سورة المنافقون", dur:329, url:"https://archive.org/download/TvQuran.comAlHussary/062.mp3", mirrors:["https://ia800805.us.archive.org/12/items/TvQuran.comAlHussary/062.mp3"], subject:"سورة المنافقون"},
-    {title:"سورة الحاقة", dur:681, url:"https://archive.org/download/TvQuran.comAlHussary/068.mp3", mirrors:["https://ia800805.us.archive.org/12/items/TvQuran.comAlHussary/068.mp3"], subject:"سورة الحاقة"},
-    {title:"سورة المدثر", dur:385, url:"https://archive.org/download/TvQuran.comAlHussary/073.mp3", mirrors:["https://ia800805.us.archive.org/12/items/TvQuran.comAlHussary/073.mp3"], subject:"سورة المدثر"},
-    {title:"سورة النازعات", dur:405, url:"https://archive.org/download/TvQuran.comAlHussary/078.mp3", mirrors:["https://ia800805.us.archive.org/12/items/TvQuran.comAlHussary/078.mp3"], subject:"سورة النازعات"},
-    {title:"سورة البروج", dur:236, url:"https://archive.org/download/TvQuran.comAlHussary/084.mp3", mirrors:["https://ia800805.us.archive.org/12/items/TvQuran.comAlHussary/084.mp3"], subject:"سورة البروج"},
-    {title:"سورة البلد", dur:325, url:"https://archive.org/download/TvQuran.comAlHussary/089.mp3", mirrors:["https://ia800805.us.archive.org/12/items/TvQuran.comAlHussary/089.mp3"], subject:"سورة البلد"},
+    {title:"سورة الانشقاق", dur:236, url:"https://archive.org/download/TvQuran.comAlHussary/084.mp3", mirrors:["https://ia800805.us.archive.org/12/items/TvQuran.comAlHussary/084.mp3"], subject:"سورة الانشقاق"},
+    {title:"سورة الفجر", dur:325, url:"https://archive.org/download/TvQuran.comAlHussary/089.mp3", mirrors:["https://ia800805.us.archive.org/12/items/TvQuran.comAlHussary/089.mp3"], subject:"سورة الفجر"},
+    {title:"سورة المزمل", dur:385, url:"https://archive.org/download/TvQuran.comAlHussary/073.mp3", mirrors:["https://ia800805.us.archive.org/12/items/TvQuran.comAlHussary/073.mp3"], subject:"سورة المزمل"},
+    {title:"سورة إبراهيم", dur:1502, url:"https://archive.org/download/TvQuran.comAlHussary/014.mp3", mirrors:["https://ia800805.us.archive.org/12/items/TvQuran.comAlHussary/014.mp3"], subject:"سورة إبراهيم"},
+    {title:"سورة الأحقاف", dur:1155, url:"https://archive.org/download/TvQuran.comAlHussary/046.mp3", mirrors:["https://ia800805.us.archive.org/12/items/TvQuran.comAlHussary/046.mp3"], subject:"سورة الأحقاف"},
+    {title:"سورة الجمعة", dur:329, url:"https://archive.org/download/TvQuran.comAlHussary/062.mp3", mirrors:["https://ia800805.us.archive.org/12/items/TvQuran.comAlHussary/062.mp3"], subject:"سورة الجمعة"},
   ]},
   {name:"الشيخ محمد صديق المنشاوي",cat:"ديني",short:"المنشاوي",kind:"تلاوة",tracks:[
-    {title:"المصحف المرتل — الجزء", dur:550, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/001_R01_H01.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/001_R01_H01.mp3"]},
-    {title:"المصحف المرتل — الجزء", dur:511, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/017_R01_H05.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/017_R01_H05.mp3"]},
-    {title:"المصحف المرتل — الجزء", dur:416, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/033_R01_H09.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/033_R01_H09.mp3"]},
-    {title:"المصحف المرتل — الجزء", dur:442, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/049_R01_H13.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/049_R01_H13.mp3"]},
-    {title:"المصحف المرتل — الجزء", dur:487, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/065_R01_H17.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/065_R01_H17.mp3"]},
-    {title:"المصحف المرتل — الجزء", dur:473, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/081_R01_H21.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/081_R01_H21.mp3"]},
-    {title:"المصحف المرتل — الجزء", dur:569, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/097_R01_H25.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/097_R01_H25.mp3"]},
-    {title:"المصحف المرتل — الجزء", dur:395, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/113_R01_H29.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/113_R01_H29.mp3"]},
-    {title:"المصحف المرتل — الجزء", dur:408, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/129_R01_H33.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/129_R01_H33.mp3"]},
-    {title:"المصحف المرتل — الجزء", dur:404, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/145_R01_H37.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/145_R01_H37.mp3"]},
-    {title:"المصحف المرتل — الجزء", dur:413, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/161_R01_H41.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/161_R01_H41.mp3"]},
-    {title:"المصحف المرتل — الجزء", dur:375, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/177_R01_H45.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/177_R01_H45.mp3"]},
-    {title:"المصحف المرتل — الجزء", dur:366, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/193_R01_H49.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/193_R01_H49.mp3"]},
-    {title:"المصحف المرتل — الجزء", dur:402, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/209_R01_H53.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/209_R01_H53.mp3"]},
-    {title:"المصحف المرتل — الجزء", dur:416, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/225_R01_H57.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/225_R01_H57.mp3"]},
+    {title:"المصحف المرتل — الجزء 9 (الربع 65 من 240)", dur:487, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/065_R01_H17.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/065_R01_H17.mp3"]},
+    {title:"المصحف المرتل — الجزء 23 (الربع 177 من 240)", dur:375, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/177_R01_H45.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/177_R01_H45.mp3"]},
+    {title:"المصحف المرتل — الجزء 19 (الربع 145 من 240)", dur:404, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/145_R01_H37.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/145_R01_H37.mp3"]},
+    {title:"المصحف المرتل — الجزء 21 (الربع 161 من 240)", dur:413, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/161_R01_H41.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/161_R01_H41.mp3"]},
+    {title:"المصحف المرتل — الجزء 3 (الربع 17 من 240)", dur:511, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/017_R01_H05.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/017_R01_H05.mp3"]},
+    {title:"المصحف المرتل — الجزء 5 (الربع 33 من 240)", dur:416, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/033_R01_H09.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/033_R01_H09.mp3"]},
+    {title:"المصحف المرتل — الجزء 1 (الربع 1 من 240)", dur:550, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/001_R01_H01.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/001_R01_H01.mp3"]},
+    {title:"المصحف المرتل — الجزء 13 (الربع 97 من 240)", dur:569, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/097_R01_H25.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/097_R01_H25.mp3"]},
+    {title:"المصحف المرتل — الجزء 7 (الربع 49 من 240)", dur:442, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/049_R01_H13.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/049_R01_H13.mp3"]},
+    {title:"المصحف المرتل — الجزء 27 (الربع 209 من 240)", dur:402, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/209_R01_H53.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/209_R01_H53.mp3"]},
+    {title:"المصحف المرتل — الجزء 17 (الربع 129 من 240)", dur:408, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/129_R01_H33.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/129_R01_H33.mp3"]},
+    {title:"المصحف المرتل — الجزء 29 (الربع 225 من 240)", dur:416, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/225_R01_H57.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/225_R01_H57.mp3"]},
+    {title:"المصحف المرتل — الجزء 25 (الربع 193 من 240)", dur:366, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/193_R01_H49.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/193_R01_H49.mp3"]},
+    {title:"المصحف المرتل — الجزء 11 (الربع 81 من 240)", dur:473, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/081_R01_H21.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/081_R01_H21.mp3"]},
+    {title:"المصحف المرتل — الجزء 15 (الربع 113 من 240)", dur:395, url:"https://archive.org/download/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/113_R01_H29.mp3", mirrors:["https://ia803104.us.archive.org/8/items/240AlminshawiMorattalHighQualityQuranFullMp332kb240Part/113_R01_H29.mp3"]},
   ]},
   {name:"جاز",cat:"أجنبي",short:"جاز",kind:"موسيقى",tracks:[
     {title:"West End Blues", dur:203, url:"https://archive.org/download/westend-blues-hot-five/Westend%20Blues%20%28Hot%20Five%29.mp3"},
@@ -940,14 +924,14 @@ const STATIONS = [
     {title:"Trumpet Blues and Cantabile", dur:179, url:"https://archive.org/download/harry-james-trumpet-blues-and-cantabile/Harry%20James%20-%20Trumpet%20Blues%20and%20cantabile.mp3", mirrors:["https://dn601707.us.archive.org/0/items/harry-james-trumpet-blues-and-cantabile/Harry%20James%20-%20Trumpet%20Blues%20and%20cantabile.mp3"]},
     {title:"Bouncin With Me", dur:154, url:"https://archive.org/download/bouncin-with-me/Bouncin%27%20With%20Me.mp3", mirrors:["https://ia801001.us.archive.org/1/items/bouncin-with-me/Bouncin%27%20With%20Me.mp3"]},
     {title:"Cherokee", dur:204, url:"https://archive.org/download/cherokee_202605/Cherokee.mp3", mirrors:["https://dn601709.us.archive.org/0/items/cherokee_202605/Cherokee.mp3"]},
-    {title:"caravan", dur:212, url:"https://archive.org/download/caravan_249/CaravanBunnyBerriganHmv68632.mp3", mirrors:["https://ia800103.us.archive.org/9/items/caravan_249/CaravanBunnyBerriganHmv68632.mp3"]},
+    {title:"Caravan", dur:212, url:"https://archive.org/download/caravan_249/CaravanBunnyBerriganHmv68632.mp3", mirrors:["https://ia800103.us.archive.org/9/items/caravan_249/CaravanBunnyBerriganHmv68632.mp3"]},
     {title:"Oriental stars", dur:171, url:"https://archive.org/download/loc-jukebox-36047-oriental-stars/jukebox-36047_oriental-stars.mp3", mirrors:["https://ia903205.us.archive.org/19/items/loc-jukebox-36047-oriental-stars/jukebox-36047_oriental-stars.mp3"]},
     {title:"Loose Lid Special", dur:172, url:"https://archive.org/download/b.-9344-tommy-dorsey-loose-lid-special/B.9344%20Tommy%20Dorsey%20-%20Loose%20Lid%20Special.mp3", mirrors:["https://dn601306.us.archive.org/0/items/b.-9344-tommy-dorsey-loose-lid-special/B.9344%20Tommy%20Dorsey%20-%20Loose%20Lid%20Special.mp3"]},
     {title:"Kansas City Kitty", dur:161, url:"https://archive.org/download/78_kansas-city-kitty_jack-teter-trio-jack-teter-lelie-donaldson_gbia0005011a/Kansas%20City%20Kitty%20-%20Jack%20Teter%20Trio%20-%20Jack%20Teter.mp3", mirrors:["https://ia601403.us.archive.org/13/items/78_kansas-city-kitty_jack-teter-trio-jack-teter-lelie-donaldson_gbia0005011a/Kansas%20City%20Kitty%20-%20Jack%20Teter%20Trio%20-%20Jack%20Teter.mp3"]},
-    {title:"Oh! Sister, aint that hot!", dur:179, url:"https://archive.org/download/loc-jukebox-67933-oh-sister-ain-t-that-hot/jukebox-67933_oh-sister-ain-t-that-hot.mp3", mirrors:["https://ia600506.us.archive.org/19/items/loc-jukebox-67933-oh-sister-ain-t-that-hot/jukebox-67933_oh-sister-ain-t-that-hot.mp3"]},
+    {title:"Oh! Sister, Ain't That Hot!", dur:179, url:"https://archive.org/download/loc-jukebox-67933-oh-sister-ain-t-that-hot/jukebox-67933_oh-sister-ain-t-that-hot.mp3", mirrors:["https://ia600506.us.archive.org/19/items/loc-jukebox-67933-oh-sister-ain-t-that-hot/jukebox-67933_oh-sister-ain-t-that-hot.mp3"]},
     {title:"Opus No. 1, Sans Melody", dur:221, url:"https://archive.org/download/78_opus-no-1-sans-melody_bud-jacobsons-jungle-kings-carl-rinker-bud-jacobson-bud-hu_gbia0022781b/Opus%20No.%201%2C%20Sans%20Melody%20-%20Bud%20Jacobson%27s%20Jungle%20Kings.mp3", mirrors:["https://ia800608.us.archive.org/7/items/78_opus-no-1-sans-melody_bud-jacobsons-jungle-kings-carl-rinker-bud-jacobson-bud-hu_gbia0022781b/Opus%20No.%201%2C%20Sans%20Melody%20-%20Bud%20Jacobson%27s%20Jungle%20Kings.mp3"]},
     {title:"Lover Come Back To Me", dur:176, url:"https://archive.org/download/lover-come-back-to-me_202608/Lover%20Come%20Back%20to%20Me.mp3", mirrors:["https://ia800904.us.archive.org/30/items/lover-come-back-to-me_202608/Lover%20Come%20Back%20to%20Me.mp3"]},
-    {title:"My man", dur:201, url:"https://archive.org/download/loc-jukebox-40082-my-man/jukebox-40082_my-man.mp3", mirrors:["https://ia600101.us.archive.org/29/items/loc-jukebox-40082-my-man/jukebox-40082_my-man.mp3"]},
+    {title:"My Man", dur:201, url:"https://archive.org/download/loc-jukebox-40082-my-man/jukebox-40082_my-man.mp3", mirrors:["https://ia600101.us.archive.org/29/items/loc-jukebox-40082-my-man/jukebox-40082_my-man.mp3"]},
   ]},
   {name:"أوبرا",cat:"أجنبي",short:"أوبرا",tracks:[
     {title:"E lucevan le stelle", dur:181, url:"https://archive.org/download/78_tosca---e-lucevan-le-stelle-the-stars-were-shining_enrico-caruso-puccini-victor-o_gbia0012566a/Tosca%20-%20E%20lucevan%20le%20stelle%20%28The%20Stars%20Wer%20-%20Enrico%20Caruso.mp3"},
@@ -956,7 +940,7 @@ const STATIONS = [
     {title:"Pimpinella - Florentine Song", dur:178, url:"https://archive.org/download/78_pimpinella-florentine-song_enrico-caruso-tchaikovsky_gbia0125024a/Pimpinella%20-%20Florentine%20Song%20-%20ENRICO%20CARUSO.mp3", mirrors:["https://dn801205.us.archive.org/0/items/78_pimpinella-florentine-song_enrico-caruso-tchaikovsky_gbia0125024a/Pimpinella%20-%20Florentine%20Song%20-%20ENRICO%20CARUSO.mp3"]},
     {title:"Recondita armonia", dur:144, url:"https://archive.org/download/78_recondita-armonia_enrico-caruso-puccini_gbia7021356a/Recondita%20armonia%20-%20ENRICO%20CARUSO%20-%20PUCCINI.mp3", mirrors:["https://ia801606.us.archive.org/13/items/78_recondita-armonia_enrico-caruso-puccini_gbia7021356a/Recondita%20armonia%20-%20ENRICO%20CARUSO%20-%20PUCCINI.mp3"]},
     {title:"Vesti la giubba (On With the Play!)", dur:154, url:"https://archive.org/download/78_vesti-la-giubba-on-with-the-play_enrico-caruso-leoncavallo_gbia3040252a/Vesti%20la%20giubba%20%28On%20With%20the%20Play%21%29%20-%20Enrico%20Caruso.mp3", mirrors:["https://ia801909.us.archive.org/6/items/78_vesti-la-giubba-on-with-the-play_enrico-caruso-leoncavallo_gbia3040252a/Vesti%20la%20giubba%20%28On%20With%20the%20Play%21%29%20-%20Enrico%20Caruso.mp3"]},
-    {title:"LA DONNA ب MOBILE (WOMAN IS FICKLE)", dur:139, url:"https://archive.org/download/78_la-donna-mobile-woman-is-fickle_enrico-caruso-verdi_gbia7023700b/LA%20DONNA%20%C3%88%20MOBILE%20%28WOMAN%20IS%20FICKLE%29%20-%20ENRICO%20CARUSO.mp3", mirrors:["https://dn801207.us.archive.org/0/items/78_la-donna-mobile-woman-is-fickle_enrico-caruso-verdi_gbia7023700b/LA%20DONNA%20%C3%88%20MOBILE%20%28WOMAN%20IS%20FICKLE%29%20-%20ENRICO%20CARUSO.mp3"]},
+    {title:"La donna è mobile (Woman Is Fickle)", dur:139, url:"https://archive.org/download/78_la-donna-mobile-woman-is-fickle_enrico-caruso-verdi_gbia7023700b/LA%20DONNA%20%C3%88%20MOBILE%20%28WOMAN%20IS%20FICKLE%29%20-%20ENRICO%20CARUSO.mp3", mirrors:["https://dn801207.us.archive.org/0/items/78_la-donna-mobile-woman-is-fickle_enrico-caruso-verdi_gbia7023700b/LA%20DONNA%20%C3%88%20MOBILE%20%28WOMAN%20IS%20FICKLE%29%20-%20ENRICO%20CARUSO.mp3"]},
     {title:"Tarantella Neapolitan", dur:198, url:"https://archive.org/download/78_tarantella-neapolitan_enrico-caruso-pepoli-rossini_gbia0543603a/Tarantella%20Neapolitan%20-%20ENRICO%20CARUSO%20-%20Pepoli.mp3", mirrors:["https://ia601501.us.archive.org/32/items/78_tarantella-neapolitan_enrico-caruso-pepoli-rossini_gbia0543603a/Tarantella%20Neapolitan%20-%20ENRICO%20CARUSO%20-%20Pepoli.mp3"]},
     {title:"Madama Butterfly-Ve lo dissi? (Did I Not Tell You?)", dur:229, url:"https://archive.org/download/78_madama-butterfly-ve-lo-dissi-did-i-not-tell-you_enrico-caruso-antonio-scotti-puccin_gbia0520635a/Madama%20Butterfly-Ve%20lo%20dissi%3F%20%28Did%20I%20Not%20T.mp3", mirrors:["https://dn801200.us.archive.org/0/items/78_madama-butterfly-ve-lo-dissi-did-i-not-tell-you_enrico-caruso-antonio-scotti-puccin_gbia0520635a/Madama%20Butterfly-Ve%20lo%20dissi%3F%20%28Did%20I%20Not%20T.mp3"]},
     {title:"Martha-Che vuol dir Cìo (Surprised and Astounded)", dur:227, url:"https://archive.org/download/78_martha-che-vuol-dir-co-surprised-and-astounded_alda-jacoby-caruso-journet-flotow_gbia0479654a/Martha-Che%20vuol%20dir%20C%C3%ACo%20%28Surp%20-%20Alda-Jacoby-Caruso-Journet.mp3", mirrors:["https://dn601306.us.archive.org/0/items/78_martha-che-vuol-dir-co-surprised-and-astounded_alda-jacoby-caruso-journet-flotow_gbia0479654a/Martha-Che%20vuol%20dir%20C%C3%ACo%20%28Surp%20-%20Alda-Jacoby-Caruso-Journet.mp3"]},
@@ -964,48 +948,47 @@ const STATIONS = [
     {title:"Serenade de Don Juan", dur:188, url:"https://archive.org/download/78_serenade-de-don-juan_enrico-caruso-tchaikovsky_gbia0077705a/Serenade%20de%20Don%20Juan%20-%20Enrico%20Caruso%20-%20Tchaikovsky.mp3", mirrors:["https://dn801201.us.archive.org/0/items/78_serenade-de-don-juan_enrico-caruso-tchaikovsky_gbia0077705a/Serenade%20de%20Don%20Juan%20-%20Enrico%20Caruso%20-%20Tchaikovsky.mp3"]},
   ]},
   {name:"بيانو",cat:"أجنبي",short:"بيانو",kind:"موسيقى",lic:"CC0 1.0",tracks:[
-    {title:"Fantasie Impromptu Op.", dur:326, url:"https://archive.org/download/musopen-chopin/Fantasie%20Impromptu%20Op.%2066.mp3"},
-    {title:"Grande Valse Brillante Op.", dur:319, url:"https://archive.org/download/musopen-chopin/Grande%20Valse%20Brilliante%20Op.18%20In%20E%20flat%20major.mp3"},
-    {title:"Mazurka Op. 17 no.", dur:299, url:"https://archive.org/download/musopen-chopin/Mazurka%20Op.%2017%20no.%204%20in%20A%20minor.mp3"},
+    {title:"Fantasie Impromptu Op. 66", dur:326, url:"https://archive.org/download/musopen-chopin/Fantasie%20Impromptu%20Op.%2066.mp3"},
+    {title:"Grande Valse Brillante Op. 18 in E flat major", dur:319, url:"https://archive.org/download/musopen-chopin/Grande%20Valse%20Brilliante%20Op.18%20In%20E%20flat%20major.mp3"},
+    {title:"Mazurka Op. 17 no. 4 in A minor", dur:299, url:"https://archive.org/download/musopen-chopin/Mazurka%20Op.%2017%20no.%204%20in%20A%20minor.mp3"},
     {title:"Allegro de concert, Op. 46 in A major", dur:760, url:"https://archive.org/download/musopen-chopin/Allegro%20de%20Concert%20Op.%2046%20in%20A%20Major.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/Allegro%20de%20Concert%20Op.%2046%20in%20A%20Major.mp3"]},
-    {title:"Impromptu no. 2 - Op.", dur:367, url:"https://archive.org/download/musopen-chopin/Impromptu%20no.%202%20-%20Op.%2036.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/Impromptu%20no.%202%20-%20Op.%2036.mp3"]},
-    {title:"Mazurka, Op. 24 no. 4 in B flat minor", dur:288, url:"https://archive.org/download/musopen-chopin/Mazurka%20Op.%2024%20no.%204%20in%20B%20flat%20minor.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/Mazurka%20Op.%2024%20no.%204%20in%20B%20flat%20minor.mp3"]},
-    {title:"Mazurka op. 56 no.", dur:112, url:"https://archive.org/download/musopen-chopin/Mazurka%20Op.%2056%20no.%202%20in%20C%20major.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/Mazurka%20Op.%2056%20no.%202%20in%20C%20major.mp3"]},
-    {title:"Mazurka, Op. 7 no 3 in F minor", dur:148, url:"https://archive.org/download/musopen-chopin/Mazurka%20Op.%207%20no.%203%20in%20F%20minor.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/Mazurka%20Op.%207%20no.%203%20in%20F%20minor.mp3"]},
-    {title:"Nocturne, Op. 27 no. 1 in C sharp minor", dur:352, url:"https://archive.org/download/musopen-chopin/Nocturne%20Op.%2027%20no.%201%20in%20C%20sharp%20minor.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/Nocturne%20Op.%2027%20no.%201%20in%20C%20sharp%20minor.mp3"]},
-    {title:"Nocturne, Op. 55 no. 1 in F minor", dur:316, url:"https://archive.org/download/musopen-chopin/Nocturne%20Op.%2055%20no.%201%20in%20F%20minor.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/Nocturne%20Op.%2055%20no.%201%20in%20F%20minor.mp3"]},
+    {title:"Impromptu no. 2, Op. 36", dur:367, url:"https://archive.org/download/musopen-chopin/Impromptu%20no.%202%20-%20Op.%2036.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/Impromptu%20no.%202%20-%20Op.%2036.mp3"]},
+    {title:"Mazurka Op. 24 no. 4 in B flat minor", dur:288, url:"https://archive.org/download/musopen-chopin/Mazurka%20Op.%2024%20no.%204%20in%20B%20flat%20minor.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/Mazurka%20Op.%2024%20no.%204%20in%20B%20flat%20minor.mp3"]},
+    {title:"Mazurka Op. 56 no. 2 in C major", dur:112, url:"https://archive.org/download/musopen-chopin/Mazurka%20Op.%2056%20no.%202%20in%20C%20major.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/Mazurka%20Op.%2056%20no.%202%20in%20C%20major.mp3"]},
+    {title:"Mazurka Op. 7 no. 3 in F minor", dur:148, url:"https://archive.org/download/musopen-chopin/Mazurka%20Op.%207%20no.%203%20in%20F%20minor.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/Mazurka%20Op.%207%20no.%203%20in%20F%20minor.mp3"]},
+    {title:"Nocturne Op. 27 no. 1 in C sharp minor", dur:352, url:"https://archive.org/download/musopen-chopin/Nocturne%20Op.%2027%20no.%201%20in%20C%20sharp%20minor.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/Nocturne%20Op.%2027%20no.%201%20in%20C%20sharp%20minor.mp3"]},
+    {title:"Nocturne Op. 55 no. 1 in F minor", dur:316, url:"https://archive.org/download/musopen-chopin/Nocturne%20Op.%2055%20no.%201%20in%20F%20minor.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/Nocturne%20Op.%2055%20no.%201%20in%20F%20minor.mp3"]},
     {title:"Nocturne Op. 9 no. 1 in B flat minor", dur:337, url:"https://archive.org/download/musopen-chopin/NocturneOp.9No.1InBFlatMinor.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/NocturneOp.9No.1InBFlatMinor.mp3"]},
-    {title:"Polonaise, B. 1 in G minor", dur:236, url:"https://archive.org/download/musopen-chopin/PolonaiseB.1InGMinor.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/PolonaiseB.1InGMinor.mp3"]},
-    {title:"Polonaise op. 26 no.", dur:480, url:"https://archive.org/download/musopen-chopin/PolonaiseOp.26No.2.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/PolonaiseOp.26No.2.mp3"]},
-    {title:"Prelude Op. 28 no.", dur:167, url:"https://archive.org/download/musopen-chopin/Prelude%20Op.%2028%20no.%2013.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/Prelude%20Op.%2028%20no.%2013.mp3"]},
-    {title:"Prelude Op. 28 no.", dur:115, url:"https://archive.org/download/musopen-chopin/Prelude%20Op.%2028%20no.%2021.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/Prelude%20Op.%2028%20no.%2021.mp3"]},
-    {title:"Prelude Op. 28 no.", dur:79, url:"https://archive.org/download/musopen-chopin/Prelude%20Op.%2028%20no.%209.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/Prelude%20Op.%2028%20no.%209.mp3"]},
-    {title:"Tarantelle Op.", dur:197, url:"https://archive.org/download/musopen-chopin/TarantelleOp.43.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/TarantelleOp.43.mp3"]},
+    {title:"Polonaise B. 1 in G minor", dur:236, url:"https://archive.org/download/musopen-chopin/PolonaiseB.1InGMinor.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/PolonaiseB.1InGMinor.mp3"]},
+    {title:"Polonaise Op. 26 no. 2", dur:480, url:"https://archive.org/download/musopen-chopin/PolonaiseOp.26No.2.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/PolonaiseOp.26No.2.mp3"]},
+    {title:"Prelude Op. 28 no. 13", dur:167, url:"https://archive.org/download/musopen-chopin/Prelude%20Op.%2028%20no.%2013.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/Prelude%20Op.%2028%20no.%2013.mp3"]},
+    {title:"Prelude Op. 28 no. 21", dur:115, url:"https://archive.org/download/musopen-chopin/Prelude%20Op.%2028%20no.%2021.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/Prelude%20Op.%2028%20no.%2021.mp3"]},
+    {title:"Prelude Op. 28 no. 9", dur:79, url:"https://archive.org/download/musopen-chopin/Prelude%20Op.%2028%20no.%209.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/Prelude%20Op.%2028%20no.%209.mp3"]},
+    {title:"Tarantelle Op. 43", dur:197, url:"https://archive.org/download/musopen-chopin/TarantelleOp.43.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/TarantelleOp.43.mp3"]},
     {title:"Waltz Op. 64 no. 1 in D flat major", dur:107, url:"https://archive.org/download/musopen-chopin/Waltz%20Op.%2064%20no.%201%20in%20D%20flat%20major.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/Waltz%20Op.%2064%20no.%201%20in%20D%20flat%20major.mp3"]},
     {title:"Waltz Op. 70 no. 2 in F minor", dur:185, url:"https://archive.org/download/musopen-chopin/Waltz%20Op.%2070%20no.%202%20in%20F%20minor.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/Waltz%20Op.%2070%20no.%202%20in%20F%20minor.mp3"]},
-    {title:"Waltz, B. 21 in A Flat Major", dur:118, url:"https://archive.org/download/musopen-chopin/WaltzB.21InAFlatMajor.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/WaltzB.21InAFlatMajor.mp3"]},
+    {title:"Waltz B. 21 in A flat major", dur:118, url:"https://archive.org/download/musopen-chopin/WaltzB.21InAFlatMajor.mp3", mirrors:["https://ia600404.us.archive.org/26/items/musopen-chopin/WaltzB.21InAFlatMajor.mp3"]},
   ]},
   {name:"كلاسيك",cat:"أجنبي",short:"كلاسيك",kind:"موسيقى",tracks:[
     {title:"Haydn: Symphony No. 95 in C minor - I. Allegro moderato", dur:265, url:"https://archive.org/download/haydn-95-harty-lsoi/Haydn_95_Harty_LSO%28i%29.mp3", mirrors:["https://dn601301.us.archive.org/0/items/haydn-95-harty-lsoi/Haydn_95_Harty_LSO%28i%29.mp3"]},
     {title:"Haydn: Symphony No. 95 in C minor - III. Minuetto and Trio", dur:199, url:"https://archive.org/download/haydn-95-harty-lsoi/Haydn_95_Harty_LSO%28iii%29.mp3", mirrors:["https://dn601301.us.archive.org/0/items/haydn-95-harty-lsoi/Haydn_95_Harty_LSO%28iii%29.mp3"]},
     {title:"Mozart: Symphony No. 36 in C, K. 425 (\"Linz\") - I. Adagio; Allegro spirituoso", dur:439, url:"https://archive.org/download/wdm-1354-mozart-sym-36-ii/WDM1354%20Mozart%20Sym%2036%20%28i%29.mp3", mirrors:["https://dn801704.us.archive.org/0/items/wdm-1354-mozart-sym-36-ii/WDM1354%20Mozart%20Sym%2036%20%28i%29.mp3"]},
     {title:"Mozart: Symphony No. 36 in C, K. 425 (\"Linz\") - III. Menuetto & Trio", dur:171, url:"https://archive.org/download/wdm-1354-mozart-sym-36-ii/WDM1354%20Mozart%20Sym%2036%20%28iii%29.mp3", mirrors:["https://dn801704.us.archive.org/0/items/wdm-1354-mozart-sym-36-ii/WDM1354%20Mozart%20Sym%2036%20%28iii%29.mp3"]},
-    {title:"I. Andante; Allegro ma non troppo", dur:782, url:"https://archive.org/download/SCHUBERTSymphonyNo.9TheGreat-NEWTRANSFER/01.I.AndanteAllegroMaNonTroppo.mp3", mirrors:["https://dn801702.us.archive.org/0/items/SCHUBERTSymphonyNo.9TheGreat-NEWTRANSFER/01.I.AndanteAllegroMaNonTroppo.mp3"]},
-    {title:"III. Scherzo", dur:481, url:"https://archive.org/download/SCHUBERTSymphonyNo.9TheGreat-NEWTRANSFER/03.Iii.Scherzo.mp3", mirrors:["https://dn801702.us.archive.org/0/items/SCHUBERTSymphonyNo.9TheGreat-NEWTRANSFER/03.Iii.Scherzo.mp3"]},
+    {title:"Schubert: Symphony No. 9 «The Great» - I. Andante; Allegro ma non troppo", dur:782, url:"https://archive.org/download/SCHUBERTSymphonyNo.9TheGreat-NEWTRANSFER/01.I.AndanteAllegroMaNonTroppo.mp3", mirrors:["https://dn801702.us.archive.org/0/items/SCHUBERTSymphonyNo.9TheGreat-NEWTRANSFER/01.I.AndanteAllegroMaNonTroppo.mp3"]},
+    {title:"Schubert: Symphony No. 9 «The Great» - III. Scherzo", dur:481, url:"https://archive.org/download/SCHUBERTSymphonyNo.9TheGreat-NEWTRANSFER/03.Iii.Scherzo.mp3", mirrors:["https://dn801702.us.archive.org/0/items/SCHUBERTSymphonyNo.9TheGreat-NEWTRANSFER/03.Iii.Scherzo.mp3"]},
     {title:"Bach-Goossens: Suite in G", dur:531, url:"https://archive.org/download/c-2273-bach-suite-in-g/C2273%20Bach%20Suite%20in%20G.mp3", mirrors:["https://dn601305.us.archive.org/0/items/c-2273-bach-suite-in-g/C2273%20Bach%20Suite%20in%20G.mp3"]},
     {title:"Stravinsky: Petrouchka", dur:2029, url:"https://archive.org/download/d-1521-4-stravinsky-petrouchka/D1521-4%20Stravinsky%20Petrouchka.mp3", mirrors:["https://dn801304.us.archive.org/0/items/d-1521-4-stravinsky-petrouchka/D1521-4%20Stravinsky%20Petrouchka.mp3"]},
     {title:"Haydn: Symphony No. 45 in F-Sharp minor (\"Farewell\") - I. Allegro assai", dur:189, url:"https://archive.org/download/haydn-45-wood-lsoiv/Haydn_45_Wood_LSO%28i%29.mp3", mirrors:["https://dn601704.us.archive.org/0/items/haydn-45-wood-lsoiv/Haydn_45_Wood_LSO%28i%29.mp3"]},
     {title:"Haydn: Symphony No. 45 in F-Sharp minor (\"Farewell\") - III. Menuetto", dur:216, url:"https://archive.org/download/haydn-45-wood-lsoiv/Haydn_45_Wood_LSO%28iii%29.mp3", mirrors:["https://dn601704.us.archive.org/0/items/haydn-45-wood-lsoiv/Haydn_45_Wood_LSO%28iii%29.mp3"]},
     {title:"Wagner: Tannhauser - Bacchanale (Venusberg Music)", dur:771, url:"https://archive.org/download/mx-193-tannhauser-bacchanale/MX193%20Tannhauser%20Bacchanale.mp3", mirrors:["https://dn801704.us.archive.org/0/items/mx-193-tannhauser-bacchanale/MX193%20Tannhauser%20Bacchanale.mp3"]},
-    {title:"Beethoven Piano Sonata #", dur:598, url:"https://archive.org/download/BeethovenPianoSonataNo.21Waldstein/BeethovenPianoSonata21.mp3", mirrors:["https://ia600501.us.archive.org/21/items/BeethovenPianoSonataNo.21Waldstein/BeethovenPianoSonata21.mp3"]},
-    {title:"Beethoven Piano Sonata #", dur:598, url:"https://archive.org/download/BeethovenPianoSonataNo.21Waldstein/BeethovenPianoSonata21_64kb.mp3", mirrors:["https://ia600501.us.archive.org/21/items/BeethovenPianoSonataNo.21Waldstein/BeethovenPianoSonata21_64kb.mp3"]},
-    {title:"Beethoven Piano Sonata #23", dur:1327, url:"https://archive.org/download/BeethovenPianoSonataNo.23/BeethovenPianoSonata23.mp3", mirrors:["https://ia801400.us.archive.org/1/items/BeethovenPianoSonataNo.23/BeethovenPianoSonata23.mp3"]},
-    {title:"Bach: Well-Tempered Clavier, Book I - Prelude and Fugue No. 8, BWV", dur:516, url:"https://archive.org/download/dx-1635-bach-p-f-8/DX1635%20Bach%20P%26F%208.mp3", mirrors:["https://dn601309.us.archive.org/0/items/dx-1635-bach-p-f-8/DX1635%20Bach%20P%26F%208.mp3"]},
-    {title:"I. Allegro moderato", dur:1008, url:"https://archive.org/download/TCHAIKOVSKYViolinConcerto-Milstein-NewTransfer/01.I.AllegroModerato.mp3", mirrors:["https://dn801303.us.archive.org/0/items/TCHAIKOVSKYViolinConcerto-Milstein-NewTransfer/01.I.AllegroModerato.mp3"]},
-    {title:"II. Canzonetta", dur:375, url:"https://archive.org/download/TCHAIKOVSKYViolinConcerto-Milstein-NewTransfer/02.Ii.Canzonetta.mp3", mirrors:["https://dn801303.us.archive.org/0/items/TCHAIKOVSKYViolinConcerto-Milstein-NewTransfer/02.Ii.Canzonetta.mp3"]},
-    {title:"Chopin: Polonaise No. 6 in A-Flat, Op.", dur:443, url:"https://archive.org/download/46-0005-fpq-chopin-polonaise/46-0005%20FPQ%20Chopin%20Polonaise.mp3", mirrors:["https://dn801204.us.archive.org/0/items/46-0005-fpq-chopin-polonaise/46-0005%20FPQ%20Chopin%20Polonaise.mp3"]},
-    {title:"Dvorak-Symp.No1.side01-Talich.Czech.Phil.Orch.1938-78rpm", dur:261, url:"https://archive.org/download/cover-s/Dvorak-Symp.No1.side01-Talich.Czech.Phil.Orch.1938-78rpm.mp3", mirrors:["https://dn801305.us.archive.org/0/items/cover-s/Dvorak-Symp.No1.side01-Talich.Czech.Phil.Orch.1938-78rpm.mp3"]},
-    {title:"Dvorak-Symp.No1.side06-Talich.Czech.Phil.Orch.1938-78rpm", dur:285, url:"https://archive.org/download/cover-s/Dvorak-Symp.No1.side06-Talich.Czech.Phil.Orch.1938-78rpm.mp3", mirrors:["https://dn801305.us.archive.org/0/items/cover-s/Dvorak-Symp.No1.side06-Talich.Czech.Phil.Orch.1938-78rpm.mp3"]},
+    {title:"Beethoven: Piano Sonata No. 21 in C major «Waldstein»", dur:598, url:"https://archive.org/download/BeethovenPianoSonataNo.21Waldstein/BeethovenPianoSonata21.mp3", mirrors:["https://ia600501.us.archive.org/21/items/BeethovenPianoSonataNo.21Waldstein/BeethovenPianoSonata21.mp3"]},
+    {title:"Beethoven: Piano Sonata No. 23 in F minor", dur:1327, url:"https://archive.org/download/BeethovenPianoSonataNo.23/BeethovenPianoSonata23.mp3", mirrors:["https://ia801400.us.archive.org/1/items/BeethovenPianoSonataNo.23/BeethovenPianoSonata23.mp3"]},
+    {title:"Bach: Well-Tempered Clavier, Book I - Prelude and Fugue No. 8, BWV 853", dur:516, url:"https://archive.org/download/dx-1635-bach-p-f-8/DX1635%20Bach%20P%26F%208.mp3", mirrors:["https://dn601309.us.archive.org/0/items/dx-1635-bach-p-f-8/DX1635%20Bach%20P%26F%208.mp3"]},
+    {title:"Tchaikovsky: Violin Concerto in D - I. Allegro moderato", dur:1008, url:"https://archive.org/download/TCHAIKOVSKYViolinConcerto-Milstein-NewTransfer/01.I.AllegroModerato.mp3", mirrors:["https://dn801303.us.archive.org/0/items/TCHAIKOVSKYViolinConcerto-Milstein-NewTransfer/01.I.AllegroModerato.mp3"]},
+    {title:"Tchaikovsky: Violin Concerto in D - II. Canzonetta", dur:375, url:"https://archive.org/download/TCHAIKOVSKYViolinConcerto-Milstein-NewTransfer/02.Ii.Canzonetta.mp3", mirrors:["https://dn801303.us.archive.org/0/items/TCHAIKOVSKYViolinConcerto-Milstein-NewTransfer/02.Ii.Canzonetta.mp3"]},
+    {title:"Chopin: Polonaise No. 6 in A-Flat major, Op. 53", dur:443, url:"https://archive.org/download/46-0005-fpq-chopin-polonaise/46-0005%20FPQ%20Chopin%20Polonaise.mp3", mirrors:["https://dn801204.us.archive.org/0/items/46-0005-fpq-chopin-polonaise/46-0005%20FPQ%20Chopin%20Polonaise.mp3"]},
+    {title:"Dvorak: Symphony No. 1 - side 1 (Talich, Czech Philharmonic, 1938)", dur:261, url:"https://archive.org/download/cover-s/Dvorak-Symp.No1.side01-Talich.Czech.Phil.Orch.1938-78rpm.mp3", mirrors:["https://dn801305.us.archive.org/0/items/cover-s/Dvorak-Symp.No1.side01-Talich.Czech.Phil.Orch.1938-78rpm.mp3"]},
+    {title:"Dvorak: Symphony No. 1 - side 6 (Talich, Czech Philharmonic, 1938)", dur:285, url:"https://archive.org/download/cover-s/Dvorak-Symp.No1.side06-Talich.Czech.Phil.Orch.1938-78rpm.mp3", mirrors:["https://dn801305.us.archive.org/0/items/cover-s/Dvorak-Symp.No1.side06-Talich.Czech.Phil.Orch.1938-78rpm.mp3"]},
     {title:"Stravinsky Sonata for Two Pianos", dur:634, url:"https://archive.org/download/concert-hall-a-6-stravinsky-sonata-5-easy-pieces-gold-fizdale/Concert%20Hall%20A%206%20%5BS1-S3%5D%20Stravinsky%20Sonata%20for%202%20Pianos%20Gold%20%26%20Fizdale.mp3", mirrors:["https://dn601708.us.archive.org/0/items/concert-hall-a-6-stravinsky-sonata-5-easy-pieces-gold-fizdale/Concert%20Hall%20A%206%20%5BS1-S3%5D%20Stravinsky%20Sonata%20for%202%20Pianos%20Gold%20%26%20Fizdale.mp3"]},
     {title:"Stravinsky Five Easy Pieces for piano duet", dur:380, url:"https://archive.org/download/concert-hall-a-6-stravinsky-sonata-5-easy-pieces-gold-fizdale/Concert%20Hall%20A%206%20%5BS3-S4%5D%20Stravinsky%205%20Easy%20Pieces%20Gold%20%26%20Fizdale.mp3", mirrors:["https://dn601708.us.archive.org/0/items/concert-hall-a-6-stravinsky-sonata-5-easy-pieces-gold-fizdale/Concert%20Hall%20A%206%20%5BS3-S4%5D%20Stravinsky%205%20Easy%20Pieces%20Gold%20%26%20Fizdale.mp3"]},
   ]},
@@ -1157,7 +1140,8 @@ function bowScale(){
 function bowFrame(){
   bowRAF = 0;
   bowScale();
-  if (performance.now() < bowStop) bowRAF = requestAnimationFrame(bowFrame);
+  if (performance.now() < bowStop) { bowRAF = requestAnimationFrame(bowFrame); }
+  else { try{ settleLayout(); }catch(e){} }
 }
 function bowKick(ms){
   bowStop = performance.now() + (ms || 0);
@@ -1177,7 +1161,7 @@ function paintScalePos(f, animate){
 }
 function renderScale(){
   scaleW = scale.clientWidth || 300;
-  const trackW = scaleW*3.4;
+  const trackW = scaleW*4.1;
   let html = '<div class="scale-track" style="width:'+trackW.toFixed(1)+'px">';
   const x0=freqX(MIN_F), x1=freqX(MAX_F);
   const N=12;
@@ -1197,28 +1181,115 @@ function renderScale(){
   });
   layoutScale();
   markScaleCurrent();
+  requestAnimationFrame(()=>{try{layoutScale()}catch(e){}});
   paintScalePos(STATIONS[station].freq, false);
 }
+/* After the strip settles, measure what actually landed on the glass and move any
+   name that still touches another name or the lens. Rows are 16px apart, so a move
+   is a small hop; the font only shrinks when even the top row has no room. */
+function settleLayout(){
+  if(!scaleTrackEl || !scale) return;
+  const tags=[...scale.querySelectorAll('.station-tag')];
+  if(tags.length<2) return;
+  const lensEl=document.getElementById('needle');
+  if(!lensEl) return;
+  const R=e=>e.getBoundingClientRect();
+  const op=e=>parseFloat(getComputedStyle(e).opacity||'1');
+  const on=tags.find(t=>t.classList.contains('on'))||null;
+  const L=R(lensEl);
+  const placed=[];
+  if(on) placed.push(R(on));
+  const hits=(rr)=>placed.some(p=>rr.left<p.right-0.5&&p.left<rr.right-0.5&&rr.top<p.bottom-0.5&&p.top<rr.bottom-0.5) ||
+    (rr.left<L.right-1&&L.left<rr.right-1&&rr.top<L.bottom-1&&L.top<rr.bottom-1);
+  const others=tags.filter(t=>t!==on).map(t=>({t,r:R(t)})).sort((a,b)=>a.r.left-b.r.left);
+  for(const it of others){
+    const t=it.t;
+    if(op(t)<=0.12) continue;
+    let rr=R(t);
+    if(rr.width<3){ placed.push(rr); continue; }
+    if(!hits(rr)){ placed.push(rr); continue; }
+    const base=parseFloat(t.dataset.x);
+    const wasClass=t.className, wasLeft=t.style.left, wasFs=t.style.fontSize;
+    let done=false;
+    for(const fsm of [1,0.93,0.86,0.79]){
+      if(fsm!==1) t.style.fontSize=(parseFloat(getComputedStyle(t).fontSize)*fsm).toFixed(2)+'px';
+      for(const row of [3,2,1,0]){
+        for(const d of [0,6,-6,12,-12,18,-18,24,-24,30,-30,36,-36]){
+          t.className='station-tag'+(row?' row'+row:'');
+          t.style.left=(base+d).toFixed(1)+'px';
+          bowScale();
+          const nr=R(t);
+          if(!hits(nr)){ placed.push(nr); done=true; break; }
+        }
+        if(done) break;
+      }
+      if(done) break;
+    }
+    if(!done){ t.className=wasClass; t.style.left=wasLeft; t.style.fontSize=wasFs; bowScale(); placed.push(R(t)); }
+  }
+}
+
 function layoutScale(){
   const tags=[...scale.querySelectorAll('.station-tag')];
   if(!tags.length) return;
-  tags.forEach(t=>{ t.style.left=t.dataset.x+'px'; t.className='station-tag'; });
+  const onIdx = tags.findIndex(t=>scaleOrder[+t.dataset.i]===station);
+  tags.forEach((t,i)=>{ t.style.left=t.dataset.x+'px'; t.style.fontSize=''; t.className='station-tag'+(i===onIdx?' on':''); });
   tags.forEach(t=>{ t.__w = undefined; });
   scale.querySelectorAll('.tick-label').forEach(t=>{ t.__w = undefined; });
-  const items = tags.map(t=>({t, x:parseFloat(t.dataset.x), w:t.offsetWidth})).sort((a,b)=>a.x-b.x);
-  const rowEnd=[];
+  const onTag = onIdx>=0 ? tags[onIdx] : null;
+  const lensEl = document.getElementById('needle');
+  const lensHalf = ((lensEl && lensEl.offsetWidth) || 100)/2;
+  const cx = scaleW/2;
+  const tx = cx - freqX(STATIONS[station].freq);
+  /* exact screen geometry of the curved strip: same maths the render uses */
+  const sg = (x,w)=>{
+    const a = x + tx - cx;
+    const th = Math.max(-1.45, Math.min(1.45, a / SC_R));
+    const cos = Math.cos(th), sin = Math.sin(th);
+    const s = SC_P / (SC_P + SC_R*(1-cos));
+    const dx = SC_R*sin*s - a;
+    const mid = cx + a + dx;
+    const hw = Math.max(.5, w*s*Math.max(0,cos)/2);
+    return {l:mid-hw, r:mid+hw, mid, hw};
+  };
+  const spans=[[],[],[],[]];
+  if(onTag){ const g=sg(parseFloat(onTag.dataset.x), onTag.offsetWidth); spans[0].push([g.l,g.r]); }
+  const items = tags.map(t=>({t, x:parseFloat(t.dataset.x), w:t.offsetWidth, fs:parseFloat(getComputedStyle(t).fontSize)||9.4}))
+                   .sort((a,b)=>a.x-b.x);
+  const GAP=8;
+  const XS=[0,7,-7,13,-13,19,-19,25,-25,31,-31,37,-37,43,-43];
   items.forEach(it=>{
-    let row=0;
-    while(row<3 && rowEnd[row]!==undefined && (it.x-it.w/2) < rowEnd[row]+16) row++;
-    rowEnd[row] = it.x + it.w/2;
+    if(it.t.classList.contains('on')){ it.t.className='station-tag on'; return; }
+    let g=null, x=it.x, row=-1;
+    const clearLens=(gg)=> gg.r > cx-lensHalf-4 && gg.l < cx+lensHalf+4;
+    const fitsRow=(r,gg)=>!spans[r].some(([a,b])=> gg.l < b+GAP && a < gg.r+GAP);
+    for(const sh of [1,0.94,0.88,0.82,0.76]){
+      if(sh!==1) it.t.style.fontSize=(it.fs*sh).toFixed(2)+'px';
+      const w=it.t.offsetWidth;
+      const nearLens = clearLens(sg(it.x,w));
+      const rows = nearLens ? [3] : [0,1,2,3];
+      for(const r of rows){
+        for(const d of XS){
+          const gg=sg(it.x+d,w);
+          if(r<3 && clearLens(gg)) continue;
+          if(!fitsRow(r,gg)) continue;
+          row=r; x=it.x+d; g=gg; break;
+        }
+        if(row>=0) break;
+      }
+      if(row>=0) break;
+    }
+    if(row<0){ row=3; x=it.x; g=sg(it.x, it.t.offsetWidth); }
+    it.t.style.left = x.toFixed(1)+'px';
+    spans[row].push([g.l,g.r]);
     it.t.className = 'station-tag'+(row?' row'+row:'');
   });
 }
 function markScaleCurrent(){
-  const tags=[...scale.querySelectorAll('.station-tag')];
-  tags.forEach((t,i)=>t.classList.toggle('on', scaleOrder[i]===station));
+  layoutScale();
 }
 renderScale();
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(()=>{try{layoutScale()}catch(e){}});}
 
 function setState(text, cls){
   if (stateEl.textContent !== text) stateEl.textContent = text;
@@ -1728,9 +1799,11 @@ function markSides(node,on){
   [...marks.children].forEach((sp,i)=>sp.classList.toggle('on', i===(on?1:0)));
 }
 function showPower(on){
-  const word = on ? 'يعمل' : 'متوقف';
+  const word = on ? 'يعمل' : 'لا يعمل';
   const out = el('powerKnobRead');
   if (out.textContent !== word) out.textContent = word;
+  const outWrap = el('powerKnobOut');
+  if (outWrap) outWrap.classList.toggle('on', !!on);
   powerKnob.setAttribute('aria-checked', on ? 'true' : 'false');
   powerKnob.classList.toggle('on', !!on);
   const screenEl = el('screen');
