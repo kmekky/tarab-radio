@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>راديو الطرب</title>
-<meta name="radio-build" content="2026-12-19-32">
+<meta name="radio-build" content="2026-12-19-35">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,6 +75,7 @@
     margin:2px 0 12px;
   }
   .brand-plate{
+    margin:0;
     padding:5px 16px 6px;
     border-radius:8px;
     background:
@@ -121,7 +122,8 @@
   .dial::after{ /* curved-glass shading at the edges */
     content:""; position:absolute; inset:0; pointer-events:none; z-index:3;
     background:
-      linear-gradient(90deg, rgba(42,24,8,.50), rgba(42,24,8,.16) 13%, rgba(42,24,8,0) 30%, rgba(42,24,8,0) 70%, rgba(42,24,8,.16) 87%, rgba(42,24,8,.50)),
+      radial-gradient(42% 150% at 50% 50%, rgba(255,250,236,.20), rgba(255,250,236,0) 72%),
+      linear-gradient(90deg, rgba(40,22,7,.56), rgba(40,22,7,.20) 14%, rgba(40,22,7,0) 32%, rgba(40,22,7,0) 68%, rgba(40,22,7,.20) 86%, rgba(40,22,7,.56)),
       linear-gradient(180deg, rgba(255,255,255,.20), rgba(0,0,0,.06) 55%, rgba(0,0,0,.18));
   }
   .dial.dragging{cursor:grabbing}
@@ -464,7 +466,7 @@
   <div class="radio">
     <div class="brand">
       <div class="speaker" id="speakerL"><span class="cone" aria-hidden="true"></span></div>
-      <span class="brand-plate">راديو الطرب</span>
+      <h1 class="brand-plate">راديو الطرب</h1>
       <div class="speaker" id="speakerR"><span class="cone" aria-hidden="true"></span></div>
     </div>
 
@@ -671,7 +673,7 @@ let scaleOrder=[], scaleTrackEl=null, scaleW=0, dialDrag=null;
 function freqX(f){ const p=(f-MIN_F)/(MAX_F-MIN_F); return scaleW*1.7 + (p-0.5)*scaleW*2.2; }
 /* --- the strip is a disc turning under the glass: project every mark on a
    cylinder so the centre sits closest to the glass and the edges wrap away --- */
-const SC_R = 318, SC_P = 640;
+const SC_R = 228, SC_P = 660;
 let bowStop = 0, bowRAF = 0, bowLastTx = null;
 function trackTx(){
   if(!scaleTrackEl) return 0;
@@ -695,6 +697,10 @@ function bowScale(){
     const dx = SC_R*sin*s - a;              // pull the edges inward
     const t = 'translateX(-50%) translateX('+dx.toFixed(2)+'px) scale('+(s*cos).toFixed(4)+','+s.toFixed(4)+')';
     if (el.__t !== t){ el.style.transform = t; el.__t = t; }
+    const turn = Math.min(1, Math.abs(a) / Math.max(40, scaleW * 0.60));
+    const br = 1 - 0.34 * turn * turn;
+    const bs = br > 0.995 ? '' : 'brightness('+br.toFixed(3)+')';
+    if (el.__b !== bs){ el.style.filter = bs; el.__b = bs; }
     if (el.classList.contains('tick')) continue;
     /* a name never gets sliced by the frame: it dissolves into the glass instead */
     if (el.__w === undefined) el.__w = el.offsetWidth || 1;
